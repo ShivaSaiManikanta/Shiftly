@@ -1,0 +1,151 @@
+/* Shiftly boost: instant saves (optimistic UI), faster animations, lighter rendering.
+   Load AFTER the main script in index.html. */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'body:before{display:none}.btn,select,input{-webkit-backdrop-filter:none;backdrop-filter:none}.pg{animation-duration:.22s!important}.pg .grid>.card,.pg .kpis>.card{animation-duration:.3s!important;animation-delay:0s!important}';
+  st.textContent+='.pv{display:flex;flex-direction:column;place-items:initial;padding:0;background:var(--bgc);backdrop-filter:none;-webkit-backdrop-filter:none}.pvh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--ln)}.pvh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pvh .btn{min-width:0;padding:7px 16px}.pvb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 8px calc(24px + env(safe-area-inset-bottom));text-align:center}.pvc{display:block;margin:0 auto 12px;border-radius:8px;box-shadow:0 2px 18px rgba(0,0,0,.18);background:#fff;touch-action:pan-x pan-y pinch-zoom}';
+  document.head.appendChild(st);
+
+  animOne = function (e) {
+    var to = +e.dataset.n, f = e.dataset.f, t0 = null;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) { e.textContent = fmtN(to, f); return; }
+    function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 550), k = 1 - Math.pow(1 - p, 3); e.textContent = fmtN(to * k, f); if (p < 1) requestAnimationFrame(step); else e.textContent = fmtN(to, f); }
+    requestAnimationFrame(step);
+  };
+
+  var FAST = { saveJobEntry: 1, saveExpense: 1, saveSaving: 1, delEntry: 1 }, Q = 0, VER = 0;
+  function mins(t) { var p = String(t).split(':'); return +p[0] * 60 + +p[1]; }
+  function jobOf(sheet) { return D.jobs.filter(function (x) { return x.sheet == sheet; })[0]; }
+  function opt(fn, a) {
+    if (fn == 'saveJobEntry') {
+      var j = jobOf(a[0]), o = a[2]; if (!j || !o.start || !o.end) return;
+      var h = Math.round(((mins(o.end) - mins(o.start) + 1440) % 1440) / 60 * 100) / 100, n = { date: o.date, start: o.start, end: o.end, hours: h, earn: Math.round(h * j.rate * 100) / 100 };
+      if (a[1]) { var e = j.entries.filter(function (x) { return x.row == a[1]; })[0]; if (e) for (var k in n) e[k] = n[k]; }
+      else { n.row = 0; n.pend = 1; j.entries.push(n); }
+    } else if (fn == 'saveExpense') {
+      var o2 = a[1], n2 = { date: o2.date, category: o2.category, desc: o2.desc || '', amount: parseFloat(o2.amount) || 0 };
+      if (a[0]) { var e2 = D.expenses.filter(function (x) { return x.row == a[0]; })[0]; if (e2) for (var k2 in n2) e2[k2] = n2[k2]; }
+      else { n2.row = 0; n2.pend = 1; D.expenses.push(n2); }
+    } else if (fn == 'saveSaving') {
+      var o3 = a[1], n3 = { date: o3.date, amount: parseFloat(o3.amount) || 0 };
+      if (a[0]) { var e3 = D.savings.filter(function (x) { return x.row == a[0]; })[0]; if (e3) for (var k3 in n3) e3[k3] = n3[k3]; }
+      else { n3.row = 0; n3.pend = 1; D.savings.push(n3); }
+    } else if (fn == 'delEntry') {
+      var L = a[0] == 'Expenses Log' ? D.expenses : a[0] == 'Savings Log' ? D.savings : (jobOf(a[0]) || { entries: [] }).entries, i = L.findIndex(function (x) { return x.row == a[1]; });
+      if (i >= 0) L.splice(i, 1);
+      L.forEach(function (x) { if (x.row > a[1]) x.row--; });
+    }
+  }
+  function sync() {
+    var v = VER;
+    google.script.run.withSuccessHandler(function (d) { if (Q == 0 && v == VER) { D = d; render(); } }).withFailureHandler(function () {}).getData();
+  }
+  api = function (fn) {
+    var a = [].slice.call(arguments, 1);
+    if (FAST[fn]) { opt(fn, a); VER++; render(); toast('Saved'); } else toast('Saving...');
+    Q++;
+    var r = google.script.run
+      .withSuccessHandler(function (d) {
+        Q--;
+        if (d && d.jobs) { if (Q == 0) { D = d; render(); } toast('Saved to your sheet'); }
+        else if (Q == 0) sync();
+      })
+      .withFailureHandler(function (e) { Q--; toast(e.message || 'Could not save', 1); sync(); });
+    r[fn].apply(r, a);
+  };
+  var busy = function () { toast('Still syncing, one moment', 1); };
+  var _ef = entryForm; entryForm = function (j, e) { if (e && e.pend) return busy(); _ef(j, e); };
+  var _sf = savForm; savForm = function (e) { if (e && e.pend) return busy(); _sf(e); };
+  var _xf = expForm; expForm = function (e) { if (e && e.pend) return busy(); _xf(e); };
+  var _del = del; del = function (s, r, w) { if (!r) return busy(); _del(s, r, w); };
+
+  /* ---------- load libraries only when needed ---------- */
+  var LIB = {}, CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+  var XLSX_U = CDN + 'xlsx/0.18.5/xlsx.full.min.js', JSPDF_U = CDN + 'jspdf/2.5.1/jspdf.umd.min.js', PDFJS_U = CDN + 'pdf.js/3.11.174/pdf.min.js', PDFW_U = CDN + 'pdf.js/3.11.174/pdf.worker.min.js';
+  function lib(u) {
+    return LIB[u] || (LIB[u] = new Promise(function (res, rej) {
+      var el = document.createElement('script'); el.src = u; el.onload = res;
+      el.onerror = function () { delete LIB[u]; rej(new Error('Could not load a tool. Check your connection.')); };
+      document.head.appendChild(el);
+    }));
+  }
+
+  /* ---------- save a file: share sheet on phones, "Save as" picker on desktop ---------- */
+  function anchor(blob, name) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { a.remove(); URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function saveBlob(blob, name) {
+    var file = new File([blob], name, { type: blob.type }), phone = /iPhone|iPad|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+    if (phone && navigator.canShare && navigator.canShare({ files: [file] }))
+      return navigator.share({ files: [file], title: name }).catch(function (e) { if (!e || e.name !== 'AbortError') anchor(blob, name); });
+    if (window.showSaveFilePicker) {
+      var ext = name.split('.').pop(), acc = {}; acc[blob.type] = ['.' + ext];
+      return window.showSaveFilePicker({ suggestedName: name, types: [{ description: ext.toUpperCase() + ' file', accept: acc }] })
+        .then(function (fh) { return fh.createWritable().then(function (w) { return w.write(blob).then(function () { return w.close(); }); }); })
+        .catch(function (e) { if (!e || e.name !== 'AbortError') anchor(blob, name); });
+    }
+    anchor(blob, name); return Promise.resolve();
+  }
+
+  /* ---------- download job data (xlsx / pdf) ---------- */
+  function dmy(s) { return s.slice(8) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4); }
+  function xlsxBlob(j, es, per) {
+    var rows = [[j.name + ' - ' + per], [], ['Date', 'Start', 'End', 'Hours', 'Earnings (GBP)']].concat(es.map(function (e) { return [dmy(e.date), e.start, e.end, e.hours, e.earn]; }));
+    rows.push([], ['Total', '', '', sum(es, 'hours'), sum(es, 'earn')]);
+    var ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = [{ wch: 13 }, { wch: 8 }, { wch: 8 }, { wch: 8 }, { wch: 15 }];
+    var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, j.name.replace(/[\\\/?*\[\]:]/g, '').slice(0, 31) || 'Shifts');
+    return new Blob([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  function pdfBlob(j, es, per) {
+    var d = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' }), y = 60, X = [40, 140, 210, 280, 470];
+    d.setFont('helvetica', 'bold'); d.setFontSize(20); d.text(j.name, 40, y); y += 22;
+    d.setFont('helvetica', 'normal'); d.setFontSize(11); d.setTextColor(110); d.text(per + '   |   Rate ' + money(j.rate) + ' per hour', 40, y); y += 30; d.setTextColor(0);
+    function line(c, bold) { d.setFont('helvetica', bold ? 'bold' : 'normal'); d.setFontSize(11); c.forEach(function (t, i) { if (i > 2) d.text(String(t), X[i] + 60, y, { align: 'right' }); else d.text(String(t), X[i], y); }); y += 20; }
+    line(['Date', 'Start', 'End', 'Hours', 'Earnings'], 1); d.setDrawColor(190); d.line(40, y - 14, 555, y - 14);
+    es.forEach(function (e) { if (y > 790) { d.addPage(); y = 60; } line([dmy(e.date), e.start, e.end, hrs(e.hours), money(e.earn)]); });
+    d.line(40, y - 14, 555, y - 14); y += 4; line(['Total', '', '', hrs(sum(es, 'hours')), money(sum(es, 'earn'))], 1);
+    return d.output('blob');
+  }
+  exportForm = function (j, es) {
+    var list = es.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }), per = label();
+    lib(XLSX_U).catch(function () {}); lib(JSPDF_U).catch(function () {});   // preload while you choose
+    form('Download ' + j.name + ' data', [{ k: 'fmt', label: 'Format', opts: ['Excel (.xlsx)', 'PDF (.pdf)'] }], function (r) {
+      var xl = /xlsx/.test(r.fmt), base = j.name.replace(/[^\w\- ]/g, '') + ' shifts', name = base + (xl ? '.xlsx' : '.pdf');
+      if (!list.length) return toast('No shifts in this period to download', 1);
+      lib(xl ? XLSX_U : JSPDF_U).then(function () { return saveBlob(xl ? xlsxBlob(j, list, per) : pdfBlob(j, list, per), name); })
+        .then(function () { toast('Ready: ' + name); }, function (e) { toast(e.message || 'Could not create the file', 1); });
+    }, h('div', { class: 'mu' }, list.length + (list.length == 1 ? ' shift' : ' shifts') + ' for ' + per + '. Change the filter on the job page first to export a different period. On iPhone, choose "Save to Files" to pick a location.'));
+  };
+  window.WPX = { xlsxBlob: xlsxBlob, pdfBlob: pdfBlob };
+
+  /* ---------- open payslips inside the app ---------- */
+  var PDFC = {};
+  function b2blob(b64) { var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: 'application/pdf' }); }
+  viewPay = function (p) {
+    var body = h('div', { class: 'pvb' }, h('p', { class: 'empty' }, 'Opening payslip...')), o = h('div', { class: 'ov pv' });
+    var sv = h('button', { class: 'btn g', onclick: function () { if (PDFC[p.id]) saveBlob(b2blob(PDFC[p.id]), (p.title || 'payslip') + '.pdf'); } }, 'Save / Share');
+    o.append(h('div', { class: 'pvh' }, h('b', null, p.title), h('div', { class: 'row' }, sv, h('button', { class: 'btn', onclick: function () { o.remove(); } }, 'Done'))), body);
+    document.body.append(o);
+    function show(b64) {
+      lib(PDFJS_U).then(function () {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = PDFW_U;
+        return pdfjsLib.getDocument({ data: Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); }) }).promise;
+      }).then(function (pdf) {
+        body.textContent = '';
+        var seq = Promise.resolve(), dpr = Math.min(window.devicePixelRatio || 1, 3);
+        for (var n = 1; n <= pdf.numPages; n++) (function (n) {
+          seq = seq.then(function () { return pdf.getPage(n); }).then(function (pg) {
+            var sc = (body.clientWidth - 16) / pg.getViewport({ scale: 1 }).width, vp = pg.getViewport({ scale: sc * dpr }), cv = h('canvas', { class: 'pvc' });
+            cv.width = vp.width; cv.height = vp.height; cv.style.width = vp.width / dpr + 'px'; cv.style.height = vp.height / dpr + 'px'; body.append(cv);
+            return pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+          });
+        })(n);
+        return seq;
+      }).catch(function (e) { body.textContent = ''; body.append(h('p', { class: 'empty' }, 'Could not display this PDF. ' + (e.message || ''))); });
+    }
+    if (PDFC[p.id]) return show(PDFC[p.id]);
+    google.script.run.withSuccessHandler(function (b64) { PDFC[p.id] = b64; show(b64); })
+      .withFailureHandler(function (e) { body.textContent = ''; body.append(h('p', { class: 'empty' }, e.message || 'Could not open the payslip')); }).getPayslipData(p.id);
+  };
+})();
