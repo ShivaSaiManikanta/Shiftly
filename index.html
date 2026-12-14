@@ -19,8 +19,8 @@ body{margin:0;color:var(--tx);background:var(--bgc);min-height:100vh;font:17px/1
 nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;align-items:center;width:100%;min-height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(18px,calc((100% - 1040px)/2),env(safe-area-inset-right)) 0 max(18px,calc((100% - 1040px)/2),env(safe-area-inset-left));border-bottom:1px solid var(--ln);background:color-mix(in srgb,var(--bgc) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
 nav button{background:none;border:0;color:var(--mu);font:inherit;font-size:.8rem;padding:6px 11px;border-radius:980px;cursor:pointer;transition:all .25s}nav button:hover{color:var(--tx);box-shadow:0 0 16px color-mix(in srgb,var(--ac) 40%,transparent)}
 nav button.on{color:var(--tx);font-weight:600}nav #th{font-size:1.05rem}
-nav .brand{margin-right:auto;color:var(--tx);font-weight:600;font-size:.95rem;letter-spacing:-.01em;padding:6px 12px 6px 0}nav .brand:hover{box-shadow:none;opacity:.7}
-main{max-width:1040px;margin:0 auto;padding:16px max(20px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+nav .brand{margin-right:auto;font-weight:800;font-size:1.45rem;letter-spacing:-.05em;padding:4px 12px 4px 0;line-height:1.1;background:linear-gradient(120deg,#0a84ff,#5e5ce6 50%,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}nav .brand:hover{box-shadow:none;opacity:.8}
+main{max-width:1040px;margin:0 auto;padding:16px max(20px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 h1{font:700 clamp(2.2rem,6vw,3.6rem)/1.05 var(--F);letter-spacing:-.045em;margin:.4em 0 .2em}
 h2{font-size:1.5rem;letter-spacing:-.02em;margin:30px 0 12px}.sub{color:var(--mu);font-size:1.15rem;margin:0 0 20px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -44,7 +44,7 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left
 .lg{list-style:none;margin:0;padding:0;font-size:.85rem;flex:1;min-width:120px}.lg li{display:flex;gap:8px;align-items:center;padding:2px 0}.lg i{width:10px;height:10px;border-radius:50%;flex:none}.lg em{margin-left:auto;font-style:normal;color:var(--mu)}
 .ov{position:fixed;inset:0;background:rgba(10,12,30,.35);display:grid;place-items:center;z-index:20;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .md{background:var(--cb);box-shadow:0 20px 60px rgba(0,0,0,.3);border-radius:30px;padding:24px;width:min(420px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto}.md h3{margin:0}.md label{display:grid;gap:4px;font-size:.85rem;color:var(--mu)}.md input,.md select{width:100%}
-#tt{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--glass);border:1px solid var(--edge);color:var(--tx);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:10px 20px;border-radius:980px;font-size:.9rem;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:var(--shd)}#tt.on{opacity:1}#tt.er{color:var(--rd)}
+#tt{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--glass);border:1px solid var(--edge);color:var(--tx);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:10px 20px;border-radius:980px;font-size:.9rem;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:var(--shd)}#tt.on{opacity:1}#tt.er{color:var(--rd)}
 .empty{text-align:center;color:var(--mu);padding:28px 0}
 @keyframes draw{from{--pr:0%}to{--pr:100%}}@keyframes pg{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}
 .pg{animation:pg .5s cubic-bezier(.2,.8,.2,1)}.pg .grid>.card,.pg .kpis>.card{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}.pg .grid>.card:nth-child(2),.pg .kpis>.card:nth-child(2){animation-delay:.07s}.pg .grid>.card:nth-child(3),.pg .kpis>.card:nth-child(3){animation-delay:.14s}.pg .grid>.card:nth-child(4),.pg .kpis>.card:nth-child(4){animation-delay:.21s}.pg .grid>.card:nth-child(n+5){animation-delay:.28s}
@@ -64,13 +64,17 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left
 .gt2{flex:1;min-width:0}.gt2 small{display:block;color:var(--mu);font-size:.8rem;line-height:1.3}.gv{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
 .cp{padding:20px 18px 16px}.cp .bars{height:190px}
 .ios .rv{transform:translateY(26px);transition-duration:.7s}.ios .rv.in{transform:none}
-.tabs{display:flex;gap:4px}
-@media(max-width:760px){nav{flex-wrap:wrap}nav .brand{order:1}nav #lk,nav #th{order:2}.tabs{order:3;flex:0 0 100%;overflow-x:auto;scrollbar-width:none;padding:0 0 6px}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}}
+.lt{margin:26px 0 6px}.lt .wl{display:block;font-size:1.05rem;font-weight:500;letter-spacing:0;color:var(--mu);margin-bottom:2px}.lt .wm{display:block;font-size:clamp(3.4rem,17vw,5.2rem);font-weight:800;letter-spacing:-.06em;line-height:1;padding-bottom:.08em;background:linear-gradient(120deg,#0a84ff,#5e5ce6 42%,#bf5af2 72%,#ff375f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#dk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:2px;padding:6px;border-radius:32px;background:color-mix(in srgb,var(--cb) 68%,transparent);border:1px solid var(--edge);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);box-shadow:var(--shd);max-width:calc(100% - 20px)}
+#dk button{width:44px;height:44px;flex:none;border:0;border-radius:22px;background:none;color:var(--mu);display:grid;place-items:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .25s,color .25s,box-shadow .25s}
+#dk svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dk button.on{color:#fff;background:linear-gradient(135deg,var(--ac),#bf5af2);box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 45%,transparent);transform:translateY(-3px) scale(1.06)}
+#dk button:active{transform:scale(.9)}
 .fx{display:grid;gap:14px}.fxs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.fxs select{width:100%;font-size:1.05rem;font-weight:600}.fxs .btn{min-width:0;padding:9px 16px}
 .fx input.amt{width:100%;font-size:2rem;font-weight:700;letter-spacing:-.03em;padding:12px 16px}.fxr{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;word-break:break-word}
 </style></head><body>
-<nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><div class="tabs"><button data-v="jobs">Jobs</button><button data-v="dash">Dashboard</button><button data-v="pay">Payslips</button><button data-v="exp">Expenses</button><button data-v="sav">Savings</button><button data-v="fx">Exchange</button></div><button id="lk">Lock</button><button id="th" aria-label="Switch light or dark mode"></button></nav>
-<main id="m"><p class="empty">Loading your workbook...</p></main><div id="tt"></div>
+<nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="th" aria-label="Switch light or dark mode"></button></nav>
+<main id="m"><p class="empty">Loading your workbook...</p></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v8a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/></svg></button><button data-v="dash" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg></button><button data-v="pay" aria-label="Payslips" title="Payslips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><text x="12" y="16.4" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,Arial,sans-serif">£</text></svg></button><button data-v="fx" aria-label="Exchange" title="Exchange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></button></div><div id="tt"></div>
 <script src="shim.js"></script>
 <script>
 var D=null,V='home',F={p:'month',m:'',k:1,a:'',b:'',j:'all'},PAL=['#0a84ff','#5e5ce6','#bf5af2','#64d2ff','#ff375f','#40c8e0','#ff9f0a','#30d158'];
@@ -140,8 +144,7 @@ function grp(t,rows){return h('section',{class:'rv'},t?h('div',{class:'gh'},t):n
 function home(){var m=$('#m'),S=stats(),SV=sum(D.savings||[],'amount'),mo=TODAY.slice(0,7),Y=+mo.slice(0,4),M=+mo.slice(5),lm=ds(new Date(Y,M-2,1)).slice(0,7),
  cm=S.m[mo]||{e:0,h:0,x:0},pm=S.m[lm]||{e:0,h:0,x:0},net=S.e-S.tx,rate=S.e>0?Math.max(0,Math.min(100,net/S.e*100)):0,
  ch=pm.e>0?(cm.e-pm.e)/pm.e*100:null,wk=Object.keys(S.w).length||1,R=h('div',{class:'ios'});
- R.append(h('h1',{class:'lt'},'Welcome to Shiftly, Mani'),h('p',{class:'ld'},dt(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})),
-  h('div',{class:'row',style:'margin-top:16px'},h('button',{class:'btn',onclick:function(){jobForm()}},'+ New job'),h('button',{class:'btn g',onclick:function(){go('dash')}},'Dashboard'),h('button',{class:'btn g',onclick:function(){go('exp')}},'Expenses')));
+ R.append(h('h1',{class:'lt'},h('span',{class:'wl'},'Welcome to'),h('span',{class:'wm'},'Shiftly')),h('p',{class:'ld'},'Hi Mani · '+dt(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})));
  R.append(h('div',{class:'bigc rv'},h('span',{class:'mu'},'Net left after all expenses'),h('b',null,N(net,'m')),h('span',{class:'mu'},'Everything you earned, minus everything you spent'),
   h('div',{class:'bar',style:'margin-top:18px'},h('i',{style:'width:'+rate+'%;background:var(--gr);box-shadow:none'})),
   h('div',{class:'mu',style:'display:flex;justify-content:space-between'},h('span',null,'Share left over'),h('span',null,S.e>0?Math.round(rate)+'%':'-'))));
@@ -204,24 +207,24 @@ function savPage(){var m=$('#m'),all=D.savings.slice().sort(function(a,b){return
   h('h2',null,'Entries'),h('div',{class:'card tw'},ls.length?h('table',null,h('tr',null,['Date','Amount',''].map(function(x,i){return h('th',{class:i?'n':''},x)})),ls.map(function(e){return h('tr',null,h('td',null,dt(e.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})),h('td',{class:'n'},money(e.amount)),h('td',{class:'n'},h('button',{class:'btn g',onclick:function(){savForm(e)}},'Edit'),' ',h('button',{class:'btn d',onclick:function(){del('Savings Log',e.row,'saving')}},'Delete')))})):h('p',{class:'empty'},all.length?'No savings match these filters.':'No savings yet. Tap "+ Add saving" to record your first one.')))}
 var FX={f:'GBP',t:'INR',a:'100'},CUR=['GBP','INR','USD','EUR','AED','AUD','CAD','SGD','CHF','JPY','NZD','ZAR','SAR','QAR','CNY','HKD','MYR','PKR','BDT','LKR','NPR','NGN','KES','PLN','TRY','SEK','NOK','DKK'];
 function fmtC(v,c){try{return new Intl.NumberFormat(c=='INR'?'en-IN':'en-GB',{style:'currency',currency:c,maximumFractionDigits:2}).format(v)}catch(e){return v.toFixed(2)+' '+c}}
-function fxCached(b){try{return JSON.parse(localStorage.getItem('wp_fx_'+b)||'null')}catch(e){return null}}
-function fxGet(b,force){var c=fxCached(b),save=function(o){try{localStorage.setItem('wp_fx_'+b,JSON.stringify(o))}catch(e){}return o};
- if(c&&!force&&Date.now()-c.t<36e5)return Promise.resolve(c);
- return fetch('https://open.er-api.com/v6/latest/'+b).then(function(r){return r.json()}).then(function(j){if(j.result!=='success')throw 0;return save({t:Date.now(),u:(j.time_last_update_unix||0)*1000,r:j.rates})})
-  .catch(function(){return fetch('https://api.frankfurter.app/latest?from='+b).then(function(r){return r.json()}).then(function(j){var r=j.rates||{};r[b]=1;return save({t:Date.now(),u:Date.parse(j.date)||Date.now(),r:r})})})
-  .catch(function(){if(c)return c;throw new Error('Could not get exchange rates. Check your connection.')})}
+function fxCached(){try{return JSON.parse(localStorage.getItem('wp_fxg')||'null')}catch(e){return null}}
+function fxGet(force){var c=fxCached(),save=function(o){try{localStorage.setItem('wp_fxg',JSON.stringify(o))}catch(e){}return o};
+ if(c&&!force&&Date.now()-c.t<3e5)return Promise.resolve(c);
+ return new Promise(function(res,rej){google.script.run.withSuccessHandler(function(o){res(save(o))}).withFailureHandler(function(e){if(c)res(c);else rej(e)}).getRates()})}
 function fxPage(){var m=$('#m'),S=stats(),net=S.e-S.tx,cur=null,cl=CUR.map(function(c){return[c,c]}),
  fs=h('select',null,sopts(cl,FX.f)),ts=h('select',null,sopts(cl,FX.t)),am=h('input',{class:'amt',type:'number',inputmode:'decimal',step:'any',value:FX.a,placeholder:'Amount'}),
- res=h('div',{class:'fxr'},'...'),rt=h('div',{class:'mu'},'Loading live rate...'),
- upd=function(){FX.f=fs.value;FX.t=ts.value;FX.a=am.value;if(!cur||!cur.r[FX.t]){res.textContent='...';return}
-  var x=cur.r[FX.t];res.textContent=fmtC((parseFloat(am.value)||0)*x,FX.t);
-  rt.textContent='1 '+FX.f+' = '+x.toFixed(x<1?4:2)+' '+FX.t+' · updated '+(cur.u?new Date(cur.u).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'recently')},
- load=function(force){var b=FX.f=fs.value;cur=fxCached(b);upd();if(!cur)rt.textContent='Loading live rate...';fxGet(b,force).then(function(o){if(fs.value!=b)return;cur=o;upd()},function(e){if(!cur){rt.textContent=e.message;res.textContent='-'}})};
- fs.onchange=function(){load()};ts.onchange=upd;am.oninput=upd;
- m.append(h('h1',null,'Exchange'),h('p',{class:'sub'},'Live rates. GBP to INR by default.'),
-  h('div',{class:'card fx'},h('div',{class:'fxs'},fs,h('button',{class:'btn g','aria-label':'Swap currencies',onclick:function(){var t=fs.value;fs.value=ts.value;ts.value=t;load()}},'⇄'),ts),am,res,rt,
-   h('div',{class:'row'},h('button',{class:'btn g',onclick:function(){load(1)}},'Refresh rate'),h('button',{class:'btn g',onclick:function(){fs.value='GBP';am.value=Math.max(0,Math.round(net*100)/100);load()}},'Use my net left ('+money(net)+')')),
-   h('div',{class:'mu',style:'font-size:.78rem'},'Rates from ',h('a',{href:'https://www.exchangerate-api.com',target:'_blank',rel:'noopener',style:'color:var(--ac)'},'ExchangeRate-API'),', updated once a day. These are mid-market rates, so your bank or transfer service will differ slightly.')));
+ res=h('div',{class:'fxr'},'...'),rt=h('div',{class:'mu'},'Getting the live Google rate...'),
+ upd=function(){FX.f=fs.value;FX.t=ts.value;FX.a=am.value;if(!cur)return;var a=cur.r[FX.f],b=cur.r[FX.t];
+  if(!a||!b){res.textContent='-';rt.textContent='Google has no rate for '+(!a?FX.f:FX.t)+' right now';return}
+  var x=b/a;res.textContent=fmtC((parseFloat(am.value)||0)*x,FX.t);
+  rt.textContent='1 '+FX.f+' = '+x.toFixed(x<1?4:2)+' '+FX.t+' · Google, checked '+new Date(cur.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})},
+ load=function(force){cur=fxCached();upd();if(!cur)rt.textContent='Getting the live Google rate...';else if(force)rt.textContent='Refreshing...';
+  fxGet(force).then(function(o){cur=o;upd()},function(e){if(!cur){rt.textContent=(e&&e.message)||'Could not get the rate. Check your connection.';res.textContent='-'}})};
+ fs.onchange=upd;ts.onchange=upd;am.oninput=upd;
+ m.append(h('h1',null,'Exchange'),h('p',{class:'sub'},'Live Google rates. GBP to INR by default.'),
+  h('div',{class:'card fx'},h('div',{class:'fxs'},fs,h('button',{class:'btn g','aria-label':'Swap currencies',onclick:function(){var t=fs.value;fs.value=ts.value;ts.value=t;upd()}},'⇄'),ts),am,res,rt,
+   h('div',{class:'row'},h('button',{class:'btn g',onclick:function(){load(1)}},'Refresh rate'),h('button',{class:'btn g',onclick:function(){fs.value='GBP';am.value=Math.max(0,Math.round(net*100)/100);upd()}},'Use my net left ('+money(net)+')')),
+   h('div',{class:'mu',style:'font-size:.78rem'},'Rates come from Google Finance, read through your own Google Sheet, and can lag by a few minutes. This is the mid-market rate, so your bank or transfer service will differ slightly.')));
  load()}
 var PG=false;
 function fmtN(v,f){return f=='m'?money(v):f=='h'?hrs(v):f=='p'?Math.round(v)+'%':f=='r'?money(v)+'/h':String(Math.round(v))}
@@ -231,10 +234,10 @@ function anim(){document.querySelectorAll('[data-n]:not([data-s])').forEach(anim
  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');if(e.dataset.s)animOne(e)});return}
  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var e=en.target;io.unobserve(e);e.classList.add('in');if(e.dataset.s)animOne(e)})},{threshold:.25});els.forEach(function(e){io.observe(e)})}
 function go(v){V=v;PG=true;render();scrollTo(0,0)}
-function render(){if(!D)return;if(!D.savings)D.savings=[];if(!D.payslips)D.payslips=[];var m=$('#m');m.textContent='';document.querySelectorAll('nav button[data-v]').forEach(function(b){b.className=b.dataset.v==V?'on':''});
+function render(){if(!D)return;if(!D.savings)D.savings=[];if(!D.payslips)D.payslips=[];var m=$('#m');m.textContent='';document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.className=(b.dataset.v==V||(V.indexOf('job:')==0&&b.dataset.v=='jobs'))?'on':''});
  if(V=='home')home();else if(V=='dash')dash();else if(V=='exp')expPage();else if(V=='pay')payPage();else if(V=='sav')savPage();else if(V=='fx')fxPage();else if(V=='jobs')jobsPage();else jobPage(V.slice(4));
  if(PG){PG=false;m.classList.remove('pg');void m.offsetWidth;m.classList.add('pg');setTimeout(function(){m.classList.remove('pg')},1100)}anim()}
-document.querySelectorAll('nav button[data-v]').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});$('#hb').onclick=function(){go('home')};
+document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});$('#hb').onclick=function(){go('home')};
 var TH=document.documentElement.dataset.theme||'light';
 function applyTh(){document.documentElement.dataset.theme=TH;$('#th').textContent=TH=='dark'?'\u2600\uFE0E':'\u263E';document.querySelectorAll('meta[name=theme-color]').forEach(function(x){x.removeAttribute('media');x.content=TH=='dark'?'#000000':'#f2f2f7'})}
 $('#th').onclick=function(){TH=TH=='dark'?'light':'dark';try{localStorage.setItem('th',TH)}catch(e){}applyTh()};applyTh();
