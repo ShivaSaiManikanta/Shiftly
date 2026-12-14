@@ -116,7 +116,8 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function face(box, me) {
     box.textContent = me && me.name ? me.name.charAt(0).toUpperCase() : 'S';
-    if (me && me.photo) { var i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onload = function () { box.textContent = ''; box.appendChild(i); }; i.src = me.photo; }
+    var src = g('wp_photo') || (me && me.photo);
+    if (src) { var i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onload = function () { box.textContent = ''; box.appendChild(i); }; i.src = src; }
   }
   function profile() {
     var th = document.getElementById('th'); if (!th) return;
@@ -127,7 +128,11 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
       var o = el('div', 'gp'), c = el('div'), x = el('button', 'x', 'Done'), av = el('div', 'av'), ls = el('div', 'ls'); o.appendChild(c);
       o.onclick = function (e) { if (e.target === o) o.remove(); }; x.onclick = function () { o.remove(); };
       function link(text, url) { var a = el('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; ls.appendChild(a); }
-      face(av, me); c.append(x, av, el('h3', '', me ? me.name : 'Your account'), el('p', '', me ? me.email : (err || 'Loading your profile…')), ls);
+      face(av, me); var wrap = el('div'), pen = el('button', '', '\u270F\uFE0E'), pick = el('input'); wrap.style.cssText = 'clear:both;position:relative;width:92px;margin:0 auto';
+      pen.type = 'button'; pen.setAttribute('aria-label', 'Change photo'); pen.style.cssText = 'position:absolute;right:-4px;bottom:8px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#007aff;color:#fff;padding:0';
+      pick.type = 'file'; pick.accept = 'image/*'; pick.hidden = true; pen.onclick = function () { pick.click(); };
+      pick.onchange = function () { var f = pick.files[0]; if (!f) return; var img = new Image(), url = URL.createObjectURL(f); img.onload = function () { var cv = document.createElement('canvas'), n = Math.min(img.width, img.height); cv.width = cv.height = 256; cv.getContext('2d').drawImage(img, (img.width - n) / 2, (img.height - n) / 2, n, n, 0, 0, 256, 256); URL.revokeObjectURL(url); s('wp_photo', cv.toDataURL('image/jpeg', 0.85)); face(av, me); face(b, me); }; img.src = url; };
+      wrap.append(av, pen, pick); c.append(x, wrap, el('h3', '', me ? me.name : 'Your account'), el('p', '', me ? me.email : (err || 'Loading your profile…')), ls);
       link('Open Shiftly sheet', (me && me.sheet) || 'https://docs.google.com/spreadsheets/');
       link('Open payslips in Drive', (me && me.folder) || 'https://drive.google.com/drive/search?q=Work%20Portfolio%20Payslips');
       var box = el('div', 'ls'), out = el('button', 'r', 'Sign out'); out.onclick = function () { ss('wp_s', ''); r('wp_me'); r('wp_cache'); location.reload(); }; box.appendChild(out); c.appendChild(box);
