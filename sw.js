@@ -1,5 +1,5 @@
 /* Caches the app shell so launches are instant; updates in the background. */
-var V = 'wp-v11', SHELL = ['./', 'index.html', 'shim.js', 'boost.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'favicon-32.png', 'grandhotel.woff2'];
+var V = 'wp-v12', SHELL = ['./', 'index.html', 'shim.js', 'boost.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'favicon-32.png', 'grandhotel.woff2'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));
 });
@@ -11,7 +11,9 @@ self.addEventListener('fetch', function (e) {
   if (q.method !== 'GET' || u.origin !== location.origin) return;
   e.respondWith(caches.open(V).then(function (c) {
     return c.match(q, { ignoreSearch: true }).then(function (hit) {
-      var net = fetch(q).then(function (r) { if (r && r.ok) c.put(q, r.clone()); return r; }).catch(function () { return hit; });
+      var net = /\.(html|js)$|\/$/.test(u.pathname) ? null : fetch(q).then(function (r) { if (r && r.ok) c.put(q, r.clone()); return r; }).catch(function () { return hit; });
+      /* Pages and scripts: newest first, so updates show at once. Saved copy when offline. */
+      if (q.mode === 'navigate' || /\.(html|js)$/.test(u.pathname)) return fetch(q.url, { cache: 'no-cache' }).then(function (r) { if (r && r.ok) c.put(q, r.clone()); return r; }).catch(function () { return hit; });
       return hit || net;
     });
   }));
