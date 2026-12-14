@@ -79,11 +79,24 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left
 .fx input.amt{width:100%;font-size:2rem;font-weight:700;letter-spacing:-.03em;padding:12px 16px}.fxr{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;word-break:break-word}
 .lt{font-size:clamp(1.3rem,5.6vw,2rem);white-space:nowrap;margin-top:6px}
 /* iOS 26 style glass buttons */
-.btn,.b,#dk button.on{border:1px solid rgba(255,255,255,.45)!important;border-radius:980px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 60%),color-mix(in srgb,var(--ac) 86%,transparent)!important;color:#fff!important;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 16px rgba(0,60,160,.22)!important}
+.btn{border:1px solid rgba(255,255,255,.45)!important;border-radius:980px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 60%),color-mix(in srgb,var(--ac) 86%,transparent)!important;color:#fff!important;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 6px 16px rgba(0,60,160,.22)!important}
 .btn.g{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12)),var(--glass)!important;border-color:var(--edge)!important;color:var(--tx)!important}
 .btn.d{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 60%),color-mix(in srgb,var(--rd) 86%,transparent)!important}
 html[data-theme=dark] .btn.g{background:var(--glass2)!important}
-.btn:active,.b:active{transform:scale(.96)}
+.btn:active{transform:scale(.96)}
+/* spacing, forms, dock */
+.gh{margin:18px 16px 6px}.bigc{margin-top:14px}h2{margin:18px 0 8px}h1{margin:.2em 0 .15em}.sub{margin-bottom:12px}.flt{margin:8px 0 12px}
+select,input{-webkit-appearance:none;appearance:none;min-width:0;height:46px;border:1px solid rgba(60,60,67,.32)!important;background-color:var(--cb);line-height:1.3}
+html[data-theme=dark] select,html[data-theme=dark] input{border-color:rgba(255,255,255,.24)!important}
+select{padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,#8a8a8e 50%),linear-gradient(135deg,#8a8a8e 50%,transparent 50%);background-position:calc(100% - 17px) 20px,calc(100% - 12px) 20px;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+.md{grid-template-columns:minmax(0,1fr);overflow-x:hidden}.md label{min-width:0;grid-template-columns:minmax(0,1fr)}.md input,.md select{width:100%;display:block}
+input[type=file]{padding-top:11px;font-size:14px}.flt>*{flex:1 1 140px}
+.fx input.amt{height:auto}
+@media(max-width:600px){.tw table,.tw tbody{display:block}.tw tr{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--ln);padding:6px 0}.tw tr:first-child{display:none}.tw td{border:0;padding:3px 6px;text-align:left!important}.tw td:first-child{flex-basis:100%;font-weight:600}.tw td:last-child:has(button){margin-left:auto}}
+#dk{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.65);-webkit-backdrop-filter:blur(8px) saturate(180%);backdrop-filter:blur(8px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 8px 28px rgba(0,0,0,.14)}
+html[data-theme=dark] #dk{background:rgba(40,40,45,.25);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 8px 28px rgba(0,0,0,.5)}
+#dk button.on{color:var(--ac);background:rgba(120,120,128,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.6);transform:none}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><p class="empty">Loading your workbook...</p></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="dash" aria-label="Dashboard" title="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></button><button data-v="pay" aria-label="Payslips" title="Payslips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="fx" aria-label="Exchange" title="Exchange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></button></div><div id="tt"></div>
@@ -97,7 +110,7 @@ setInterval(function(){var e=document.getElementById('gr');if(e){var t=greet();i
 function ds(x){return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())}
 function dt(s){return new Date(s+'T00:00:00')}
 var TODAY=ds(new Date());F.m=TODAY.slice(0,7);
-var money=function(n){n=+n;return(n<0?'-':'')+'£'+Math.abs(n).toFixed(2)},hrs=function(n){return(+n).toFixed(2).replace(/\.?0+$/,'')+' h'};
+var money=function(n){n=Math.round(+n*100)/100;return(n<0?'-':'')+'£'+Math.abs(n).toFixed(2)},hrs=function(n){return(+n).toFixed(2).replace(/\.?0+$/,'')+' h'};
 function h(t,a){var e=document.createElement(t);for(var k in a||{}){if(a[k]==null)continue;if(k=='class')e.className=a[k];else if(k.slice(0,2)=='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k])}
  [].slice.call(arguments,2).forEach(function f(c){if(c==null||c===false)return;if(Array.isArray(c))return c.forEach(f);e.append(c.nodeType?c:document.createTextNode(c))});return e}
 function toast(t,er){var e=$('#tt');e.textContent=t;e.className='on'+(er?' er':'');clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=''},2600)}
@@ -122,10 +135,10 @@ function pie(title,sl,fmt){var tot=sl.reduce(function(s,x){return s+x.v},0),g=[]
  return h('div',{class:'card'},h('h3',null,title),h('div',{class:'mu'},label()),h('div',{class:'pie',style:'margin-top:14px'},
   h('div',{class:'dw'},h('div',{class:'dn',style:'background:'+(tot?'conic-gradient('+g.join(',')+')':'var(--ln)')}),h('span',{'data-n':tot,'data-f':fmt===money?'m':'h'},fmt(tot))),
   h('ul',{class:'lg'},tot?sl.map(function(x,i){return h('li',null,h('i',{style:'background:'+PAL[i%8]}),x.l,h('em',null,fmt(x.v)))}):h('li',null,'No data in this period'))))}
-function buckets(entries,r){var days=(dt(r[1])-dt(r[0]))/864e5,m={},o=[],multi=entries.some(function(e){return e.date.slice(0,7)!=entries[0].date.slice(0,7)});
+function buckets(entries,r){var days=(dt(r[1])-dt(r[0]))/864e5,m={},o=[],multi=entries.some(function(e){return e.date.slice(0,7)!=entries[0].date.slice(0,7)}),yrs=entries.some(function(e){return e.date.slice(0,4)!=entries[0].date.slice(0,4)});
  entries.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(e){var d=dt(e.date),k;
   if(days<=7&&F.p!='all')k=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'});
-  else{var w=Math.min(4,Math.ceil(d.getDate()/7));k=(multi?d.toLocaleDateString('en-GB',{month:'short'})+' ':'')+'Week '+w}
+  else{var w=Math.min(4,Math.ceil(d.getDate()/7));k=(multi?d.toLocaleDateString('en-GB',yrs?{month:'short',year:'2-digit'}:{month:'short'})+' ':'')+'Week '+w}
   if(!(k in m)){m[k]=0;o.push(k)}m[k]+=e.hours});return o.map(function(k){return{l:k,v:m[k]}})}
 function form(title,fields,onSave,extra){var o=h('div',{class:'ov'}),vals={};
  var md=h('div',{class:'md'},h('h3',null,title),fields.map(function(f){var i=f.opts?h('select',null,f.opts.map(function(x){var e=h('option',{value:x},x);if(x==f.val)e.selected=true;return e})):h('input',{type:f.type,accept:f.acc,step:f.step||'any',value:f.val==null?'':f.val,placeholder:f.ph||''});if(f.dis)i.disabled=true;vals[f.k]=i;return h('label',null,f.label,i)}),
@@ -136,7 +149,7 @@ function jobForm(j){form(j?'Edit job':'New job',[{k:'name',label:'Job name',type
 function entryForm(j,e){form(e?'Edit shift':'Add shift - '+j.name,[{k:'date',label:'Date',type:'date',val:e?e.date:TODAY},{k:'start',label:'Start',type:'time',val:e&&e.start},{k:'end',label:'End',type:'time',val:e&&e.end}],function(r){api('saveJobEntry',j.sheet,e?e.row:null,r)},h('div',{class:'mu'},'Hours and earnings are calculated by your sheet. Overnight shifts work.'))}
 function expForm(e){form(e?'Edit expense':'Add expense',[{k:'date',label:'Date',type:'date',val:e?e.date:TODAY},{k:'category',label:'Category',opts:D.cats,val:e&&e.category},{k:'desc',label:'Description',type:'text',val:e&&e.desc},{k:'amount',label:'Amount (£)',type:'number',val:e&&e.amount}],function(r){api('saveExpense',e?e.row:null,r)})}
 function del(sheet,row,what){if(confirm('Delete this '+what+'? This removes the row from your sheet.'))api('delEntry',sheet,row)}
-function weekHrs(j){var x=dt(TODAY);x.setDate(x.getDate()-(x.getDay()+6)%7);var a=ds(x);return sum(j.entries.filter(function(e){return e.date>=a}),'hours')}
+function weekHrs(j){var x=dt(TODAY);x.setDate(x.getDate()-(x.getDay()+6)%7);var a=ds(x);x.setDate(x.getDate()+6);var z=ds(x);return sum(j.entries.filter(function(e){return e.date>=a&&e.date<=z}),'hours')}
 function mon(s){var x=dt(s);x.setDate(x.getDate()-(x.getDay()+6)%7);return ds(x)}
 function best(o,k){var b=null;for(var x in o)if(!b||o[x][k]>b[1])b=[x,o[x][k]];return b}
 function wl(s){var a=dt(s),b=new Date(a),f={day:'numeric',month:'short'};b.setDate(b.getDate()+6);return a.toLocaleDateString('en-GB',f)+' - '+b.toLocaleDateString('en-GB',f)}
@@ -195,7 +208,7 @@ function dash(){var m=$('#m'),r=range(),jobs=D.jobs.filter(function(j){return F.
  m.append(h('h1',null,'Dashboard'),h('p',{class:'sub'},label()),filterBar(true),h('div',{class:'kpis'},[['Hours worked',eh,'h'],['Earnings',en,'m'],['Expenses',xs,'m'],['Net left after all expenses',en-xs,'m']].map(function(k,i){return h('div',{class:'card kpi'},h('span',{class:'mu'},k[0]),h('b',{style:i==3?'color:var(--'+(en-xs<0?'rd':'gr')+')':'','data-n':k[1],'data-f':k[2]},fmtN(k[1],k[2])))})),
   h('h2',null,'Summary by job'),h('div',{class:'card tw'},h('table',null,h('tr',null,['Job','Hours','Earnings','Share of hours'].map(function(x,i){return h('th',{class:i?'n':''},x)})),per.map(function(p){return h('tr',null,h('td',null,p.j.name),h('td',{class:'n'},hrs(p.h)),h('td',{class:'n'},money(p.n)),h('td',{class:'n'},eh?Math.round(p.h/eh*100)+'%':'-'))}))),
   h('h2',null,'Hours worked'),h('div',{class:'grid'},per.map(function(p){return pie(p.j.name,buckets(p.e,r),hrs)})),
-  h('h2',null,'Spending'),h('div',{class:'grid'},pie('Expenses by category',D.cats.map(function(c){return{l:c,v:sum(ex.filter(function(e){return e.category==c}),'amount')}}).filter(function(x){return x.v>0}),money)))}
+  h('h2',null,'Spending'),h('div',{class:'grid'},pie('Expenses by category',D.cats.concat(['']).map(function(c){return{l:c||'Uncategorised',v:sum(ex.filter(function(e){return e.category==c}),'amount')}}).filter(function(x){return x.v>0}),money)))}
 var PY='all',PJ='all';
 function sopts(l,v){return l.map(function(o){var e=h('option',{value:o[0]},o[1]);if(o[0]==v)e.selected=true;return e})}
 function payForm(){var jobs=D.jobs.map(function(j){return j.name}).concat(['Other']);
