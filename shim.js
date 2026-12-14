@@ -1,5 +1,5 @@
 /* Shiftly shim: PIN + Face ID lock, instant start from cache, serialised writes. */
-var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3mqPq2XH0tVbeoLl_8-FNA02MQU51XgvMh4hGQSWDUbNGYoBoPvP3g/exec'; // ends in /exec
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4-DPAkPWJ-WBtYWEWaqt3KGJ_jG_-EAXeeDN77H9RZAf0stDiruhpHS8KPArpPmXhsg/exec'; // ends in /exec
 
 (function () {
   function g(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -52,20 +52,32 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
   }
   var enabled = function () { return g('wp_fid') === '1' && !!g('wp_cid'); };
 
-  /* ---------- Lock screen ---------- */
+  /* ---------- Lock screen: opens with Face ID, falls back to PIN ---------- */
   var readyRes, ready = new Promise(function (res) { readyRes = res; }), lockEl = null, hiddenAt = 0;
   if (!enabled()) readyRes();
   function showLock(auto) {
     if (lockEl) return;
     var b = box('Shiftly', 'Locked'); lockEl = b.o;
     function done() { if (lockEl) lockEl.remove(); lockEl = null; hiddenAt = 0; readyRes(); }
-    function face() { verify().then(done, function () { b.p.textContent = 'Face ID did not work. Try again or use your PIN.'; }); }
-    btn(b.bx, 'Unlock with Face ID', face);
-    var pi = document.createElement('input'); pi.type = 'password'; pi.inputMode = 'numeric'; pi.placeholder = 'PIN'; pi.style.display = 'none'; b.bx.appendChild(pi);
-    pi.onkeydown = function (e) { if (e.key === 'Enter') { if (pi.value.trim() === getPin()) done(); else { pi.value = ''; b.p.textContent = 'Wrong PIN'; } } };
-    btn(b.bx, 'Use PIN instead', function () { pi.style.display = 'block'; pi.focus(); }, 'g');
-    lockEl._done = done; lockEl._face = face;
-    if (auto) setTimeout(face, 150);
+    var pw = document.createElement('div'); pw.style.display = 'none';
+    var pi = document.createElement('input'); pi.type = 'password'; pi.inputMode = 'numeric'; pi.placeholder = 'PIN'; pw.appendChild(pi);
+    function tryPin() {
+      if (!getPin() || pi.value.trim() === getPin()) done();
+      else { pi.value = ''; b.p.textContent = 'Wrong PIN. Try again.'; }
+    }
+    btn(pw, 'Unlock', tryPin); pi.onkeydown = function (e) { if (e.key === 'Enter') tryPin(); };
+    function showPin(msg) { pw.style.display = 'block'; if (msg) b.p.textContent = msg; pi.focus(); }
+    function face(manual) {
+      verify().then(done, function () {
+        if (manual) showPin('Face ID did not recognise you. Enter your PIN.');
+        else b.p.textContent = 'Tap below to unlock with Face ID';
+      });
+    }
+    btn(b.bx, 'Unlock with Face ID', function () { face(true); });
+    b.bx.appendChild(pw);
+    btn(b.bx, 'Use PIN instead', function () { showPin(); }, 'g');
+    lockEl._done = done; lockEl._face = function () { face(false); };
+    if (auto) setTimeout(function () { face(false); }, 150);
   }
   if (enabled()) showLock(true);
   document.addEventListener('visibilitychange', function () {
@@ -73,19 +85,21 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
     if (document.hidden) { hiddenAt = Date.now(); showLock(false); }
     else if (lockEl) { if (hiddenAt && Date.now() - hiddenAt < 30000) lockEl._done(); else lockEl._face(); }
   });
-  function menu() {
-    if (lockEl) return;
-    var b = box('Face ID', enabled() ? 'Face ID lock is on.' : 'Open the app with Face ID instead of typing your PIN.');
-    var close = function () { b.o.remove(); };
-    if (enabled()) {
-      btn(b.bx, 'Lock now', function () { close(); showLock(false); });
-      btn(b.bx, 'Turn off Face ID', function () { r('wp_fid'); r('wp_cid'); close(); note('Face ID turned off'); }, 'g');
-    } else btn(b.bx, 'Turn on Face ID', function () {
-      enroll().then(function () { close(); note('Face ID is on'); }, function () { b.p.textContent = 'Could not set up Face ID on this device.'; });
+
+  /* First launch: ask once, like other apps, to unlock with Face ID. */
+  function offerFace() {
+    if (lockEl || enabled() || !window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return;
+    PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function (ok) {
+      if (!ok || enabled()) return;
+      var b = box('Unlock with Face ID?', 'Open Shiftly with just a look. If Face ID does not recognise you, it asks for your PIN.');
+      var close = function () { s('wp_fidq', '1'); b.o.remove(); };
+      btn(b.bx, 'Allow Face ID', function () {
+        enroll().then(function () { s('wp_fidq', '1'); b.o.remove(); note('Face ID is on'); },
+          function () { b.p.textContent = 'Could not set up Face ID. Try again, or choose Not now.'; });
+      });
+      btn(b.bx, 'Not now', close, 'g');
     });
-    btn(b.bx, 'Cancel', close, 'g');
   }
-  var lk = document.getElementById('lk'); if (lk) lk.onclick = menu;
 
   /* ---------- Network: PIN, serialised writes, instant start from cache ---------- */
   var chain = Promise.resolve(), boot = true, offered = false;
@@ -95,7 +109,7 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
         .then(function (x) { return x.json(); }, function () { throw new Error('Can\'t reach your sheet. Check your connection.'); });
     }).then(function (res) {
       if (res.ok) {
-        if (!offered && !enabled() && !g('wp_fidq')) { offered = true; s('wp_fidq', '1'); setTimeout(menu, 1500); }
+        if (!offered && !enabled() && !g('wp_fidq')) { offered = true; setTimeout(offerFace, 400); }
         return res.data;
       }
       if (res.error === 'Wrong PIN') { r('wp_pin'); return askPin('Wrong PIN. Try again.').then(function () { return call(fn, args); }); }
@@ -104,7 +118,7 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
   }
   function exec(fn, args) {
     if (fn === 'getData') return call(fn, args).then(function (d) { s('wp_cache', JSON.stringify(d)); return d; });
-    if (fn === 'getPayslipData') return call(fn, args);
+    if (fn === 'getPayslipData' || fn === 'getRates') return call(fn, args);
     var p = chain.then(function () { return call(fn, args); }); chain = p.catch(function () {}); return p;
   }
   function make(ok, bad) {
