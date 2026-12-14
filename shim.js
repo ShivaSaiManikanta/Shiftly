@@ -51,7 +51,7 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
         post(pin, 'ping').then(function (res) {
           if (res.ok) {
             PIN = pin; ss('wp_s', pin); loginP = null; document.removeEventListener('keydown', key);
-            o.classList.add('out'); setTimeout(function () { o.remove(); }, 380); resolve(pin);
+            o.tc.remove(); o.classList.add('out'); setTimeout(function () { o.remove(); }, 380); resolve(pin);
           } else bad(res.error === 'Wrong PIN' ? 'Incorrect PIN. Try again.' : (res.error || 'Could not log in'));
         }, function (e) { bad(e.message || 'Could not log in'); });
       }
@@ -67,6 +67,7 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
         if (/^\d$/.test(e.key)) add(e.key); else if (e.key === 'Backspace') del(); else if (e.key === 'Enter') submit();
       }
       document.addEventListener('keydown', key);
+      var tc = document.createElement('meta'); tc.name = 'theme-color'; tc.content = '#0b1f3a'; document.head.insertBefore(tc, document.head.firstChild); o.tc = tc;
       dots(); document.body.appendChild(o);
     });
     return loginP;
@@ -112,3 +113,4 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
   window.google = { script: { run: make(null, null) } };
   if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 })();
+
