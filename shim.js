@@ -1,5 +1,5 @@
 /* Shiftly shim: PIN + Face ID lock, instant start from cache, serialised writes. */
-var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby4-DPAkPWJ-WBtYWEWaqt3KGJ_jG_-EAXeeDN77H9RZAf0stDiruhpHS8KPArpPmXhsg/exec'; // ends in /exec
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3mqPq2XH0tVbeoLl_8-FNA02MQU51XgvMh4hGQSWDUbNGYoBoPvP3g/exec'; // ends in /exec
 
 (function () {
   function g(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
