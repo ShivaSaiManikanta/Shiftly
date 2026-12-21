@@ -232,15 +232,15 @@ function homeMonth(R,A,mo){var lm=ds(new Date(+mo.slice(0,4),+mo.slice(5)-2,1)).
 function homeOngoing(R,A){var mo=TODAY.slice(0,7),cov={};(D.salaries||[]).forEach(function(s){cov[s.sheet+'|'+s.month]=1});
  var sh=[],jobs=[];D.jobs.forEach(function(j){if(cov[j.sheet+'|'+mo])return;var es=j.entries.filter(function(e){return e.date.slice(0,7)==mo&&e.date<=TODAY});es.forEach(function(e){sh.push(e)});
   if(es.length)jobs.push({j:j,e:sum(es,'earn'),h:sum(es,'hours'),n:es.length})});
- var o=A.m[mo],ex=o&&o.x>0?[]:D.expenses.filter(function(e){return e.date.slice(0,7)==mo&&e.date<=TODAY}),span='1 '+dt(TODAY).toLocaleDateString('en-GB',{month:'short'})+' – '+fd(TODAY);
+ var ex=D.expenses.filter(function(e){return e.date.slice(0,7)==mo&&e.date<=TODAY}),inSal=(A.m[mo]||{x:0}).x,lx=sum(ex,'amount'),left=Math.max(0,lx-inSal),span='1 '+dt(TODAY).toLocaleDateString('en-GB',{month:'short'})+' – '+fd(TODAY);
  R.append(grp('Ongoing · '+ml(mo,1),[row('£','#34c759','Earned so far','Shifts since '+span.split(' – ')[0]+', not in your salaries yet',N(sum(sh,'earn'),'m')),
   row('◷','#007aff','Hours',sh.length+(sh.length==1?' shift':' shifts'),N(sum(sh,'hours'),'h')),
-  row('↓','#ff9500','Spent',o&&o.x>0?'This month\'s expenses are in your salaries log':ex.length+(ex.length==1?' expense':' expenses')+' logged this month',N(sum(ex,'amount'),'m'))]));
+  row('↓','#ff9500','Spent',ex.length+(ex.length==1?' expense':' expenses')+' logged since '+span.split(' – ')[0]+(inSal>0?', minus '+money(inSal)+' already in your salaries log':', not in your salaries yet'),N(left,'m'))]));
  if(sh.length){var W={};sh.forEach(function(e){var w=mon(e.date);W[w]=W[w]||{e:0,h:0};W[w].e+=e.earn;W[w].h+=e.hours});
   R.append(dualBars('Week by week',Object.keys(W).sort().map(function(w){return{l:dt(w).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),e:W[w].e,h:W[w].h}}),'Weeks start on Monday. This month\'s ongoing shifts only.'))}
  R.append(jobs.length?grp('By job',jobs.map(function(x){return row('◷','#007aff',x.j.name,x.n+(x.n==1?' shift':' shifts')+' · '+hrs(x.h),N(x.e,'m'))}))
   :grp('By job',[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No ongoing shifts this month. Shifts for jobs with a salary this month are already counted there.'))]));
- R.append(catGrp(ex,'Ongoing expenses by category'))}
+ var cg=catGrp(ex,'Ongoing expenses by category');if(inSal>0&&ex.length)cg.querySelector('.gl').append(h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'Already in your salaries log'),h('div',{class:'gv'},'-'+money(Math.min(inSal,lx)))));R.append(cg)}
 /* Home: choose which month the "This month" card (and the six-month graph) shows */
 var HM=null,HV='all';try{var hv0=localStorage.getItem('wp_hv');HV=hv0=='month'||hv0=='ongoing'?hv0:'all'}catch(e){}
 function monthOpts(){var cur=TODAY.slice(0,7),min='2026-01',lo=function(k){if(k&&k<min)min=k};
