@@ -27,7 +27,7 @@
       if (a[0]) { var e2 = D.expenses.filter(function (x) { return x.row == a[0]; })[0]; if (e2) for (var k2 in n2) e2[k2] = n2[k2]; }
       else { n2.row = 0; n2.pend = 1; D.expenses.push(n2); }
     } else if (fn == 'saveSaving') {
-      var o3 = a[1], n3 = { date: o3.date, amount: parseFloat(o3.amount) || 0 };
+      var o3 = a[1], n3 = { date: o3.date, amount: parseFloat(o3.amount) || 0, rate: parseFloat(o3.rate) || null, inr: o3.inr === '' || o3.inr == null ? null : parseFloat(o3.inr) || 0 };
       if (a[0]) { var e3 = D.savings.filter(function (x) { return x.row == a[0]; })[0]; if (e3) for (var k3 in n3) e3[k3] = n3[k3]; }
       else { n3.row = 0; n3.pend = 1; D.savings.push(n3); }
     } else if (fn == 'delEntry') {
