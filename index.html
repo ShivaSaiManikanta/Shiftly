@@ -227,20 +227,19 @@ function homeMonth(R,A,mo){var lm=ds(new Date(+mo.slice(0,4),+mo.slice(5)-2,1)).
  if(o.list.length)R.append(dualBars('By job',o.list.map(function(s){return{l:(jobBySheet(s.sheet)||{}).name||s.job,e:s.amount,h:s.hours||0}}),'Salary and hours you entered for each job this month.'));
  else R.append(grp('By job',[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No salaries for '+ml(mo,1)+'. Add one from a job\'s page or View salaries.'))]));
  R.append(catGrp(D.expenses.filter(function(e){return e.date.slice(0,7)==mo}),'Logged expenses by category'))}
-/* Ongoing tab: shifts and expenses you have logged that are not yet covered by a salary entry.
-   A shift is ongoing if its job has no salary for that month; an expense is ongoing if that month has no
-   expenses in your salaries log. */
-function homeOngoing(R,A){var cov={};(D.salaries||[]).forEach(function(s){cov[s.sheet+'|'+s.month]=1});
- var sh=[],jobs=[];D.jobs.forEach(function(j){var es=j.entries.filter(function(e){return !cov[j.sheet+'|'+e.date.slice(0,7)]});es.forEach(function(e){sh.push(e)});
-  if(es.length){var mos={};es.forEach(function(e){mos[e.date.slice(0,7)]=1});jobs.push({j:j,e:sum(es,'earn'),h:sum(es,'hours'),n:es.length,mos:Object.keys(mos).sort()})}});
- var ex=D.expenses.filter(function(e){var o=A.m[e.date.slice(0,7)];return !(o&&o.x>0)}),E=sum(sh,'earn'),H=sum(sh,'hours'),X=sum(ex,'amount'),
-  ds2=sh.map(function(e){return e.date}).concat(ex.map(function(e){return e.date})).sort(),span=ds2.length?fd(ds2[0])+' – '+fd(ds2[ds2.length-1]):'';
- R.append(grp('Ongoing',[row('£','#34c759','Earned so far',span?'Estimate from shifts not in your salaries yet':'Nothing ongoing',N(E,'m')),row('◷','#007aff','Hours',sh.length+(sh.length==1?' shift':' shifts'),N(H,'h')),
-  row('↓','#ff9500','Spent',ex.length+(ex.length==1?' expense':' expenses')+' not in your salaries log',N(X,'m')),row('✓','#af52de','Net left',span||null,N(E-X,'m'))]));
- if(!sh.length&&!ex.length){R.append(grp(null,[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'Everything you have logged is already covered by your salaries.'))]));return}
+/* Ongoing tab: this month so far (from the 1st), counting only what is not in your salaries yet.
+   Shifts count if their job has no salary for this month; expenses count if this month has no expenses in your salaries log. */
+function homeOngoing(R,A){var mo=TODAY.slice(0,7),cov={};(D.salaries||[]).forEach(function(s){cov[s.sheet+'|'+s.month]=1});
+ var sh=[],jobs=[];D.jobs.forEach(function(j){if(cov[j.sheet+'|'+mo])return;var es=j.entries.filter(function(e){return e.date.slice(0,7)==mo&&e.date<=TODAY});es.forEach(function(e){sh.push(e)});
+  if(es.length)jobs.push({j:j,e:sum(es,'earn'),h:sum(es,'hours'),n:es.length})});
+ var o=A.m[mo],ex=o&&o.x>0?[]:D.expenses.filter(function(e){return e.date.slice(0,7)==mo&&e.date<=TODAY}),span='1 '+dt(TODAY).toLocaleDateString('en-GB',{month:'short'})+' – '+fd(TODAY);
+ R.append(grp('Ongoing · '+ml(mo,1),[row('£','#34c759','Earned so far','Shifts since '+span.split(' – ')[0]+', not in your salaries yet',N(sum(sh,'earn'),'m')),
+  row('◷','#007aff','Hours',sh.length+(sh.length==1?' shift':' shifts'),N(sum(sh,'hours'),'h')),
+  row('↓','#ff9500','Spent',o&&o.x>0?'This month\'s expenses are in your salaries log':ex.length+(ex.length==1?' expense':' expenses')+' logged this month',N(sum(ex,'amount'),'m'))]));
  if(sh.length){var W={};sh.forEach(function(e){var w=mon(e.date);W[w]=W[w]||{e:0,h:0};W[w].e+=e.earn;W[w].h+=e.hours});
-  var wk=Object.keys(W).sort().slice(-6);R.append(dualBars('Week by week',wk.map(function(w){return{l:dt(w).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),e:W[w].e,h:W[w].h}}),'Weeks start on Monday. Shows up to the last six weeks of ongoing shifts.'))}
- if(jobs.length)R.append(grp('By job',jobs.map(function(x){return row('◷','#007aff',x.j.name,x.n+(x.n==1?' shift':' shifts')+' · '+hrs(x.h)+' · '+x.mos.map(function(k){return ml(k)}).join(', '),N(x.e,'m'))})));
+  R.append(dualBars('Week by week',Object.keys(W).sort().map(function(w){return{l:dt(w).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),e:W[w].e,h:W[w].h}}),'Weeks start on Monday. This month\'s ongoing shifts only.'))}
+ R.append(jobs.length?grp('By job',jobs.map(function(x){return row('◷','#007aff',x.j.name,x.n+(x.n==1?' shift':' shifts')+' · '+hrs(x.h),N(x.e,'m'))}))
+  :grp('By job',[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No ongoing shifts this month. Shifts for jobs with a salary this month are already counted there.'))]));
  R.append(catGrp(ex,'Ongoing expenses by category'))}
 /* Home: choose which month the "This month" card (and the six-month graph) shows */
 var HM=null,HV='all';try{var hv0=localStorage.getItem('wp_hv');HV=hv0=='month'||hv0=='ongoing'?hv0:'all'}catch(e){}
