@@ -179,54 +179,71 @@ function stats(){var S={w:{},m:{},jE:{},h:0,e:0,n:0,tx:0,lg:null,se:0,ms:{}};
  D.expenses.forEach(function(e){var k=e.date.slice(0,7);S.m[k]=S.m[k]||{e:0,h:0,x:0};S.m[k].x+=e.amount;S.tx+=e.amount});return S}
 function row(ic,col,t,sub,val,vc){return h('div',{class:'gr'+(ic?'':' ni')},ic?h('span',{class:'gi',style:'background:'+col},ic):null,h('div',{class:'gt2'},t,sub?h('small',null,sub):null),h('div',{class:'gv',style:vc?'color:'+vc:''},val))}
 function grp(t,rows){return h('section',{class:'rv'},t?h('div',{class:'gh'},t):null,h('div',{class:'gl'},rows))}
-function home(){var m=$('#m'),S=stats(),SV=sum(D.savings||[],'amount'),now=TODAY.slice(0,7),mo=HV=='month'&&HM&&HM<=now?HM:now,Y=+mo.slice(0,4),M=+mo.slice(5),lm=ds(new Date(Y,M-2,1)).slice(0,7),
- cm=S.m[mo]||{e:0,h:0,x:0},pm=S.m[lm]||{e:0,h:0,x:0},net=S.se-S.tx,rate=S.se>0?Math.max(0,Math.min(100,net/S.se*100)):0,
- ch=pm.e>0?(cm.e-pm.e)/pm.e*100:null,wk=Object.keys(S.w).length||1,R=h('div',{class:'ios'});
+function home(){var m=$('#m'),A=salAgg(),SV=sum(D.savings||[],'amount'),now=TODAY.slice(0,7),R=h('div',{class:'ios'});
  R.append(h('h1',{class:'lt'},h('span',{id:'gr'},greet())),h('p',{class:'ld'},dt(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})));
- /* Overview (all time) | This month switch */
- R.append(h('div',{class:'segr'},h('div',{class:'seg',role:'tablist','aria-label':'Home view'},[['all','Overview'],['month','This month']].map(function(o){
+ R.append(h('div',{class:'segr'},h('div',{class:'seg',role:'tablist','aria-label':'Home view'},[['all','Overview'],['month','Month'],['ongoing','Ongoing']].map(function(o){
   return h('button',{type:'button',role:'tab','aria-selected':String(HV==o[0]),class:HV==o[0]?'on':'',onclick:function(){if(HV==o[0])return;HV=o[0];try{localStorage.setItem('wp_hv',HV)}catch(e){}render()}},o[1])}))));
- if(HV=='month'){homeMonth(R,S,mo,lm,cm,ch);m.append(R);return}
- R.append(h('div',{class:'bigc rv'},h('span',{class:'mu'},'Net left after all expenses'),h('b',null,N(net,'m')),h('span',{class:'mu'},'All your salaries, minus everything you spent'),
+ if(HV=='month')homeMonth(R,A,HM&&HM<=now?HM:now);else if(HV=='ongoing')homeOngoing(R,A);else homeAll(R,A,SV);
+ m.append(R)}
+/* Totals from the salaries log only: per month (all jobs added together) and all time */
+function salAgg(){var A={m:{},e:0,h:0,x:0,n:0,eh:0};(D.salaries||[]).forEach(function(s){var o=A.m[s.month]||(A.m[s.month]={e:0,h:0,x:0,list:[]});
+ o.e+=s.amount;o.h+=s.hours||0;o.x+=s.expenses||0;o.list.push(s);A.e+=s.amount;A.h+=s.hours||0;A.x+=s.expenses||0;A.n++;if(s.hours)A.eh+=s.amount});return A}
+function homeAll(R,A,SV){var net=A.e-A.x,rate=A.e>0?Math.max(0,Math.min(100,net/A.e*100)):0,now=TODAY.slice(0,7),Y=+now.slice(0,4),M=+now.slice(5);
+ R.append(h('div',{class:'bigc rv'},h('span',{class:'mu'},'Net left after all expenses'),h('b',null,N(net,'m')),h('span',{class:'mu'},'All your salaries, minus the expenses in your salaries log'),
   h('div',{class:'bar',style:'margin-top:18px'},h('i',{style:'width:'+rate+'%;background:var(--gr);box-shadow:none'})),
-  h('div',{class:'mu',style:'display:flex;justify-content:space-between'},h('span',null,'Share left over'),h('span',null,S.se>0?Math.round(rate)+'%':'-'))));
- R.append(grp('All time',[row('£','#34c759','Total earned',(D.salaries||[]).length?'Sum of all your salaries':'Add salaries to see this',N(S.se,'m')),row('◷','#007aff','Hours worked',null,N(S.h,'h')),row('↓','#ff9500','Spent',null,N(S.tx,'m')),row('◆','#af52de','Total saved',null,N(SV,'m'))]));
- if(S.n||S.sal){
-  var ks=[];for(var i=5;i>=0;i--)ks.push(ds(new Date(Y,M-1-i,1)).slice(0,7));
-  var mx=Math.max.apply(null,ks.map(function(k){var o=S.m[k]||{e:0,x:0};return Math.max(o.e,o.x)}).concat([1]));
-  R.append(h('section',{class:'rv'},h('div',{class:'gh'},'Last six months'),h('div',{class:'gl cp'},h('div',{class:'bars'},ks.map(function(k){var o=S.m[k]||{e:0,x:0};return h('div',{class:'bc'},h('div',{class:'bp'},h('i',{class:'b b1',title:'Earned '+money(o.e),style:'height:'+o.e/mx*100+'%'}),h('i',{class:'b b2',title:'Spent '+money(o.x),style:'height:'+o.x/mx*100+'%'})),h('span',{class:'mu'},ml(k)))})),
-   h('div',{class:'row mu',style:'margin-top:14px'},h('span',null,h('i',{class:'dot',style:'background:var(--ac)'}),'Earned'),h('span',null,h('i',{class:'dot',style:'background:#ff375f'}),'Spent')))));
-  var bw=best(S.w,'e'),bm=best(S.m,'e'),bh=best(S.m,'h');
-  R.append(grp('Highlights',[row('★','#ff9500','Best week',wl(bw[0]),N(bw[1],'m')),row('★','#ff9500','Best month',ml(bm[0],1),N(bm[1],'m')),row('◷','#007aff','Most hours in a month',ml(bh[0],1),N(bh[1],'h')),row('£','#30b0c7','Average per week','Across weeks you worked',N(S.e/wk,'m')),row('£','#30b0c7','Average per hour',null,N(S.h?S.e/S.h:0,'r'))]));
- }
- R.append(catGrp(D.expenses,sum(D.salaries||[],'expenses')));
+  h('div',{class:'mu',style:'display:flex;justify-content:space-between'},h('span',null,'Share left over'),h('span',null,A.e>0?Math.round(rate)+'%':'-'))));
+ var src=A.n?'From your salaries log':'Add salaries to see this';
+ R.append(grp('All time',[row('£','#34c759','Total earned',A.n?'Sum of all your salaries':src,N(A.e,'m')),row('◷','#007aff','Hours worked',src,N(A.h,'h')),row('↓','#ff9500','Spent',src,N(A.x,'m')),row('◆','#af52de','Total saved',null,N(SV,'m'))]));
+ if(A.n){var ks=[];for(var i=5;i>=0;i--)ks.push(ds(new Date(Y,M-1-i,1)).slice(0,7));
+  var mx=Math.max.apply(null,ks.map(function(k){var o=A.m[k]||{e:0,x:0};return Math.max(o.e,o.x)}).concat([1]));
+  R.append(h('section',{class:'rv'},h('div',{class:'gh'},'Last six months'),h('div',{class:'gl cp'},h('div',{class:'bars'},ks.map(function(k){var o=A.m[k]||{e:0,x:0};return h('div',{class:'bc'},h('div',{class:'bp'},h('i',{class:'b b1',title:'Earned '+money(o.e),style:'height:'+o.e/mx*100+'%'}),h('i',{class:'b b2',title:'Spent '+money(o.x),style:'height:'+o.x/mx*100+'%'})),h('span',{class:'mu'},ml(k)))})),
+   h('div',{class:'row mu',style:'margin-top:14px'},h('span',null,h('i',{class:'dot',style:'background:var(--ac)'}),'Earned'),h('span',null,h('i',{class:'dot',style:'background:#ff375f'}),'Spent')))))}
+ /* Highlights, all time. Best week comes from your logged shifts (salaries are monthly); the rest from your salaries log. */
+ var W={};D.jobs.forEach(function(j){j.entries.forEach(function(e){var w=mon(e.date);W[w]=W[w]||{e:0};W[w].e+=e.earn})});
+ var bw=best(W,'e'),bm=best(A.m,'e'),bh=best(A.m,'h'),days=Object.keys(A.m).reduce(function(t,k){return t+new Date(+k.slice(0,4),+k.slice(5),0).getDate()},0);
+ if(bw||A.n)R.append(grp('Highlights',[row('★','#ff9500','Best week',bw?wl(bw[0])+' · from your shifts':'No shifts logged yet',N(bw?bw[1]:0,'m')),row('★','#ff9500','Best month',bm?ml(bm[0],1):'No salaries yet',N(bm?bm[1]:0,'m')),
+  row('◷','#007aff','Most hours in a month',bh&&bh[1]?ml(bh[0],1):'Add hours to your salaries',N(bh?bh[1]:0,'h')),row('£','#30b0c7','Average per week','Across all your salary months',N(days?A.e/(days/7):0,'m')),row('£','#30b0c7','Average per hour','Salaries that have hours',N(A.h?A.eh/A.h:0,'r'))]));
+ R.append(catGrp(D.expenses,'Spending by category'));
  var ev=[];D.jobs.forEach(function(j){j.entries.forEach(function(e){ev.push({d:e.date,t:j.name+' shift',s:hrs(e.hours),v:'+'+money(e.earn),c:'var(--gr)',i:'◷',g:'#007aff'})})});
  D.expenses.forEach(function(e){ev.push({d:e.date,t:e.desc||e.category,s:e.category,v:'-'+money(e.amount),c:'',i:'↓',g:'#ff9500'})});
  ev.sort(function(a,b){return a.d<b.d?1:-1});ev=ev.slice(0,6);
- if(ev.length)R.append(grp('Recent activity',ev.map(function(e){return row(e.i,e.g,e.t,e.s+' · '+dt(e.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),e.v,e.c)})));
- m.append(R)}
-/* Spending by category list (top 5); salary expenses show as their own line */
-function catGrp(exs,salX){var cats={};exs.forEach(function(e){cats[e.category||'Uncategorised']=(cats[e.category||'Uncategorised']||0)+e.amount});if(salX>0)cats['Monthly expenses (from salaries)']=salX;
+ if(ev.length)R.append(grp('Recent activity',ev.map(function(e){return row(e.i,e.g,e.t,e.s+' · '+dt(e.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),e.v,e.c)})))}
+/* Spending by category from the expenses you log (top 5) */
+function catGrp(exs,title){var cats={};exs.forEach(function(e){var c=e.category||'Uncategorised';cats[c]=(cats[c]||0)+e.amount});
  var cl=Object.keys(cats).map(function(k){return[k,cats[k]]}).filter(function(c){return c[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,5);
- if(!cl.length)return grp('Spending by category',[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No spending in this period'))]);
- return grp('Spending by category',cl.map(function(c,i){return h('div',{class:'gr ni',style:'flex-wrap:wrap;row-gap:6px'},h('div',{class:'gt2'},c[0]),h('div',{class:'gv'},money(c[1])),h('div',{class:'bar',style:'flex-basis:100%;margin:0'},h('i',{style:'width:'+c[1]/cl[0][1]*100+'%;background:'+PAL[i%8]+';box-shadow:none'})))}))}
-/* Weeks 1–4 of a month: earnings and hours. A month's salary (and its hours, if given) is spread evenly over the
-   month's days and replaces that job's shift figures, the same way as everywhere else. */
-function monthWeeks(mo){var last=new Date(+mo.slice(0,4),+mo.slice(5),0).getDate(),W=[[1,7],[8,14],[15,21],[22,last]].map(function(r,i){return{l:'Week '+(i+1),a:r[0],b:r[1],h:0,e:0}});
- D.jobs.forEach(function(j){var s=(D.salaries||[]).filter(function(x){return x.sheet==j.sheet&&x.month==mo})[0];
-  j.entries.forEach(function(e){if(e.date.slice(0,7)!=mo)return;var w=W[Math.min(3,Math.floor((+e.date.slice(8,10)-1)/7))];if(!s)w.e+=e.earn;if(!s||s.hours==null)w.h+=e.hours});
-  if(s)W.forEach(function(w){var f=(w.b-w.a+1)/last;w.e+=s.amount*f;if(s.hours!=null)w.h+=s.hours*f})});return W}
-function homeMonth(R,S,mo,lm,cm,ch){
- R.append(monthGrp(mo,[row('£','#34c759','Earned',(S.ms[mo]?'':'Estimate from shifts · ')+(ch==null?'No earnings the month before':(ch>=0?'↑ ':'↓ ')+Math.abs(Math.round(ch))+'% vs '+ml(lm)),N(cm.e,'m')),row('◷','#007aff','Hours',null,N(cm.h,'h')),row('↓','#ff9500','Spent',null,N(cm.x,'m')),row('✓','#af52de','Net left',null,N(cm.e-cm.x,'m'))]));
- var W=monthWeeks(mo),me=Math.max.apply(null,W.map(function(w){return w.e}).concat([1])),mh=Math.max.apply(null,W.map(function(w){return w.h}).concat([1]));
- R.append(h('section',{class:'rv'},h('div',{class:'gh'},'Week by week'),h('div',{class:'gl cp'},h('div',{class:'bars wbars'},W.map(function(w){return h('div',{class:'bc'},
+ if(!cl.length)return grp(title,[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No expenses logged in this period'))]);
+ return grp(title,cl.map(function(c,i){return h('div',{class:'gr ni',style:'flex-wrap:wrap;row-gap:6px'},h('div',{class:'gt2'},c[0]),h('div',{class:'gv'},money(c[1])),h('div',{class:'bar',style:'flex-basis:100%;margin:0'},h('i',{style:'width:'+c[1]/cl[0][1]*100+'%;background:'+PAL[i%8]+';box-shadow:none'})))}))}
+/* Two bars per column: earnings (blue) and hours (green), each scaled to its own largest value */
+function dualBars(title,items,note){var me=Math.max.apply(null,items.map(function(w){return w.e}).concat([1])),mh=Math.max.apply(null,items.map(function(w){return w.h}).concat([1]));
+ return h('section',{class:'rv'},h('div',{class:'gh'},title),h('div',{class:'gl cp'},h('div',{class:'bars wbars'},items.map(function(w){return h('div',{class:'bc'},
    h('div',{class:'bp'},h('i',{class:'b b1',title:'Earned '+money(w.e),style:'height:'+w.e/me*100+'%'}),h('i',{class:'b b3',title:'Hours '+hrs(w.h),style:'height:'+w.h/mh*100+'%'})),
    h('span',{class:'wl'},w.l),h('span',{class:'mu wv'},money(w.e)),h('span',{class:'mu wv'},hrs(w.h)))})),
   h('div',{class:'row mu',style:'margin-top:14px'},h('span',null,h('i',{class:'dot',style:'background:var(--ac)'}),'Earnings'),h('span',null,h('i',{class:'dot',style:'background:#34c759'}),'Hours')),
-  h('div',{class:'mu',style:'font-size:.78rem;margin-top:6px'},'Weeks are days 1–7, 8–14, 15–21 and 22 to the end of the month.'))));
- R.append(catGrp(D.expenses.filter(function(e){return e.date.slice(0,7)==mo}),sum((D.salaries||[]).filter(function(s){return s.month==mo}),'expenses')))}
+  note?h('div',{class:'mu',style:'font-size:.78rem;margin-top:6px'},note):null))}
+/* Month tab: purely from the salaries log for the chosen month (all jobs added together) */
+function homeMonth(R,A,mo){var lm=ds(new Date(+mo.slice(0,4),+mo.slice(5)-2,1)).slice(0,7),o=A.m[mo]||{e:0,h:0,x:0,list:[]},po=A.m[lm]||{e:0},ch=po.e>0?(o.e-po.e)/po.e*100:null;
+ R.append(monthGrp(mo,[row('£','#34c759','Earned',o.list.length?'Salaries this month'+(ch==null?'':' · '+(ch>=0?'↑ ':'↓ ')+Math.abs(Math.round(ch))+'% vs '+ml(lm)):'No salary added for this month',N(o.e,'m')),
+  row('◷','#007aff','Hours',o.list.length?'From your salaries log':null,N(o.h,'h')),row('↓','#ff9500','Spent','Expenses in your salaries log',N(o.x,'m')),row('✓','#af52de','Net left',null,N(o.e-o.x,'m'))]));
+ if(o.list.length)R.append(dualBars('By job',o.list.map(function(s){return{l:(jobBySheet(s.sheet)||{}).name||s.job,e:s.amount,h:s.hours||0}}),'Salary and hours you entered for each job this month.'));
+ else R.append(grp('By job',[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No salaries for '+ml(mo,1)+'. Add one from a job\'s page or View salaries.'))]));
+ R.append(catGrp(D.expenses.filter(function(e){return e.date.slice(0,7)==mo}),'Logged expenses by category'))}
+/* Ongoing tab: shifts and expenses you have logged that are not yet covered by a salary entry.
+   A shift is ongoing if its job has no salary for that month; an expense is ongoing if that month has no
+   expenses in your salaries log. */
+function homeOngoing(R,A){var cov={};(D.salaries||[]).forEach(function(s){cov[s.sheet+'|'+s.month]=1});
+ var sh=[],jobs=[];D.jobs.forEach(function(j){var es=j.entries.filter(function(e){return !cov[j.sheet+'|'+e.date.slice(0,7)]});es.forEach(function(e){sh.push(e)});
+  if(es.length){var mos={};es.forEach(function(e){mos[e.date.slice(0,7)]=1});jobs.push({j:j,e:sum(es,'earn'),h:sum(es,'hours'),n:es.length,mos:Object.keys(mos).sort()})}});
+ var ex=D.expenses.filter(function(e){var o=A.m[e.date.slice(0,7)];return !(o&&o.x>0)}),E=sum(sh,'earn'),H=sum(sh,'hours'),X=sum(ex,'amount'),
+  ds2=sh.map(function(e){return e.date}).concat(ex.map(function(e){return e.date})).sort(),span=ds2.length?fd(ds2[0])+' – '+fd(ds2[ds2.length-1]):'';
+ R.append(grp('Ongoing',[row('£','#34c759','Earned so far',span?'Estimate from shifts not in your salaries yet':'Nothing ongoing',N(E,'m')),row('◷','#007aff','Hours',sh.length+(sh.length==1?' shift':' shifts'),N(H,'h')),
+  row('↓','#ff9500','Spent',ex.length+(ex.length==1?' expense':' expenses')+' not in your salaries log',N(X,'m')),row('✓','#af52de','Net left',span||null,N(E-X,'m'))]));
+ if(!sh.length&&!ex.length){R.append(grp(null,[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'Everything you have logged is already covered by your salaries.'))]));return}
+ if(sh.length){var W={};sh.forEach(function(e){var w=mon(e.date);W[w]=W[w]||{e:0,h:0};W[w].e+=e.earn;W[w].h+=e.hours});
+  var wk=Object.keys(W).sort().slice(-6);R.append(dualBars('Week by week',wk.map(function(w){return{l:dt(w).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),e:W[w].e,h:W[w].h}}),'Weeks start on Monday. Shows up to the last six weeks of ongoing shifts.'))}
+ if(jobs.length)R.append(grp('By job',jobs.map(function(x){return row('◷','#007aff',x.j.name,x.n+(x.n==1?' shift':' shifts')+' · '+hrs(x.h)+' · '+x.mos.map(function(k){return ml(k)}).join(', '),N(x.e,'m'))})));
+ R.append(catGrp(ex,'Ongoing expenses by category'))}
 /* Home: choose which month the "This month" card (and the six-month graph) shows */
-var HM=null,HV='all';try{HV=localStorage.getItem('wp_hv')=='month'?'month':'all'}catch(e){}
+var HM=null,HV='all';try{var hv0=localStorage.getItem('wp_hv');HV=hv0=='month'||hv0=='ongoing'?hv0:'all'}catch(e){}
 function monthOpts(){var cur=TODAY.slice(0,7),min='2026-01',lo=function(k){if(k&&k<min)min=k};
  D.jobs.forEach(function(j){j.entries.forEach(function(e){lo(e.date.slice(0,7))})});D.expenses.forEach(function(e){lo(e.date.slice(0,7))});(D.salaries||[]).forEach(function(s){lo(s.month)});
  if(cur<min)min=cur;var o=[],y=+cur.slice(0,4),mm=+cur.slice(5);for(var g=0;g<240;g++){var k=y+'-'+('0'+mm).slice(-2);o.push(k);if(k<=min)break;if(!--mm){mm=12;y--}}return o}
