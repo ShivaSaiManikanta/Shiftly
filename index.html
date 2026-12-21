@@ -367,8 +367,8 @@ function hbars(title,sl,sel){var mx=Math.max.apply(null,sl.map(function(x){retur
   var r=h('div',{class:'hbr'+(sel!='all'&&x.c!==sel?' dim':''),'aria-label':x.l+' '+money(x.v)},h('div',{class:'hbl'},h('span',null,x.l),h('em',null,money(x.v)+' · '+Math.round(x.v/tot*100)+'%')),h('div',{class:'hbt'},h('i',{style:'width:'+(x.v/mx*100)+'%;background:'+x.col})));
   return x.c?ck(r,function(){EC=EC==x.c?'all':x.c;render()}):r})):h('p',{class:'empty'},'No spending in this period.'))}
 /* Spending by category for the chosen period. Colours match the category dots in the list. Tap a bar to filter by it. */
-function expCharts(pe,cs,cl){var sl=cs.concat(['']).map(function(c){return{l:c||'Uncategorised',c:c,col:c?cl(c):'#8e8e93',v:sum(pe.filter(function(e){return(e.category||'')==c}),'amount')}}).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v}),
-  v=VW.expc=='bar'||VW.expc=='both'?VW.expc:'pie',P=function(){return pie('Spending by category',sl,money)},B=function(){return hbars('Spending by category',sl,EC)};
+function expCharts(pe,cs,cl){var sl=cs.concat(['']).map(function(c){return{l:c||'Uncategorised',c:c,col:c?cl(c):'#8e8e93',v:sum(pe.filter(function(e){return(e.category||'')==c}),'amount')}}).filter(function(x){return x.v>0&&(EC=='all'||x.c===EC)}).sort(function(a,b){return b.v-a.v}),
+  v=VW.expc=='bar'||VW.expc=='both'?VW.expc:'pie',tt=EC=='all'?'Spending by category':EC+' spending',P=function(){return pie(tt,sl,money)},B=function(){return hbars(tt,sl,'all')};
  return v=='both'?h('div',{class:'grid',style:'margin-top:16px'},P(),B()):h('div',{style:'margin-top:16px'},v=='bar'?B():P())}
 function expPage(){var m=$('#m'),cs=D.cats.slice();D.expenses.forEach(function(e){if(e.category&&cs.indexOf(e.category)<0)cs.push(e.category)});if(EC!='all'&&cs.indexOf(EC)<0)EC='all';
  var es=sorted(D.expenses.filter(function(e){return inR(e.date)&&(EC=='all'||e.category==EC)}),'exp',EXF),v=view('exp','list'),cl=function(c){return PAL[Math.max(0,cs.indexOf(c))%8]};
