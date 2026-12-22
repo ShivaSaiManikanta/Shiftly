@@ -138,7 +138,7 @@ function withLogo(r,then){var f=r.logo,rm=r.lk=='Remove';delete r.logo;delete r.
 function srt(arr,spec){return arr.sort(function(a,b){for(var i=0;i<spec.length;i++){var k=spec[i][0],d=spec[i][1],x=typeof k=='function'?k(a):a[k],y=typeof k=='function'?k(b):b[k];if(typeof x=='string'||typeof y=='string'){x=String(x==null?'':x).toLowerCase();y=String(y==null?'':y).toLowerCase()}if(x<y)return -d;if(x>y)return d}return 0})}
 function monthEarn(j){var mo=TODAY.slice(0,7);return sum(j.entries.filter(function(e){return e.date.slice(0,7)==mo}),'earn')}
 function label(){var r=range(),o={day:'numeric',month:'short',year:'numeric'};return F.p=='all'?'All time':dt(r[0]).toLocaleDateString('en-GB',o)+' - '+dt(r[1]).toLocaleDateString('en-GB',o)}
-function sum(a,k){return a.reduce(function(s,x){return s+x[k]},0)}
+function sum(a,k){return a.reduce(function(s,x){return s+(+x[k]||0)},0)}
 var TIP=null,TIPT=0;
 function tc(a){return JSON.stringify(a)}
 var TC={e:'#64d2ff',h:'#7ee29a',x:'#ff6b81',hol:'#ffb340'};
@@ -288,7 +288,10 @@ function salPage(){SLF[0].lab=ON;var m=$('#m'),cy=+TODAY.slice(0,4),y0=Math.min(
    h('td',{class:'n'},ib('edit','Add salary for '+ml1,function(){salForm(js,null,mo)}),ib('go','Open payslip for '+ml1,function(){slip(mo,js&&js.name)}))));
   else es.forEach(function(s){var nm=(jobBySheet(s.sheet)||{}).name||s.job;rows.push(h('tr',null,h('td',null,ml1),h('td',null,nm,s.type=='holiday'?h('span',{class:'chip'},'Holiday'):null),h('td',{class:'n'},s.hours==null?'—':h('b',{class:'hl'},hrs(s.hours))),h('td',{class:'n'},s.expenses==null?'—':h('b',{class:'hl'},money(s.expenses))),h('td',{class:'n'},h('b',{class:'hl'},money(s.amount))),
    h('td',{class:'n'},ib('edit','Edit salary',function(){salForm(null,s)}),ib('del','Delete salary',function(){if(confirm('Delete the '+nm+(s.type=='holiday'?' holiday pay':' salary')+' for '+ml1+'?'))api('delSalary',s.row,s.sheet,s.month)}),ib('go','Open payslip for '+ml1,function(){slip(mo,nm)}))))})});
- m.append(head(h('h1',null,'Salaries'),(js?js.name:'All jobs')+' · '+SLY,function(){return[[{t:'Add Salary',ic:'plus',fn:function(){salForm(js)}}],
+ m.append(head(h('h1',null,'Salaries'),(js?js.name:'All jobs')+' · '+SLY,function(){return[[{t:'Add Salary',ic:'plus',fn:function(){salForm(js)}},{t:'Download Data',ic:'dl',fn:function(){var L=mine.slice().sort(function(a,b){return a.month<b.month?-1:a.month>b.month?1:0}),sb=(js?js.name:'All jobs')+' '+SLY;
+   dlTable({name:'Salaries',title:'Salaries',sub:sb,file:'Salaries '+sb,empty:'No salaries in this view to download',cols:[{t:'Month',w:16,f:function(v){return ml(v,1)}},{t:'Job',w:16},{t:'Type',w:10},{t:'Hours',w:10,num:1,z:'0.00',f:hrs},{t:'Expenses (GBP)',w:15,num:1,z:'£#,##0.00',f:money},{t:'Pay (GBP)',w:14,num:1,z:'£#,##0.00',f:money}],
+   rows:L.map(function(s){return[s.month,(jobBySheet(s.sheet)||{}).name||s.job,s.type=='holiday'?'Holiday':'Regular',s.hours==null?'':s.hours,s.expenses==null?'':s.expenses,s.amount]}),
+   total:['Total (regular pay)','','',sum(L.filter(function(s){return s.type!='holiday'}),'hours'),sum(L,'expenses'),sum(L.filter(function(s){return s.type!='holiday'}),'amount')]})}}],
    [subm('Year','cal',SLY,[opt(ys.map(function(y){return[y,y]}),SLY,function(x){SLY=String(x)})]),pick('Job','brief','All jobs',D.jobs.map(function(j){return[j.sheet,j.name]}),SLJ,function(x){SLJ=x})],sortItems('salm',SLF)]}),
   h('div',{class:'row',style:'margin-bottom:18px'},h('button',{class:'btn',onclick:function(){salForm(js)}},'+ Add salary')),
   h('div',{class:'kpis salk'},[['Total pay in '+SLY,tot,'m'],['Holiday pay',hol,'m'],['Months with pay',np,'i'],['Average per paid month',np?tot/np:0,'m']].map(function(k){return h('div',{class:'card kpi'},h('span',{class:'mu'},k[0]),h('b',{'data-n':k[1],'data-f':k[2]},fmtN(k[1],k[2])))})),
@@ -396,7 +399,7 @@ function notePage(){if(!NE)return go('notes');var m=$('#m'),parts=NE.text.split(
    {t:'Copy Note',ic:'list',fn:function(){try{navigator.clipboard.writeText(NE.text);toast('Copied')}catch(e){}}},
    navigator.share?{t:'Send a Copy',ic:'dl',fn:function(){navigator.share({text:NE.text}).catch(function(){})}}:null],
   [{t:'Delete Note',ic:'tag',fn:function(){if(!confirm('Delete this note?'))return;var n=NE;NE=null;noteDraft();if(n.row)api('delNote',n.row,n.id);go('notes')}}]])};
- var done=h('button',{type:'button',class:'nlink ndone'},'Done');done.onclick=function(){document.activeElement&&document.activeElement.blur()};
+ var done=h('button',{type:'button',class:'nlink ndone'},'Done');done.onclick=function(){if(document.activeElement)document.activeElement.blur();back.onclick()};
  var tb=h('div',{class:'ntb'},h('button',{type:'button','aria-label':'Checklist',title:'Checklist',onclick:check},nic('chk')),h('button',{type:'button','aria-label':'Insert date and time',title:'Insert date and time',onclick:stamp},nic('clock')),
   h('button',{type:'button','aria-label':'New note',title:'New note',onclick:function(){noteFlush();noteOpen(null);}},nic('comp')));
  m.append(h('div',{class:'nebar'},back,h('div',{style:'flex:1'}),NE.pinned?nic('pin','nepin'):null,more,done),
@@ -491,7 +494,7 @@ function openMenu(btn,secs){closeMenu();var r=btn.getBoundingClientRect(),ov=h('
   b.addEventListener('click',function(){if(it.back)paint(secs);else if(it.kids)paint(it.kids,it.t);else{closeMenu();it.fn()}});return b}
  function paint(s,title){pn.textContent='';if(title)pn.append(item({t:title,back:1}),h('hr'));
   s.filter(function(x){return x&&x.some(Boolean)}).forEach(function(sec,i){if(i)pn.append(h('hr'));sec.forEach(function(it){if(it)pn.append(item(it))})})}
- var top=Math.max(10,r.top);pn.style.top=top+'px';pn.style.right=Math.max(10,innerWidth-r.right)+'px';pn.style.maxHeight=(innerHeight-top-16)+'px';
+ var top=Math.max(10,r.top);pn.style.top=top+'px';if((r.left+(r.right||r.left))/2<innerWidth/2){pn.style.left=Math.max(10,r.left)+'px';pn.style.transformOrigin='top left'}else pn.style.right=Math.max(10,innerWidth-r.right)+'px';pn.style.maxHeight=(innerHeight-top-16)+'px';
  ov.append(pn);document.body.append(ov);MENU=ov;paint(secs);document.addEventListener('keydown',menuKey)}
 function head(title,sub,menuFn){var b=h('button',{type:'button',class:'dots','aria-label':'More options','aria-haspopup':'menu',title:'More options'});
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>';
@@ -601,7 +604,9 @@ function expPage(){var m=$('#m'),cs=D.cats.slice();D.expenses.forEach(function(e
  var es=sorted(D.expenses.filter(function(e){return inR(e.date)&&(EC=='all'||e.category==EC)}),'exp',EXF),v=view('exp','list'),cl=function(c){return PAL[Math.max(0,cs.indexOf(c))%8]};
  function eAct(e){return[ib('edit','Edit expense',function(){expForm(e)}),ib('del','Delete expense',function(){del('Expenses Log',e.row,'expense')})]}
  var cols=['Date','Category','Description','Amount',''];cols.n=3;
- m.append(head(h('h1',null,'Expenses'),label()+(EC=='all'?'':' · '+EC),function(){return[[{t:'Add Expense',ic:'plus',fn:function(){expForm()}}],periodItems().concat([pick('Category','tag','All categories',cs.map(function(c){return[c,c]}),EC,function(x){EC=x})]),chartItems(),viewItems('exp','list'),sortItems('exp',EXF)]}),
+ m.append(head(h('h1',null,'Expenses'),label()+(EC=='all'?'':' · '+EC),function(){return[[{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Download Data',ic:'dl',fn:function(){var L=es.slice().sort(function(a,b){return a.date<b.date?-1:1}),sb=label()+(EC=='all'?'':' - '+EC);
+   dlTable({name:'Expenses',title:'Expenses',sub:sb,file:'Expenses '+sb,empty:'No expenses in this view to download',cols:[{t:'Date',w:15,f:fd},{t:'Category',w:16},{t:'Description',w:30},{t:'Amount (GBP)',w:15,num:1,z:'£#,##0.00',f:money}],
+   rows:L.map(function(e){return[e.date,e.category,e.desc,e.amount]}),total:['Total','','',sum(L,'amount')]})}}],periodItems().concat([pick('Category','tag','All categories',cs.map(function(c){return[c,c]}),EC,function(x){EC=x})]),chartItems(),viewItems('exp','list'),sortItems('exp',EXF)]}),
   h('div',{class:'row'},h('button',{class:'btn',onclick:function(){expForm()}},'+ Add expense'),h('div',{class:'tot','aria-live':'polite',title:es.length+(es.length==1?' expense':' expenses')},h('span',null,EC=='all'?'Total':EC),h('b',null,money(sum(es,'amount'))))),
   expCharts(D.expenses.filter(function(e){return inR(e.date)}),cs,cl),h('h2',null,'Expenses'),
   !es.length?h('div',{class:'card'},h('p',{class:'empty'},EC=='all'?'No expenses in this period.':'No '+EC+' expenses in this period.')):v=='icons'
@@ -615,7 +620,7 @@ function payPage(){var m=$('#m'),all=(D.payslips||[]).slice(),ys=[],js=[];
  var ps=sorted(all.filter(function(p){return(PY=='all'||p.year==PY)&&(PJ=='all'||p.job==PJ)}),'pay',PAF),v=view('pay','list');
  function pAct(p){return[ib('edit','Edit payslip',function(){payEdit(p)}),ib('del','Delete payslip',function(){if(confirm('Delete this payslip? The PDF is moved to your Drive bin.'))api('delPayslip',p.row,p.id)})]}
  var cols=['Payslip','Job','Pay date','Salary',''];cols.n=3;
- m.append(head(h('h1',null,'Payslips'),ps.length+(ps.length==1?' payslip':' payslips')+(PY=='all'?' across all years':' in '+PY)+(PJ=='all'?'':' · '+PJ),function(){return[[{t:'Add Payslip',ic:'plus',fn:payForm}],
+ m.append(head(h('h1',null,'Payslips'),ps.length+(ps.length==1?' payslip':' payslips')+(PY=='all'?' across all years':' in '+PY)+(PJ=='all'?'':' · '+PJ),function(){return[[{t:'Add Payslip',ic:'plus',fn:payForm},{t:'Download as ZIP',ic:'dl',fn:function(){dlZip(ps,(PY=='all'?'all years':PY)+(PJ=='all'?'':' '+PJ))}}],
    [pick('Year','cal','All years',ys.map(function(y){return[y,y]}),PY,function(x){PY=x}),pick('Job','brief','All jobs',js.map(function(x){return[x,x]}),PJ,function(x){PJ=x})],viewItems('pay','list'),sortItems('pay',PAF)]}),
   h('div',{class:'row',style:'margin-bottom:16px'},h('button',{class:'btn',onclick:payForm},'+ Add payslip')),
   !ps.length?h('div',{class:'card'},h('p',{class:'empty'},all.length?'No payslips match these filters.':'No payslips yet. Tap "+ Add payslip" to upload your first PDF.')):v=='icons'
@@ -628,7 +633,10 @@ function savPage(){var m=$('#m'),all=D.savings.slice(),ys=[];
  var ls=sorted(all.filter(function(s){return(SY=='all'||s.date.slice(0,4)==SY)&&(SM=='all'||+s.date.slice(5,7)==+SM)}),'sav',SVF),v=view('sav','list');
  function sAct(e){return[ib('edit','Edit saving',function(){savForm(e)}),ib('del','Delete saving',function(){del('Savings Log',e.row,'saving')})]}
  var cols=['Date','Amount (£)','Amount (₹)','Rate',''];cols.n=1;var rt=function(e){return e.rate?'1 £ = ₹'+(+e.rate).toFixed(2):'—'};
- m.append(head(h('h1',null,'Savings'),(SM=='all'?'All months':MN[SM-1])+' · '+(SY=='all'?'all years':SY),function(){return[[{t:'Add Saving',ic:'plus',fn:function(){savForm()}}],
+ var sub=(SM=='all'?'All months':MN[SM-1])+' '+(SY=='all'?'all years':SY);
+ m.append(head(h('h1',null,'Savings'),(SM=='all'?'All months':MN[SM-1])+' · '+(SY=='all'?'all years':SY),function(){return[[{t:'Add Saving',ic:'plus',fn:function(){savForm()}},{t:'Download Data',ic:'dl',fn:function(){var L=ls.slice().sort(function(a,b){return a.date<b.date?-1:1});
+   dlTable({name:'Savings',title:'Savings',sub:sub,file:'Savings '+sub,empty:'No savings in this view to download',cols:[{t:'Date',w:16,f:fd},{t:'Amount (GBP)',w:16,num:1,z:'£#,##0.00',f:money},{t:'Amount (INR)',w:18,num:1,z:'#,##0.00',f:function(v){return 'Rs '+(+v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}},{t:'GBP to INR rate',w:16,num:1,z:'0.0000',f:function(v){return(+v).toFixed(4)}}],
+   rows:L.map(function(e){return[e.date,e.amount,e.inr==null?'':e.inr,e.rate||'']}),total:['Total',sum(L,'amount'),sum(L,'inr'),'']})}}],
    [pick('Year','cal','All years',ys.map(function(y){return[y,y]}),SY,function(x){SY=x}),pick('Month','cal','All months',MN.map(function(n,i){return[i+1,n]}),SM,function(x){SM=x})],viewItems('sav','list'),sortItems('sav',SVF)]}),
   h('div',{class:'row'},h('button',{class:'btn',onclick:function(){savForm()}},'+ Add saving')),
   h('div',{class:'kpis',style:'margin-top:16px'},[['Saved (£)',sum(ls,'amount'),'m'],['Saved (₹)',sum(ls,'inr'),'inr'],['Entries',ls.length,'i'],['All time saved (£)',sum(all,'amount'),'m']].map(function(k){return h('div',{class:'card kpi'},h('span',{class:'mu'},k[0]),h('b',{'data-n':k[1],'data-f':k[2]},fmtN(k[1],k[2])))})),
