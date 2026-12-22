@@ -61,7 +61,7 @@
 
   /* ---------- load libraries only when needed ---------- */
   var LIB = {}, CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
-  var XLSX_U = CDN + 'xlsx/0.18.5/xlsx.full.min.js', JSPDF_U = CDN + 'jspdf/2.5.1/jspdf.umd.min.js', PDFJS_U = CDN + 'pdf.js/3.11.174/pdf.min.js', PDFW_U = CDN + 'pdf.js/3.11.174/pdf.worker.min.js';
+  var XLSX_U = CDN + 'xlsx/0.18.5/xlsx.full.min.js', JSPDF_U = CDN + 'jspdf/2.5.1/jspdf.umd.min.js', PDFJS_U = CDN + 'pdf.js/3.11.174/pdf.min.js', PDFW_U = CDN + 'pdf.js/3.11.174/pdf.worker.min.js', JSZIP_U = CDN + 'jszip/3.10.1/jszip.min.js';
   function lib(u) {
     return LIB[u] || (LIB[u] = new Promise(function (res, rej) {
       var el = document.createElement('script'); el.src = u; el.onload = res;
@@ -116,6 +116,65 @@
       lib(xl ? XLSX_U : JSPDF_U).then(function () { return saveBlob(xl ? xlsxBlob(j, list, per) : pdfBlob(j, list, per), name); })
         .then(function () { toast('Ready: ' + name); }, function (e) { toast(e.message || 'Could not create the file', 1); });
     }, h('div', { class: 'mu' }, list.length + (list.length == 1 ? ' shift' : ' shifts') + ' for ' + per + '. Change the filter on the job page first to export a different period. On iPhone, choose "Save to Files" to pick a location.'));
+  };
+  /* ---------- download any table (savings, expenses, salaries) as Excel or PDF ----------
+     T = { name, title, sub, cols: [{ t: heading, w: width, num: true, z: Excel number format, f: PDF formatter }], rows: [[raw values]], total: [raw values] } */
+  function tXlsx(T) {
+    var clean = function (r) { return r.map(function (v) { return typeof v === 'number' && !isFinite(v) ? '' : v; }); };
+    var head = T.cols.map(function (c) { return c.t; }), rows = [[T.title + (T.sub ? ' - ' + T.sub : '')], [], head].concat(T.rows.map(clean));
+    if (T.total) rows.push([], clean(T.total));
+    var ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = T.cols.map(function (c) { return { wch: c.w || 14 }; });
+    rows.forEach(function (r, ri) { if (ri < 3) return; T.cols.forEach(function (c, ci) { var a = XLSX.utils.encode_cell({ r: ri, c: ci }); if (c.z && ws[a] && typeof ws[a].v === 'number') ws[a].z = c.z; }); });
+    var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, String(T.name).replace(/[\\\/?*\[\]:]/g, '').slice(0, 31) || 'Data');
+    return new Blob([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  function tPdf(T) {
+    var d = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' }), y = 60, L = 40, W = 515, tw = T.cols.reduce(function (t, c) { return t + (c.w || 14); }, 0), x = L, X = [];
+    T.cols.forEach(function (c) { var w = (c.w || 14) / tw * W; X.push([x, w]); x += w; });
+    d.setFont('helvetica', 'bold'); d.setFontSize(20); d.text(T.title, L, y); y += 22;
+    if (T.sub) { d.setFont('helvetica', 'normal'); d.setFontSize(11); d.setTextColor(110); d.text(T.sub, L, y); d.setTextColor(0); y += 30; } else y += 10;
+    function fit(t, w) { t = String(t == null ? '' : t); if (d.getTextWidth(t) <= w - 6) return t; while (t.length > 1 && d.getTextWidth(t + '…') > w - 6) t = t.slice(0, -1); return t + '…'; }
+    function line(r, bold, raw, tot) { d.setFont('helvetica', bold ? 'bold' : 'normal'); d.setFontSize(10.5);
+      r.forEach(function (v, i) { var c = T.cols[i], bad = typeof v === 'number' && !isFinite(v), t = raw ? v : (v === '' || v == null || bad ? '' : c.f && (!tot || typeof v === 'number') ? c.f(v) : v), p = X[i]; t = fit(t, p[1]);
+        if (c.num) d.text(t, p[0] + p[1] - 4, y, { align: 'right' }); else d.text(t, p[0], y); }); y += 19; }
+    line(T.cols.map(function (c) { return c.t; }), 1, 1); d.setDrawColor(190); d.line(L, y - 13, L + W, y - 13);
+    T.rows.forEach(function (r) { if (y > 790) { d.addPage(); y = 60; } line(r); });
+    if (T.total) { d.line(L, y - 13, L + W, y - 13); y += 4; line(T.total, 1, 0, 1); }
+    return d.output('blob');
+  }
+  window.dlTable = function (T) {
+    lib(XLSX_U).catch(function () {}); lib(JSPDF_U).catch(function () {});
+    if (!T.rows.length) return toast(T.empty || 'Nothing to download', 1);
+    form('Download ' + T.name, [{ k: 'fmt', label: 'Format', opts: ['Excel (.xlsx)', 'PDF (.pdf)'] }], function (r) {
+      var xl = /xlsx/.test(r.fmt), name = (T.file || T.name).replace(/[^\w\- ]/g, '') + (xl ? '.xlsx' : '.pdf');
+      lib(xl ? XLSX_U : JSPDF_U).then(function () { return saveBlob(xl ? tXlsx(T) : tPdf(T), name); })
+        .then(function () { toast('Ready: ' + name); }, function (e) { toast(e.message || 'Could not create the file', 1); });
+    }, h('div', { class: 'mu' }, T.rows.length + (T.rows.length == 1 ? ' row' : ' rows') + (T.sub ? ' for ' + T.sub : '') + '. Change the filters first to download something different. On iPhone, choose "Save to Files" to pick a location.'));
+  };
+  /* ---------- download payslips as one ZIP of PDFs ---------- */
+  function payB64(p) {
+    if (PDFC[p.id]) return Promise.resolve(PDFC[p.id]);
+    return new Promise(function (res, rej) { google.script.run.withSuccessHandler(function (b) { PDFC[p.id] = b; res(b); }).withFailureHandler(rej).getPayslipData(p.id); });
+  }
+  window.dlZip = function (ps, sub) {
+    if (!ps.length) return toast('No payslips to download', 1);
+    lib(JSZIP_U).catch(function () {});
+    form('Download payslips', [{ k: 'n', label: 'Payslips', opts: [ps.length + (ps.length == 1 ? ' payslip' : ' payslips') + ' as one ZIP'] }], function () {
+      var name = ('Payslips ' + sub).replace(/[^\w\- ]/g, '').trim() + '.zip', used = {}, i = 0;
+      lib(JSZIP_U).then(function () {
+        var z = new JSZip();
+        function next() {
+          if (i >= ps.length) { toast('Making the ZIP...'); return z.generateAsync({ type: 'blob', compression: 'STORE' }); }
+          var p = ps[i++]; toast('Adding ' + i + ' of ' + ps.length + '...');
+          return payB64(p).then(function (b64) {
+            var base = (String(p.date).slice(0, 10) + ' ' + (p.title || 'payslip')).replace(/[\\\/:*?"<>|]/g, '_').trim(), n = base + '.pdf', k = 2;
+            while (used[n]) n = base + ' (' + (k++) + ').pdf'; used[n] = 1; z.file(n, b64, { base64: true }); return next();
+          });
+        }
+        return next();
+      }).then(function (blob) { return saveBlob(blob, name); })
+        .then(function () { toast('Ready: ' + name); }, function (e) { toast((e && e.message) || 'Could not make the ZIP', 1); });
+    }, h('div', { class: 'mu' }, 'The payslips shown with your current Year and Job filters (' + sub + '). Each PDF is named by pay date. On iPhone, choose "Save to Files".'));
   };
   window.WPX = { xlsxBlob: xlsxBlob, pdfBlob: pdfBlob };
 
