@@ -136,9 +136,27 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
       if (window.themeRow) c.insertBefore(window.themeRow(), ls);   // Dark mode switch
       link('Open Shiftly sheet', (me && me.sheet) || 'https://docs.google.com/spreadsheets/');
       link('Open payslips in Drive', (me && me.folder) || 'https://drive.google.com/drive/search?q=Work%20Portfolio%20Payslips');
+      var pinb = el('div', 'ls'), cp = el('button', '', 'Change PIN'); cp.onclick = function () { o.remove(); changePin(); }; pinb.appendChild(cp); c.appendChild(pinb);
       var box = el('div', 'ls'), out = el('button', 'r', 'Sign out'); out.onclick = function () { ss('wp_s', ''); r('wp_me'); r('wp_cache'); location.reload(); }; box.appendChild(out); c.appendChild(box);
       document.body.appendChild(o);
     };
+  }
+  /* Change PIN: checked against your current PIN on the server, then this session carries on with the new one */
+  function changePin() {
+    if (!window.form) return;
+    var v = window.form('Change PIN', [{ k: 'cur', label: 'Current PIN', type: 'password' }, { k: 'n1', label: 'New PIN (4 to 12 digits)', type: 'password' }, { k: 'n2', label: 'New PIN again', type: 'password' }], function (x) {
+      var t = window.toast || function () {};
+      if (!x.cur) { t('Enter your current PIN', 1); return false; }
+      if (!/^\d{4,12}$/.test(x.n1)) { t('The new PIN must be 4 to 12 digits', 1); return false; }
+      if (x.n1 !== x.n2) { t('The new PINs don\'t match', 1); return false; }
+      if (x.n1 === x.cur) { t('That\'s the same as your current PIN', 1); return false; }
+      t('Changing your PIN...');
+      post(x.cur, 'changePin', [x.n1]).then(function (res) {
+        if (res.ok) { PIN = x.n1; ss('wp_s', x.n1); t('PIN changed. Use the new one next time you log in.'); }
+        else t(res.error === 'Wrong PIN' ? 'Your current PIN was wrong, so nothing changed' : (res.error || 'Could not change the PIN'), 1);
+      }, function (e) { t(e.message, 1); });
+    }, null);
+    [v.cur, v.n1, v.n2].forEach(function (i) { i.setAttribute('inputmode', 'numeric'); i.setAttribute('autocomplete', 'off'); i.maxLength = 12; });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', profile); else profile();
 
