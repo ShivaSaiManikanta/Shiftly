@@ -355,6 +355,10 @@ tr.sw.swo,.nrw.swo .nrow{background:var(--cbs)!important}
 @keyframes lqw{0%,100%{border-radius:50%;transform:scale(1)}30%{border-radius:44% 56% 52% 48%/58% 50% 50% 42%;transform:scale(.86,1.12)}65%{border-radius:56% 44% 48% 52%/48% 56% 44% 52%;transform:scale(1.1,.9)}}
 html[data-skin=sunset] .lqd{background:linear-gradient(135deg,#ff9f0a,#ff6a3d 55%,#ff375f);box-shadow:0 6px 16px rgba(255,106,61,.35)}
 @media (prefers-reduced-motion:reduce){.ptr.spin .lqd{animation:none}}
+
+.nfr{cursor:pointer}.nfi{width:28px;display:grid;place-items:center;flex:none}.nfi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nfr .gv{display:flex;gap:10px;align-items:center;color:var(--mu)}
+.nsa.nrc{background:var(--g2)!important;color:#fff}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -626,8 +630,8 @@ function salLine(Y,last,list,js){var ks=[];for(var k=1;k<=last;k++)ks.push(Y+'-'
 /* ---------- Notes: works like the iPhone Notes app ----------
    Folders are your jobs (plus General). Pinned notes sit on top, the rest are grouped by when you last edited them.
    Swipe a note left for Pin and Delete, or press and hold (right-click on a computer) for more. */
-var NF='all',NQ='',NE=null,NDR=0;
-var NI={pin:'<svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3v1H6v-1l4-3z"/><path d="M12 14v6"/></svg>',fold:'<svg viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>',
+var NF='all',NQ='',NE=null,NDR=0,NFROM=0;
+var NI={bin:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',pin:'<svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3v1H6v-1l4-3z"/><path d="M12 14v6"/></svg>',fold:'<svg viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>',
  comp:'<svg viewBox="0 0 24 24"><path d="M12 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V12"/><path d="M18.4 3.6a2 2 0 0 1 2.9 2.9L12.5 15.3 9 16l.7-3.5z"/></svg>',
  chk:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.2 12.3 2.6 2.6 5-5.3"/></svg>',clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
  back:'<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>'};
@@ -638,52 +642,65 @@ function noteWhen(iso,long){var d=new Date(iso);if(isNaN(d))return'';var dd=dayD
  if(long)return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' at '+tm;
  return dd<=0?tm:dd==1?'Yesterday':dd<7?d.toLocaleDateString('en-GB',{weekday:'long'}):d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'})}
 function noteGroup(iso){var d=new Date(iso),dd=dayDiff(iso);return dd<=0?'Today':dd==1?'Yesterday':dd<7?'Previous 7 Days':dd<30?'Previous 30 Days':d.getFullYear()==new Date().getFullYear()?d.toLocaleDateString('en-GB',{month:'long'}):String(d.getFullYear())}
-function noteFolders(){var ns=D.notes||[];return[['all','All Notes',ns.length],['','General',ns.filter(function(n){return!n.sheet}).length]].concat(D.jobs.map(function(j){return[j.sheet,j.name,ns.filter(function(n){return n.sheet==j.sheet}).length]}))}
-function folderName(f){var x=noteFolders().filter(function(o){return o[0]===f})[0];return x?x[1]:'All Notes'}
+function liveNotes(){return(D.notes||[]).filter(function(n){return!n.deleted})}
+function goneNotes(){return(D.notes||[]).filter(function(n){return n.deleted})}
+function noteFolders(){var ns=liveNotes();return[['all','All Notes',ns.length],['','General',ns.filter(function(n){return!n.sheet}).length]].concat(D.jobs.map(function(j){return[j.sheet,j.name,ns.filter(function(n){return n.sheet==j.sheet}).length]}))}
+function folderName(f){if(f==='fav')return'Favourites';if(f==='deleted')return'Recently Deleted';var x=noteFolders().filter(function(o){return o[0]===f})[0];return x?x[1]:'All Notes'}
+function goneMenu(n,anchor){openMenu(anchor,[[{t:'Recover',ic:'check',d:'Back to '+(n.job||'General'),fn:function(){api('restoreNote',n.row,n.id)}},{t:'Delete Now',ic:'bin',red:1,d:'Removed for good',fn:function(){noteDel(n)}}]])}
 function folderItems(cur,set){return noteFolders().map(function(f){return{t:f[1],d:f[2]+(f[2]==1?' note':' notes'),on:cur===f[0],fn:function(){set(f[0])}}})}
 function noteSave(n,o){api('saveNote',n.row,n.id,{text:'text' in o?o.text:n.text,sheet:'sheet' in o?o.sheet:n.sheet,date:n.date,pinned:'pinned' in o?o.pinned:!!n.pinned})}
-function noteDel(n){if(confirm('Delete this note?'))api('delNote',n.row,n.id)}
+function noteDel(n){if(n.deleted){if(confirm('Delete this note now? You can\'t undo this.'))api('delNote',n.row,n.id,true)}else api('delNote',n.row,n.id)}   // goes to Recently Deleted, like iPhone Notes
+function noteLeft(n){var d=30-Math.floor((Date.now()-new Date(n.deleted).getTime())/864e5);return Math.max(0,d)+(d==1?' day':' days')}
 function noteMenu(n,anchor){openMenu(anchor,[[{t:n.pinned?'Unpin Note':'Pin Note',ic:'tag',fn:function(){noteSave(n,{pinned:!n.pinned})}},
   {t:'Move to Folder',ic:'brief',d:n.job||'General',kids:[noteFolders().slice(1).map(function(f){return{t:f[1],on:n.sheet===f[0],fn:function(){if(n.sheet!==f[0])noteSave(n,{sheet:f[0]})}}})]},
   {t:'Copy Note',ic:'list',fn:function(){try{navigator.clipboard.writeText(n.text);toast('Copied')}catch(e){}}}],
   [{t:'Delete',ic:'tag',fn:function(){noteDel(n)}}]])}
 function at(x,y){return{getBoundingClientRect:function(){return{top:y,right:x+10,left:x,bottom:y}}}}
-function noteRow(n){var T=noteTitle(n.text),
- pinB=h('button',{type:'button',class:'nsa npn','aria-label':n.pinned?'Unpin':'Pin'},nic('pin','nsi'),n.pinned?'Unpin':'Pin'),
+function noteRow(n){var T=noteTitle(n.text),gone=!!n.deleted,
+ pinB=gone?h('button',{type:'button',class:'nsa nrc','aria-label':'Recover'},'Recover'):h('button',{type:'button',class:'nsa npn','aria-label':n.pinned?'Unpin':'Pin'},nic('pin','nsi'),n.pinned?'Unpin':'Pin'),
  delB=h('button',{type:'button',class:'nsa ndl','aria-label':'Delete'},'Delete'),
  row=h('div',{class:'nrow',tabIndex:0,role:'button','aria-label':T.t},
-  h('div',{class:'nt'},T.t),h('div',{class:'np'},h('span',{class:'nd'},noteWhen(n.updated)),T.p),NF==='all'?h('div',{class:'nfo'},nic('fold'),n.job||'General'):null),
+  h('div',{class:'nt'},T.t),h('div',{class:'np'},h('span',{class:'nd'},gone?noteLeft(n)+' left':noteWhen(n.updated)),T.p),NF==='all'||NF==='fav'||gone?h('div',{class:'nfo'},nic('fold'),n.job||'General'):null),
  w=h('div',{class:'nrw'},h('div',{class:'nacts'},pinB,delB),row),x0=0,y0=0,dx=0,st=0,open=false,lp=0;
  function set(x,anim){row.style.transition=anim?'transform .25s cubic-bezier(.3,1.1,.5,1)':'none';row.style.transform='translateX('+x+'px)';if(x<0){w.classList.add('swo');clearTimeout(w.t)}else{clearTimeout(w.t);w.t=setTimeout(function(){if(!open)w.classList.remove('swo')},anim?280:0)}}
  function close(){open=false;set(0,1)}
- pinB.onclick=function(e){e.stopPropagation();close();noteSave(n,{pinned:!n.pinned})};delB.onclick=function(e){e.stopPropagation();close();noteDel(n)};
- row.addEventListener('click',function(){if(open)return close();if(st==2)return;noteOpen(n)});
+ pinB.onclick=function(e){e.stopPropagation();close();if(gone)api('restoreNote',n.row,n.id);else noteSave(n,{pinned:!n.pinned})};delB.onclick=function(e){e.stopPropagation();close();noteDel(n)};
+ row.addEventListener('click',function(){if(open)return close();if(st==2)return;if(gone){var r=row.getBoundingClientRect();goneMenu(n,at(r.left+r.width/2,r.top+24));return}noteOpen(n)});
  row.addEventListener('keydown',function(e){if(e.key=='Enter')noteOpen(n)});
- row.addEventListener('contextmenu',function(e){e.preventDefault();noteMenu(n,at(e.clientX,e.clientY))});
- row.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;st=1;clearTimeout(lp);lp=setTimeout(function(){if(st==1){st=3;noteMenu(n,at(t.clientX,t.clientY))}},550)},{passive:true});
+ row.addEventListener('contextmenu',function(e){e.preventDefault();(gone?goneMenu:noteMenu)(n,at(e.clientX,e.clientY))});
+ row.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;dx=0;st=1;clearTimeout(lp);lp=setTimeout(function(){if(st==1){st=3;(gone?goneMenu:noteMenu)(n,at(t.clientX,t.clientY))}},550)},{passive:true});
  row.addEventListener('touchmove',function(e){if(!st||st==3)return;var t=e.touches[0];dx=t.clientX-x0;var dy=Math.abs(t.clientY-y0);
   if(st==1){if(dy>10&&dy>Math.abs(dx)){st=0;clearTimeout(lp);return}if(Math.abs(dx)>8){st=2;clearTimeout(lp)}else return}
   e.preventDefault();set(Math.min(0,Math.max(-190,(open?-160:0)+dx)))},{passive:false});
  row.addEventListener('touchend',function(){clearTimeout(lp);if(st==2){var p=(open?-160:0)+dx;if(p<-200){close();noteDel(n)}else if(p<-60){open=true;set(-160,1)}else close();setTimeout(function(){st=0},50)}else if(st!=3)st=0});
  return w}
-function notesPage(){var m=$('#m'),ns=(D.notes||[]).slice();if(NF!=='all'&&NF!==''&&!jobBySheet(NF))NF='all';
- var q=NQ.trim().toLowerCase(),list=ns.filter(function(n){return(NF==='all'||n.sheet===NF)&&(!q||n.text.toLowerCase().indexOf(q)>=0||(n.job||'').toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return a.updated<b.updated?1:-1});
- var fb=h('button',{type:'button',class:'nlink'},nic('back','nbk'),'Folders');fb.onclick=function(){openMenu(fb,[folderItems(NF,function(f){NF=f;render()})])};
+function notesPage(){var m=$('#m'),gone=NF==='deleted',ns=gone?goneNotes():liveNotes();if(NF!=='all'&&NF!==''&&NF!=='fav'&&!gone&&!jobBySheet(NF))NF='all';
+ var q=NQ.trim().toLowerCase(),list=ns.filter(function(n){return(NF==='all'||gone||(NF==='fav'?n.pinned:n.sheet===NF))&&(!q||n.text.toLowerCase().indexOf(q)>=0||(n.job||'').toLowerCase().indexOf(q)>=0)}).sort(function(a,b){return a.updated<b.updated?1:-1});
+ var fb=h('button',{type:'button',class:'nlink'},nic('back','nbk'),'Folders');fb.onclick=function(){if(NFROM&&hs()&&hs().d){NFROM=0;history.back()}else go('nfold')};
  var sb=h('input',{type:'search',class:'nsearch',placeholder:'Search','aria-label':'Search notes',autocomplete:'off'});sb.value=NQ;
  sb.addEventListener('input',function(){NQ=sb.value;var p=sb.selectionStart;render();var s2=$('.nsearch');if(s2){s2.focus();try{s2.setSelectionRange(p,p)}catch(e){}}});
- m.append(h('div',{class:'ntop'},fb),head(h('h1',null,folderName(NF)),null,function(){return[[{t:'New Note',ic:'plus',fn:function(){noteOpen(null)}}],[subm('Folder','brief',folderName(NF),[folderItems(NF,function(f){NF=f;render()})])]]}),h('div',{class:'nsw'},sb));
+ m.append(h('div',{class:'ntop'},fb),head(h('h1',null,folderName(NF)),gone?'Notes are removed for good after 30 days':null,function(){return gone?[[{t:'Delete All',ic:'bin',red:1,d:list.length+(list.length==1?' note':' notes')+', removed for good',fn:function(){if(list.length&&confirm('Delete all '+list.length+' notes in Recently Deleted? You can\'t undo this.'))api('emptyDeleted')}}]]:[[{t:'New Note',ic:'plus',fn:function(){noteOpen(null)}}],[subm('Folder','brief',folderName(NF),[folderItems(NF,function(f){NF=f;render()})])]]}),h('div',{class:'nsw'},sb));
  var pins=list.filter(function(n){return n.pinned}),rest=list.filter(function(n){return!n.pinned}),groups=[];
+ if(gone||NF==='fav'){rest=list;pins=[]}
  if(pins.length)groups.push(['Pinned',pins,1]);rest.forEach(function(n){var g=noteGroup(n.updated),last=groups[groups.length-1];if(!last||last[2]||last[0]!=g)groups.push([g,[n]]);else last[1].push(n)});
- if(!list.length)m.append(h('div',{class:'nempty'},h('b',null,q?'No Results':'No Notes'),h('span',{class:'mu'},q?'Nothing matches "'+NQ+'".':'Tap the compose button to write your first note about your shifts.')));
+ if(!list.length)m.append(h('div',{class:'nempty'},h('b',null,q?'No Results':'No Notes'),h('span',{class:'mu'},q?'Nothing matches "'+NQ+'".':gone?'Notes you delete stay here for 30 days.':NF==='fav'?'Pin a note to add it to Favourites.':'Tap the compose button to write your first note about your shifts.')));
  groups.forEach(function(g){m.append(h('div',{class:'ngh'},g[2]?nic('pin','ngp'):null,g[0]),h('div',{class:'nlist'},g[1].map(noteRow)))});
  if(list.length)m.append(h('div',{class:'ncount'},list.length+(list.length==1?' Note':' Notes')));
- var fab=h('button',{type:'button',class:'nfab','aria-label':'New note',title:'New note'});fab.innerHTML=NI.comp;fab.onclick=function(){noteOpen(null)};fixl().append(fab)}
+ if(gone)return;var fab=h('button',{type:'button',class:'nfab','aria-label':'New note',title:'New note'});fab.innerHTML=NI.comp;fab.onclick=function(){noteOpen(null)};fixl().append(fab)}
+/* Folders, like iPhone Notes: All Notes, Favourites, a folder per job, and Recently Deleted */
+function nfoldPage(){var m=$('#m'),ns=liveNotes(),fl=noteFolders();
+ function rowF(key,name,count,ic,col){return ck(h('div',{class:'gr nfr'},h('span',{class:'nfi',style:'color:'+col},nic(ic)),h('div',{class:'gt2'},name),h('div',{class:'gv'},String(count),'›')),function(){NF=key;NQ='';go('notes');NFROM=1})}
+ m.append(head(h('h1',null,'Folders'),null,function(){return[[{t:'New Note',ic:'plus',fn:function(){NF='all';noteOpen(null)}}]]}),
+  h('div',{class:'gh'},'Shiftly'),h('div',{class:'gl'},rowF('all','All Notes',ns.length,'fold','#ff9f0a'),rowF('fav','Favourites',ns.filter(function(n){return n.pinned}).length,'pin','#ff9f0a'),
+   fl.slice(1).map(function(f){return rowF(f[0],f[1],f[2],'fold','#ff9f0a')})),
+  h('div',{class:'gl',style:'margin-top:22px'},rowF('deleted','Recently Deleted',goneNotes().length,'bin','#ff9f0a')));
+ var fab=h('button',{type:'button',class:'nfab','aria-label':'New note',title:'New note'});fab.innerHTML=NI.comp;fab.onclick=function(){NF='all';noteOpen(null)};fixl().append(fab)}
 /* Editor: the first line is the title, the rest is the note. Saved when you leave it; an empty note is thrown away. */
 function noteOpen(n){NE={row:n?n.row:0,id:n?n.id:'',text:n?n.text:'',sheet:n?n.sheet:(NF!=='all'?NF:''),date:n?n.date:TODAY,pinned:n?!!n.pinned:false,updated:n?n.updated:new Date().toISOString(),o:n?[n.text,n.sheet,!!n.pinned]:['','',false]};
  if(!n){var s0=NE.sheet;NE.o=['',s0,false]}go('note')}
 function noteDraft(){try{if(NE)localStorage.setItem('wp_nd',JSON.stringify(NE));else localStorage.removeItem('wp_nd')}catch(e){}}
 function noteFlush(){var n=NE;NE=null;noteDraft();if(!n)return;var t=n.text.replace(/\s+$/,'');
- if(!t.trim()){if(n.row)api('delNote',n.row,n.id);return}
+ if(!t.trim()){if(n.row)api('delNote',n.row,n.id,true);return}
  if(t!==n.o[0]||n.sheet!==n.o[1]||n.pinned!==n.o[2])api('saveNote',n.row,n.id,{text:t,sheet:n.sheet,date:n.date,pinned:n.pinned})}
 function notePage(){if(!NE)return go('notes');var m=$('#m'),parts=NE.text.split('\n'),ti=h('input',{class:'nti',placeholder:'Title','aria-label':'Title',enterkeyhint:'next'}),
  bd=h('textarea',{class:'nbd',placeholder:'Note','aria-label':'Note'});ti.value=parts[0]||'';bd.value=parts.slice(1).join('\n');
@@ -1470,7 +1487,7 @@ function srchLocal(q){var tk=sNorm(q).split(/\s+/).filter(Boolean),G=[];if(!tk.l
  grp('Salaries',(D.salaries||[]).filter(function(s){var j=jobBySheet(s.sheet);return hit('salary pay '+(j?j.name:s.job)+' '+ml(s.month,1)+' '+dt(s.month+'-01').toLocaleDateString('en-GB',{month:'long'})+' '+s.month+sMon(s.amount)+(s.hours!=null?sMon(s.hours):'')+(s.type=='holiday'?' holiday':''))}).sort(function(a,b){return a.month<b.month?1:-1}).map(function(s){var j=jobBySheet(s.sheet);return{i:'£',c:'#34c759',t:(j?j.name:s.job)+' · '+ml(s.month,1),s:(s.type=='holiday'?'Holiday pay':'Salary')+(s.hours!=null?' · '+hrs(s.hours):''),v:money(s.amount),fn:function(){salForm(null,s)}}}));
  grp('Payslips',(D.payslips||[]).filter(function(p){var v=paySal(p);return hit('payslip '+p.title+' '+p.job+sDay(p.date)+(v!=null?sMon(v):''))}).sort(function(a,b){return a.date<b.date?1:-1}).map(function(p){return{id:p.id,i:'▤',c:'#5856d6',t:p.title,s:(p.job||'')+' · paid '+fd(p.date),fn:function(){viewPay(p)}}}));
  grp('Savings',(D.savings||[]).filter(function(e){return hit('saving savings '+sDay(e.date)+sMon(e.amount)+(e.inr!=null?sMon(e.inr)+' inr rupees':''))}).sort(function(a,b){return a.date<b.date?1:-1}).map(function(e){return{i:'◆',c:'#af52de',t:money(e.amount)+(e.inr!=null?' · '+inr(e.inr):''),s:fd(e.date),fn:function(){savForm(e)}}}));
- grp('Notes',(D.notes||[]).filter(function(n){return hit('note '+n.text+' '+(n.job||'general'))}).sort(function(a,b){return a.updated<b.updated?1:-1}).map(function(n){var T=noteTitle(n.text);return{i:'✎',c:'#ff9f0a',t:T.t,s:(n.job||'General')+' · '+noteWhen(n.updated),fn:function(){noteOpen(n)}}}));
+ grp('Notes',liveNotes().filter(function(n){return hit('note '+n.text+' '+(n.job||'general'))}).sort(function(a,b){return a.updated<b.updated?1:-1}).map(function(n){var T=noteTitle(n.text);return{i:'✎',c:'#ff9f0a',t:T.t,s:(n.job||'General')+' · '+noteWhen(n.updated),fn:function(){noteOpen(n)}}}));
  return G}
 function openSearch(){var o=h('div',{class:'ov srch',role:'dialog','aria-label':'Search'}),q=h('input',{type:'search',class:'sqi',placeholder:'Search shifts, expenses, notes...','aria-label':'Search',enterkeyhint:'search',autocomplete:'off'}),res=h('div',{class:'sres'}),T=0,T2=0,open={};
  var ic=h('span',{class:'sqic'});ic.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
@@ -1537,14 +1554,14 @@ function logoColor(src,cb){function fit(v){if(!v)return null;var l=TH=='dark'?Ma
    var hh=mx==r?((g-b)/d+6)%6:mx==g?(b-r)/d+2:(r-g)/d+4,k=Math.round(hh*4)%24,o=B[k]||(B[k]={w:0,h:0,s:0,l:0});o.w+=d;o.h+=hh*60*d;o.s+=d/(1-Math.abs(mx+mn-1)||1)*d;o.l+=(mx+mn)/2*d;if(!top||o.w>top.w)top=o}
   LCC[src]=top?[Math.round(top.h/top.w),Math.round(top.s/top.w*100),Math.round(top.l/top.w*100)]:null}catch(e){LCC[src]=null}cb(fit(LCC[src]))};im.onerror=function(){LCC[src]=null};im.src=src}
 function fixl(){var f=$('#fixl');if(!f){f=h('div',{id:'fixl'});document.body.append(f)}return f}
-function tabOf(v){return v.indexOf('job:')==0||v=='sal'||v=='pay'||v=='rota'?'jobs':v=='fx'?'sav':v=='rec'||v=='cats'?'exp':v=='note'?'notes':v}
+function tabOf(v){return v.indexOf('job:')==0||v=='sal'||v=='pay'||v=='rota'?'jobs':v=='fx'?'sav':v=='rec'||v=='cats'?'exp':v=='note'||v=='nfold'?'notes':v}
 function render(){if(!D)return;closeFan();if(CAL)try{CAL.refresh()}catch(e){}if(V=='dash'){V='home';HV='month'}SWO=null;document.body.classList.toggle('nh',V!='home');document.body.classList.toggle('noted',V=='note');
  if(!NDR){NDR=1;try{var dr=JSON.parse(localStorage.getItem('wp_nd')||'null');if(dr&&V!='note'){NE=dr;noteFlush()}}catch(e){}}if(!D.savings)D.savings=[];if(!D.payslips)D.payslips=[];var m=$('#m');m.textContent='';fixl().textContent='';document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.className=b.dataset.v==tabOf(V)?'on':''});tabSel();
- if(V=='home')home();else if(V=='exp')expPage();else if(V=='pay')payPage();else if(V=='sav')savPage();else if(V=='fx')fxPage();else if(V=='jobs')jobsPage();else if(V=='sal')salPage();else if(V=='notes')notesPage();else if(V=='rec')recPage();else if(V=='cats')catsPage();else if(V=='rota')rotaPage();else if(V=='note')notePage();else jobPage(V.slice(4));brandTitles(m);
+ if(V=='home')home();else if(V=='exp')expPage();else if(V=='pay')payPage();else if(V=='sav')savPage();else if(V=='fx')fxPage();else if(V=='jobs')jobsPage();else if(V=='sal')salPage();else if(V=='notes')notesPage();else if(V=='rec')recPage();else if(V=='nfold')nfoldPage();else if(V=='cats')catsPage();else if(V=='rota')rotaPage();else if(V=='note')notePage();else jobPage(V.slice(4));brandTitles(m);
  var nav=PG||FIRSTR;FIRSTR=0;
  if(PG){PG=false;m.classList.remove('pg');void m.offsetWidth;m.classList.add('pg');setTimeout(function(){m.classList.remove('pg')},1100)}[].slice.call($('#m').childNodes).forEach(function(n){if(n.nodeType==3&&n.textContent=='null')n.remove()});   // empty sections are passed as null
  anim(!!nav);recAuto()}
-document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
+document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.onclick=function(){NFROM=0;go(b.dataset.v)}});
 /* Tab bar in the iOS 26 "Liquid Glass" style (like the App Store / Apple Store apps).
    Tap a tab and a glass lens slides from the old tab to the new one, stretching as it moves and magnifying the icons under it,
    then settles into the grey highlight. Press and drag along the bar to slide the lens yourself; let go to open that tab. */
