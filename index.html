@@ -228,7 +228,7 @@ html:not([data-theme=dark]) .ichr span{background:#fff}html[data-theme=dark] .ic
 .pos{color:#1f9d47!important}.neg{color:#d70015!important}html[data-theme=dark] .pos{color:#30d158!important}html[data-theme=dark] .neg{color:#ff6961!important}
 .rtot b{color:#1f9d47}html[data-theme=dark] .rtot b{color:#30d158}
 .rvc{margin-top:16px}.rvk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.rvk>div{display:flex;flex-direction:column;gap:2px}.rvk b{font-size:1.15rem;font-variant-numeric:tabular-nums}
-.rvt{margin:14px 0 0}.rvt th:first-child{font-weight:500}
+.rvk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.rvk2>div{display:flex;flex-direction:column;gap:2px}.rvk2 b{font-size:1.5rem;font-variant-numeric:tabular-nums}.rvt{margin:14px 0 0}.rvt th:first-child{font-weight:500}
 
 /* pull to refresh: the card stack */
 .ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);width:84px;margin-left:-42px;z-index:16;pointer-events:none;opacity:0;transform:translateY(-64px)}
@@ -320,16 +320,9 @@ function expForm(e,recv){var isR=e?!!e.credit:!!recv,cat0=e?e.category:(isR&&D.c
  v.type.addEventListener('change',function(){var cr=v.type.value==TY[1];v.desc.placeholder=cr?'e.g. Mileage, week ending 20 Dec':'e.g. Tesco';if(cr&&!e&&D.cats.indexOf('Petrol')>=0)v.category.value='Petrol';
   var hd=v.type.closest('.md').querySelector('h3');if(hd&&!e)hd.textContent=cr?'Add money received':'Add expense'})}
 /* Spent vs received for one category: totals, how much the money received covers, and week by week (Sunday to Saturday) */
-function recvCard(cat,sp,rc){var S=sum(sp,'amount'),R=sum(rc,'amount'),net=Math.round((S-R)*100)/100,pc=S>0?Math.min(100,R/S*100):100,mile=rc.some(function(x){return/mile/i.test(x.desc)});
- var W={};sp.forEach(function(x){var k=mon(x.date);(W[k]=W[k]||{s:0,r:0}).s+=x.amount});rc.forEach(function(x){var k=mon(x.date);(W[k]=W[k]||{s:0,r:0}).r+=x.amount});
- var wk=Object.keys(W).sort().reverse();
+function recvCard(cat,sp,rc){var S=sum(sp,'amount'),R=sum(rc,'amount'),mile=rc.some(function(x){return/mile/i.test(x.desc)});
  return h('div',{class:'card rvc'},h('h3',null,cat=='Petrol'&&mile?'Petrol vs mileage':cat+' · spent vs received'),
-  h('div',{class:'rvk'},h('div',null,h('span',{class:'mu'},'Spent'),h('b',null,money(S))),h('div',null,h('span',{class:'mu'},mile?'Mileage received':'Received'),h('b',{class:'pos'},money(R))),
-   h('div',null,h('span',{class:'mu'},net>0?'Out of pocket':'You\'re up'),h('b',{class:net>0?'neg':'pos'},money(Math.abs(net))))),
-  h('div',{class:'bar',style:'margin:12px 0 4px'},h('i',{style:'width:'+pc+'%;background:#34c759;box-shadow:none'})),
-  h('div',{class:'mu',style:'font-size:.82rem'},S>0?(mile?'Mileage covers ':'Received covers ')+Math.round(R/S*100)+'% of your '+cat.toLowerCase()+' spending':'Nothing spent on '+cat.toLowerCase()+' in this period'),
-  wk.length>1||wk.length==1?h('table',{class:'ckt rvt'},h('tr',null,['Week','Spent','Received','Net'].map(function(x){return h('th',null,x)})),wk.map(function(k){var d=W[k],n=Math.round((d.s-d.r)*100)/100;
-   return h('tr',null,h('th',null,wl(k)),h('td',null,money(d.s)),h('td',{class:'pos'},money(d.r)),h('td',{class:n>0?'neg':'pos'},(n>0?'−':'+')+money(Math.abs(n))))})):null)}
+  h('div',{class:'rvk2'},h('div',null,h('span',{class:'mu'},cat+' spent'),h('b',{class:'neg'},money(S))),h('div',null,h('span',{class:'mu'},mile?'Mileage received':'Received'),h('b',{class:'pos'},money(R)))))}
 function del(sheet,row,what){if(confirm('Delete this '+what+'? This removes the row from your sheet.'))api('delEntry',sheet,row)}
 function weekHrs(j){var x=dt(TODAY);x.setDate(x.getDate()-x.getDay());var a=ds(x);x.setDate(x.getDate()+6);var z=ds(x);return sum(j.entries.filter(function(e){return e.date>=a&&e.date<=z}),'hours')}
 function mon(s){var x=dt(s);x.setDate(x.getDate()-x.getDay());return ds(x)}
@@ -856,9 +849,9 @@ function expPage(){var m=$('#m'),cs=D.cats.slice();D.expenses.forEach(function(e
  function cAct(e){return[EDIT(function(){expForm(e)}),DEL(function(){del('Expenses Log',e.row,'money received entry')})]}
  function eAct(e){return[EDIT(function(){expForm(e)}),DEL(function(){del('Expenses Log',e.row,'expense')})]}
  var cols=['Date','Category','Description','Amount'];cols.n=3;
- m.append(head(h('h1',null,'Expenses'),label()+(EC=='all'?'':' · '+EC),function(){return[[{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Add Money Received',ic:'plus',d:'Mileage, refunds',fn:function(){expForm(null,1)}},{t:'Recurring Payments',ic:'cal',d:'Rent, bills, subscriptions',fn:function(){go('rec')}},{t:'Edit Categories',ic:'tag',d:'Add, rename or delete',fn:function(){go('cats')}},{t:'Download Data',ic:'dl',fn:function(){var L=es.slice().sort(function(a,b){return a.date<b.date?-1:1}),sb=label()+(EC=='all'?'':' - '+EC);
+ m.append(head(h('h1',null,'Expenses'),label()+(EC=='all'?'':' · '+EC),function(){var so=sortGet('exp',EXF),sf=EXF.filter(function(f){return f.k==so.f})[0];return[periodItems().concat([pick('Category','tag','All categories',cs.map(function(c){return[c,c]}),EC,function(x){EC=x})]),[subm('Display','grid',(VW.expc=='bar'?'Bar':VW.expc=='both'?'Pie and bar':'Pie')+' · '+(view('exp','list')=='icons'?'Icons':'List'),[chartItems(),viewItems('exp','list')]),subm('Sort By','list',sf?sf.t:'',[sortItems('exp',EXF)])],[{t:'Edit Categories',ic:'tag',fn:function(){go('cats')}},{t:'Download Data',ic:'dl',fn:function(){var L=es.slice().sort(function(a,b){return a.date<b.date?-1:1}),sb=label()+(EC=='all'?'':' - '+EC);
    L=L.concat(crs).sort(function(a,b){return a.date<b.date?-1:1});dlTable({name:'Expenses',title:'Expenses',sub:sb,file:'Expenses '+sb,empty:'No expenses in this view to download',cols:[{t:'Date',w:15,f:fd},{t:'Category',w:16},{t:'Description',w:30},{t:'Spent (GBP)',w:15,num:1,z:'£#,##0.00',f:money},{t:'Received (GBP)',w:15,num:1,z:'£#,##0.00',f:money}],
-   rows:L.map(function(e){return[e.date,e.category,e.desc,e.credit?'':e.amount,e.credit?e.amount:'']}),total:['Total','','',sum(es,'amount'),sum(crs,'amount')]})}}],periodItems().concat([pick('Category','tag','All categories',cs.map(function(c){return[c,c]}),EC,function(x){EC=x})]),chartItems(),viewItems('exp','list'),sortItems('exp',EXF)]}),
+   rows:L.map(function(e){return[e.date,e.category,e.desc,e.credit?'':e.amount,e.credit?e.amount:'']}),total:['Total','','',sum(es,'amount'),sum(crs,'amount')]})}}]]}),
   h('div',{class:'row'},h('div',{class:'tot','aria-live':'polite',title:es.length+(es.length==1?' expense':' expenses')},h('span',null,EC=='all'?(crs.length?'Spent':'Total'):EC),h('b',null,money(sum(es,'amount')))),crs.length?h('div',{class:'tot rtot'},h('span',null,'Received'),h('b',null,'+'+money(sum(crs,'amount')))):null),
   rcats.length?h('div',null,rcats.map(function(c){return recvCard(c,D.expenses.filter(function(e){return inR(e.date)&&e.category==c}),crs.filter(function(e){return e.category==c}))})):null,
   recLink(),expCharts(D.expenses.filter(function(e){return inR(e.date)}),cs,cl),h('h2',null,'Expenses'),
