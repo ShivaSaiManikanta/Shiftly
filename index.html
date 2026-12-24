@@ -706,7 +706,7 @@ function notesPage(){var m=$('#m'),gone=NF==='deleted',ns=gone?goneNotes():liveN
 /* Folders, like iPhone Notes: All Notes, Favourites, a folder per job, and Recently Deleted */
 function nfoldPage(){var m=$('#m'),ns=liveNotes(),fl=noteFolders();
  function rowF(key,name,count,ic,col){return ck(h('div',{class:'gr nfr'},h('span',{class:'nfi',style:'color:'+col},nic(ic)),h('div',{class:'gt2'},name),h('div',{class:'gv'},String(count),'›')),function(){NF=key;NQ='';go('notes');NFROM=1})}
- m.append(head(h('h1',null,'Folders'),null,function(){return[[{t:'New Note',ic:'plus',fn:function(){NF='all';noteOpen(null)}}]]}),
+ m.append(head(h('h1',null,'Notes'),null,function(){return[[{t:'New Note',ic:'plus',fn:function(){NF='all';noteOpen(null)}}]]}),
   h('div',{class:'gh'},'Shiftly'),h('div',{class:'gl'},rowF('all','All Notes',ns.length,'fold','#ff9f0a'),rowF('fav','Favourites',ns.filter(function(n){return n.pinned}).length,'pin','#ff9f0a'),
    fl.slice(1).map(function(f){return rowF(f[0],f[1],f[2],'fold','#ff9f0a')})),
   h('div',{class:'gl',style:'margin-top:22px'},rowF('deleted','Recently Deleted',goneNotes().length,'bin','#ff9f0a')));
