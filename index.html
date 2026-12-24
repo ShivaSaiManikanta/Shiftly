@@ -196,6 +196,10 @@ html:not([data-theme=dark]) .ichr span{background:#fff}html[data-theme=dark] .ic
 .icnow{position:absolute;left:50px;right:0;height:0;border-top:2px solid #ff3b30;z-index:3}.icnow::before{content:'';position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#ff3b30}
 .icnow span{position:absolute;left:-48px;top:-9px;font-size:.7rem;font-weight:700;color:#ff3b30;background:inherit}
 .icnone{position:absolute;left:58px;right:0;text-align:center;color:var(--mu);font-size:.95rem}
+
+.ckln .gv{display:flex;gap:8px;align-items:center;color:var(--tx)}.ckln{cursor:pointer}.ckln.k-skip .gt2,.ckln.k-skip .gv{opacity:.45;text-decoration:line-through}
+.ckbr{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px;font-size:.86rem;font-weight:600}.ckbr select{flex:1;min-width:0}
+.ckwhy{background:color-mix(in srgb,var(--ac) 8%,transparent);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:.86rem}.ckwhy p{margin:6px 0 0;line-height:1.4}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><p class="empty">Loading your workbook...</p></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -1064,11 +1068,16 @@ function parseSlip(lines, hint) {
       var near = function (x) { return rates.some(function (q) { return Math.abs(q - x) < 0.006; }); };
       if ((near(a) && !near(b)) || (/rate[^a-z]*(qty|hours|units)/i.test(lines.join(' ')) && !near(b))) { u = b; r = a; }
       var kind = /sick|ssp/i.test(label) ? 'sick' : /(holiday|annual leave|\bhol\b|\bhols?\b|\ba\/l\b|vacation)/i.test(label) && !/bank|premium|\bprem\b|enhanc|worked|\bbh\b/i.test(label) ? 'hol'
-        : /premium|\bprem\b|enhanc|uplift|supplement|allowance|bonus/i.test(label) ? 'prem' : 'work';
+        : /back\s*pay|arrears|adjust|correction|prev(ious)?\s*(period|month)|under\s*pay|re-?calc|refund/i.test(label) ? 'adj'
+        : /premium|\bprem\b|enhanc|uplift|supplement|allowance|bonus|unsocial|\bunsoc/i.test(label) ? 'prem' : 'work';
       pay.push({ l: label.replace(/[:\-]+$/, '').trim(), u: Math.round(u * 100) / 100, r: Math.round(r * 10000) / 10000, a: Math.round(c * 100) / 100, k: kind });
       break;
     }
   });
+  /* A line paid at a small rate on top (e.g. "Sunday 8.00 x 1.25", "Nights 12.00 x 0.50") is a premium on hours already in the
+     basic line, not extra hours: anything under 60% of the main hourly rate counts as pay only. */
+  var mainL = null; pay.forEach(function (p) { if (p.k === 'work' && (!mainL || p.a > mainL.a)) mainL = p; });
+  if (mainL) pay.forEach(function (p) { if (p !== mainL && p.k === 'work' && p.r < mainL.r * 0.6) p.k = 'prem'; });
   var work = pay.filter(function (p) { return p.k === 'work'; }), hol = pay.filter(function (p) { return p.k === 'hol'; });
   var sumF = function (a, f) { return Math.round(a.reduce(function (s, x) { return s + x[f]; }, 0) * 100) / 100; };
   var gross = after(/total\s*gross(\s*pay)?|gross\s*pay|total\s*payments|gross\s*earnings|total\s*earnings|\bgross\b/i, YTD);
@@ -1106,12 +1115,29 @@ function slipJob(text){var t=String(text).toLowerCase().replace(/[^a-z0-9]/g,'')
 function monthOf(d){var mo=String(d).slice(0,7);return[mo+'-01',mo+'-'+p2(new Date(+mo.slice(0,4),+mo.slice(5),0).getDate())]}
 function slipPeriod(p,ck){if(ck&&ck.own&&ck.ps&&ck.pe)return[ck.ps,ck.pe,1];var m=monthOf(p.date);return[m[0],m[1],0]}
 function slipSalFor(p){var j=D.jobs.filter(function(x){return x.name==p.job})[0],mo=String(p.date).slice(0,7);return j?(D.salaries||[]).filter(function(s){return s.sheet==j.sheet&&s.month==mo&&s.type!='holiday'})[0]||null:null}
+/* Your corrections to how a payslip line counts are remembered per job and line name, so the next payslip is read the same way */
+var SLR={},BRK={};try{SLR=JSON.parse(localStorage.getItem('wp_slr')||'{}')||{};BRK=JSON.parse(localStorage.getItem('wp_brk')||'{}')||{}}catch(e){}
+function slrSave(){try{localStorage.setItem('wp_slr',JSON.stringify(SLR));localStorage.setItem('wp_brk',JSON.stringify(BRK))}catch(e){}}
+var KINDS=[['work','Hours worked'],['hol','Holiday pay'],['prem','Extra pay on hours already counted'],['adj','Back pay / adjustment (other period)'],['sick','Sick pay'],['skip','Ignore this line']];
+function lineKind(job,l){var r=SLR[job]&&SLR[job][l.l.toLowerCase()];return r||l.k}
+function ckSum(ck,job){var L=(ck.lines||[]).map(function(l){return Object.assign({},l,{k:lineKind(job,l)})}),r2=function(x){return Math.round(x*100)/100};
+ var w=L.filter(function(l){return l.k=='work'}),hl=L.filter(function(l){return l.k=='hol'});
+ return{L:L,hours:w.length?r2(w.reduce(function(t,l){return t+l.u},0)):(L.length?0:ck.hours),workPay:w.length?r2(w.reduce(function(t,l){return t+l.a},0)):(L.length?0:ck.workPay),
+  holH:r2(hl.reduce(function(t,l){return t+l.u},0)),holPay:r2(hl.reduce(function(t,l){return t+l.a},0))}}
+/* Unpaid breaks: minutes taken off each shift longer than a set length (set per job from the check screen) */
+function brkOf(j){return BRK[j.sheet]||{m:0,over:6}}
+function paidHrs(es,j){var b=brkOf(j),off=0,n=0;es.forEach(function(e){if(b.m&&e.hours>b.over){off+=b.m/60;n++}});return{h:Math.round((sum(es,'hours')-off)*100)/100,off:Math.round(off*100)/100,n:n,
+ earn:Math.round((sum(es,'earn')-off*(j.rate||0))*100)/100}}
 function slipCmp(p,ck){ck=ck||p.check;var j=D.jobs.filter(function(x){return x.name==p.job})[0];if(!ck||!j)return null;if(!ck.read)return{st:'unread',j:j,ck:ck,pr:slipPeriod(p,ck),es:[],lh:0,le:0,iss:[]};
- var pr=slipPeriod(p,ck),es=j.entries.filter(function(e){return e.date>=pr[0]&&e.date<=pr[1]}).sort(function(a,b){return a.date<b.date?-1:1}),R={j:j,ck:ck,pr:pr,es:es,lh:sum(es,'hours'),le:sum(es,'earn'),iss:[]};
+ var pr=slipPeriod(p,ck),es=j.entries.filter(function(e){return e.date>=pr[0]&&e.date<=pr[1]}).sort(function(a,b){return a.date<b.date?-1:1}),ph=paidHrs(es,j),T=ckSum(ck,j.name),
+  R={j:j,ck:ck,T:T,pr:pr,es:es,lh:ph.h,le:ph.earn,brk:ph,iss:[]};
+ ck=Object.assign({},ck,{hours:T.hours,workPay:T.workPay,holHours:T.holH,holPay:T.holPay});
  /* A salary entry for this job and month is your record of the pay, so the payslip is checked against it, not against shifts */
  var sl=ck.base=='shifts'?null:slipSalFor(p);
  if(sl){R.sal=sl;var pay=ck.net!=null?ck.net:ck.gross;
-  if(ck.hours!=null&&sl.hours!=null){R.dh=Math.round((ck.hours-sl.hours)*100)/100;if(Math.abs(R.dh)>.25)R.iss.push('Payslip shows '+hrs(ck.hours)+', your salary entry says '+hrs(sl.hours))}
+  if(ck.hours!=null&&sl.hours!=null){var all=Math.round((ck.hours+(ck.holHours||0))*100)/100;   // your entry may hold worked hours, or worked + holiday hours
+   R.dh=Math.round((ck.hours-sl.hours)*100)/100;if(Math.abs(R.dh)>.25&&Math.abs(all-sl.hours)<=.25)R.dh=0;
+   if(Math.abs(R.dh)>.25)R.iss.push('Payslip shows '+hrs(ck.hours)+(ck.holHours?' worked + '+hrs(ck.holHours)+' holiday':'')+', your salary entry says '+hrs(sl.hours))}
   if(pay!=null){R.dp=Math.round((pay-sl.amount)*100)/100;if(Math.abs(R.dp)>1)R.iss.push('Payslip pays '+money(pay)+', your salary entry says '+money(sl.amount))}
   R.st=R.iss.length?'warn':'ok';return R}
  if(ck.hours!=null){R.dh=Math.round((ck.hours-R.lh)*100)/100;if(Math.abs(R.dh)>.25)R.iss.push(R.dh<0?'Paid for '+hrs(-R.dh)+' less than you logged':'Paid for '+hrs(R.dh)+' more than you logged')}
@@ -1133,18 +1159,38 @@ function checkView(p){var o=h('div',{class:'ov'}),md=h('div',{class:'md ckv'}),c
   var hint=[];if(c.pr[2]){var rs=h('button',{type:'button',class:'nlink ckl2'},'Use the whole month');rs.onclick=function(){ck=Object.assign({},ck,{own:0});dirty=1;paint()};hint.push(rs)}
   if(ck.ps0&&ck.pe0&&(ck.ps0!=c.pr[0]||ck.pe0!=c.pr[1])){var us=h('button',{type:'button',class:'nlink ckl2'},'Use the payslip\'s dates ('+fd(ck.ps0)+' – '+fd(ck.pe0)+')');us.onclick=function(){ck=Object.assign({},ck,{ps:ck.ps0,pe:ck.pe0,own:1});dirty=1;paint()};hint.push(us)}
   md.append(h('div',{class:'ckp'},h('span',{class:'mu'},c.sal?'Shifts in this period (for reference)':c.pr[2]?'Pay period (your dates)':'Pay period (the pay date\'s month)'),h('div',{class:'ckr'},a,h('span',{class:'mu'},'to'),b),hint.length?h('div',{class:'row'},hint):null));
-  if(ck.read&&c.sal){var pay=ck.net!=null?ck.net:ck.gross;md.append(h('table',{class:'ckt'},h('tr',null,['','Payslip','Salary entry','Difference'].map(function(x){return h('th',null,x)})),
-    [['Hours',ck.hours!=null?hrs(ck.hours):'—',c.sal.hours!=null?hrs(c.sal.hours):'—',df(c.dh,'h',.25)],[ck.net!=null?'Net pay':'Gross pay',pay!=null?money(pay):'—',money(c.sal.amount),df(c.dp,'m',1)],['Shifts logged','',hrs(c.lh)+' · '+money(c.le),'']].map(function(r){return h('tr',null,r.map(function(x,i){return h(i?'td':'th',null,x)}))})))}
-  else if(ck.read){var rows=[['Hours worked',ck.hours!=null?hrs(ck.hours):'—',hrs(c.lh),df(c.dh,'h',.25)],['Pay for those hours',ck.workPay!=null?money(ck.workPay):'—',money(c.le),df(c.dp,'m',1)],
+  if(ck.read&&c.sal){var pay=ck.net!=null?ck.net:ck.gross,cH=c.T.hours;md.append(h('table',{class:'ckt'},h('tr',null,['','Payslip','Salary entry','Difference'].map(function(x){return h('th',null,x)})),
+    [['Hours',cH!=null?hrs(cH)+(c.T.holH?' + '+hrs(c.T.holH)+' hol':''):'—',c.sal.hours!=null?hrs(c.sal.hours):'—',df(c.dh,'h',.25)],[ck.net!=null?'Net pay':'Gross pay',pay!=null?money(pay):'—',money(c.sal.amount),df(c.dp,'m',1)],['Shifts logged','',hrs(c.lh)+' · '+money(c.le),'']].map(function(r){return h('tr',null,r.map(function(x,i){return h(i?'td':'th',null,x)}))})))}
+  else if(ck.read){var T=c.T,rows=[['Hours worked',T.hours!=null?hrs(T.hours):'—',hrs(c.lh),df(c.dh,'h',.25)],['Pay for those hours',T.workPay!=null?money(T.workPay):'—',money(c.le),df(c.dp,'m',1)],
     ['Hourly rate',ck.rate?money(ck.rate):'—',money(c.j.rate),ck.rate?df(Math.round((ck.rate-c.j.rate)*100)/100,'m',.005):'—']];
    md.append(h('table',{class:'ckt'},h('tr',null,['','Payslip','Your shifts','Difference'].map(function(x){return h('th',null,x)})),rows.map(function(r){return h('tr',null,r.map(function(x,i){return h(i?'td':'th',null,x)}))})));
-   var info=[];if(ck.holPay)info.push(['Holiday pay',(ck.holHours?hrs(ck.holHours)+' · ':'')+money(ck.holPay)+' (not counted above)']);
-   ck.lines.filter(function(l){return l.k=='prem'||l.k=='sick'}).forEach(function(l){info.push([l.l,money(l.a)+(l.k=='prem'?' extra (not counted above)':'')])});
+   md.append(brkRow(c));
+   var info=[];
    if(ck.gross!=null)info.push(['Gross pay',money(ck.gross)]);if(ck.net!=null)info.push(['Net pay (take-home)',money(ck.net)]);
    if(info.length&&!c.sal)md.append(h('div',{class:'gl ckl'},info.map(function(r){return h('div',{class:'gr ni'},h('div',{class:'gt2'},r[0]),h('div',{class:'gv'},r[1]))})));
-   if(ck.lines.length&&!c.sal)md.append(h('div',{class:'gh'},'Pay lines read from the payslip'),h('div',{class:'gl ckl'},ck.lines.map(function(l){return h('div',{class:'gr ni'},h('div',{class:'gt2'},l.l,h('small',null,hrs(l.u)+' × '+money(l.r))),h('div',{class:'gv'},money(l.a)))})))}
+   if(c.st=='warn'&&!c.sal)md.append(why(c));
+   if(c.T.L.length)md.append(lineList(c))}
+  else if(ck.read&&c.T.L.length)md.append(lineList(c));
   md.append(h('div',{class:'gh'},'Your shifts in this period ('+c.es.length+')'),h('div',{class:'gl ckl'},c.es.length?c.es.map(function(e){return h('div',{class:'gr ni'},h('div',{class:'gt2'},fd(e.date,1),h('small',null,e.start+' – '+e.end)),h('div',{class:'gv'},hrs(e.hours)+' · '+money(e.earn)))}):h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No shifts logged in this period'))));
   btns()}
+ function KN(k){return nameOf(KINDS,k)||'Hours worked'}
+ /* every pay line the reader found, with how it's counted; tap one to change it (remembered for this job) */
+ function lineList(c){return h('div',null,h('div',{class:'gh'},'Pay lines on the payslip · tap to change how one counts'),h('div',{class:'gl ckl'},c.T.L.map(function(l){
+   var r=window.ck(h('div',{class:'gr ckln k-'+l.k},h('div',{class:'gt2'},l.l,h('small',null,hrs(l.u)+' × '+money(l.r)+' · '+KN(l.k))),h('div',{class:'gv'},money(l.a),'›')),function(){var b=r.getBoundingClientRect();
+    openMenu(at(b.left+30,b.top+24),[KINDS.map(function(x){return{t:x[1],ic:x[0]==l.k?'check':null,on:x[0]==l.k,fn:function(){var job=c.j.name;SLR[job]=SLR[job]||{};
+     var orig=((ck.lines||[]).filter(function(q){return q.l==l.l})[0]||{}).k;if(x[0]==orig)delete SLR[job][l.l.toLowerCase()];else SLR[job][l.l.toLowerCase()]=x[0];slrSave();paint();if(typeof render=='function')render()}}})])});return r})))}
+ function brkRow(c){var b=brkOf(c.j),sel=h('select',{'aria-label':'Unpaid break per shift'},[0,15,20,30,45,60].map(function(m){return h('option',{value:m},m?m+' min':'None')}));sel.value=String(b.m||0);
+  var ov=h('select',{'aria-label':'For shifts longer than'},[4,4.5,5,6,8].map(function(x){return h('option',{value:x},'over '+hrs(x))}));ov.value=String(b.over||6);
+  var ch=function(){BRK[c.j.sheet]={m:+sel.value,over:+ov.value};if(!+sel.value)delete BRK[c.j.sheet];slrSave();paint();render()};sel.onchange=ch;ov.onchange=ch;
+  return h('div',{class:'ckbr'},h('span',null,'Unpaid break at '+c.j.name),h('div',{class:'ckr'},sel,ov),c.brk.off?h('small',{class:'mu'},hrs(c.brk.off)+' taken off your '+c.brk.n+(c.brk.n==1?' shift':' shifts')+' above'):null)}
+ /* likely reasons for a difference, worked out from your shifts */
+ function why(c){var R=[],T=c.T,dh=c.dh||0;
+  var edge=c.es.filter(function(e){var a=dt(c.pr[0]),z=dt(c.pr[1]),d=dt(e.date);return(d-a)/864e5<7||(z-d)/864e5<7});
+  if(dh<0&&!brkOf(c.j).m){var long=c.es.filter(function(e){return e.hours>6}).length;if(long)R.push('Unpaid breaks: you have '+long+' shifts over 6 h. With a 30 min unpaid break on each, that\'s '+hrs(long/2)+' less. Set the break below if your job does this.')}
+  if(T.holH&&Math.abs(Math.abs(dh)-T.holH)<=.25)R.push('The difference equals the '+hrs(T.holH)+' of holiday on the payslip. If that line is really hours you worked, tap it below and choose Hours worked.');
+  var pr=T.L.filter(function(l){return l.k=='work'&&Math.abs(l.u-dh)<=.25&&l!==T.L[0]});if(dh>0&&pr.length)R.push('"'+pr[0].l+'" ('+hrs(pr[0].u)+') matches the difference. If it\'s a premium on hours already in your basic pay, tap it below and choose Extra pay.');
+  if(edge.length&&!c.pr[2])R.push('Your pay period may not be the calendar month. Shifts near the start or end of the month ('+edge.map(function(e){return fd(e.date)}).slice(0,4).join(', ')+') may belong to the previous or next payslip. Change the dates above to the payslip\'s period.');
+  return R.length?h('div',{class:'ckwhy'},h('b',null,'Possible reasons'),R.map(function(t){return h('p',null,t)})):h('div')}
  function btns(){md.append(h('div',{class:'row',style:'justify-content:flex-end;margin-top:14px'},h('button',{class:'btn g',onclick:reread},'Read PDF again'),h('button',{class:'btn',onclick:done},'Done')))}
  function done(){o.remove();if(dirty&&ck)api('savePayslipCheck',p.row,p.id,ck)}
  function reread(){var keep=ck&&ck.own&&ck.ps&&ck.pe?[ck.ps,ck.pe]:null;ck=null;paint();
