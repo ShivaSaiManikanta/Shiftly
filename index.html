@@ -314,6 +314,28 @@ html[data-skin=sunset] .ical,html[data-skin=sunset] .srch{background:#fff7f2!imp
 
 /* money colours stay the same in every theme: spent red, received green */
 .tot2.rc .tic,.rvk2 .tic.rc{background:linear-gradient(135deg,#30d158,#00c7be)!important}.tot2.sp .tic,.rvk2 .tic.sp{background:linear-gradient(135deg,#ff6b6b,#ff375f)!important}
+
+/* note actions stay hidden until the note is swiped (cards can be see-through in some themes) */
+.nrw:not(.swo) .nacts{visibility:hidden}
+/* header: frosted glass that fades out at the bottom, so the theme runs up behind the title and status bar with no hard line */
+nav{background:transparent!important;border:0!important;box-shadow:none!important}
+nav::before{content:'';position:absolute;left:0;right:0;top:0;bottom:-18px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bgc) 78%,transparent);
+ -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+/* the theme backgrounds start with the plain theme colour at the very top, so they meet the status bar seamlessly */
+html[data-skin=aurora] body::before{background:linear-gradient(#f4f2fb 0,rgba(244,242,251,0) 150px),radial-gradient(circle at 12% 20%,#bcd7ff 0,transparent 42%),radial-gradient(circle at 92% 34%,#f5c6ff 0,transparent 42%),radial-gradient(circle at 35% 92%,#b8f5e0 0,transparent 48%),radial-gradient(circle at 85% 85%,#ffd6e3 0,transparent 40%),#f4f2fb!important}
+html[data-skin=aurora][data-theme=dark] body::before{background:linear-gradient(#0b0b1a 0,rgba(11,11,26,0) 150px),radial-gradient(circle at 12% 20%,#1d2f66 0,transparent 45%),radial-gradient(circle at 92% 36%,#4a1d5c 0,transparent 45%),radial-gradient(circle at 35% 92%,#0f4a3c 0,transparent 50%),#0b0b1a!important}
+html[data-skin=sunset] body::before{background:linear-gradient(180deg,#fff5ef 0,#fff5ef 90px,#fdeef2 60%,#fbeaf4 100%)!important}
+html[data-skin=sunset][data-theme=dark] body::before{background:linear-gradient(180deg,#160d0b 0,#160d0b 90px,#1d0f16 100%)!important}
+
+/* header E: rounded bold wordmark (SF Pro Rounded on iPhone) and glass circle buttons */
+nav .brand,nav #hb.brand{font-family:ui-rounded,'SF Pro Rounded','Nunito','Varela Round',-apple-system,system-ui,sans-serif!important;font-weight:800!important;font-size:2.15rem!important;letter-spacing:-.035em!important;line-height:1.1!important;padding:.08em .12em .08em 0!important;
+ background:linear-gradient(90deg,#0a84ff,#5e5ce6,#bf5af2,#ff375f,#5e5ce6,#0a84ff) 0 0/200% 100% repeat-x!important;-webkit-background-clip:text!important;background-clip:text!important}
+html[data-skin=sunset] nav .brand,html[data-skin=sunset] nav #hb.brand{background:linear-gradient(90deg,#ff9f0a,#ff6a3d,#ff375f,#c86bfa,#ff6a3d,#ff9f0a) 0 0/200% 100% repeat-x!important;-webkit-background-clip:text!important;background-clip:text!important}
+nav #cq,nav #sq{width:40px;height:40px;margin-left:8px;background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 4px 14px rgba(80,70,160,.12);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);color:var(--tx)}
+nav #cq{margin-left:auto}nav #cq svg,nav #sq svg{width:21px;height:21px}
+html[data-theme=dark] nav #cq,html[data-theme=dark] nav #sq{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 4px 14px rgba(0,0,0,.3)}
+nav #cq:active,nav #sq:active{transform:scale(.92)}
+nav #me{margin-left:8px}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -613,7 +635,7 @@ function noteRow(n){var T=noteTitle(n.text),
  row=h('div',{class:'nrow',tabIndex:0,role:'button','aria-label':T.t},
   h('div',{class:'nt'},T.t),h('div',{class:'np'},h('span',{class:'nd'},noteWhen(n.updated)),T.p),NF==='all'?h('div',{class:'nfo'},nic('fold'),n.job||'General'):null),
  w=h('div',{class:'nrw'},h('div',{class:'nacts'},pinB,delB),row),x0=0,y0=0,dx=0,st=0,open=false,lp=0;
- function set(x,anim){row.style.transition=anim?'transform .25s cubic-bezier(.3,1.1,.5,1)':'none';row.style.transform='translateX('+x+'px)'}
+ function set(x,anim){row.style.transition=anim?'transform .25s cubic-bezier(.3,1.1,.5,1)':'none';row.style.transform='translateX('+x+'px)';if(x<0){w.classList.add('swo');clearTimeout(w.t)}else{clearTimeout(w.t);w.t=setTimeout(function(){if(!open)w.classList.remove('swo')},anim?280:0)}}
  function close(){open=false;set(0,1)}
  pinB.onclick=function(e){e.stopPropagation();close();noteSave(n,{pinned:!n.pinned})};delB.onclick=function(e){e.stopPropagation();close();noteDel(n)};
  row.addEventListener('click',function(){if(open)return close();if(st==2)return;noteOpen(n)});
