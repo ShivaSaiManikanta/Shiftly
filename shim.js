@@ -19,6 +19,9 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
     + '.wpl .lfan i{position:absolute;inset:0;border-radius:7px;transform-origin:50% 125%}.wpl .pm.chk .lfan i{animation:lgfan 1.6s ease-in-out infinite}'
     + '.wpl .lfan i:nth-child(1){background:linear-gradient(135deg,#0a84ff,#5e5ce6);--r:-16deg}.wpl .lfan i:nth-child(2){background:linear-gradient(135deg,#30d158,#00c7be);--r:0deg}.wpl .lfan i:nth-child(3){background:linear-gradient(135deg,#bf5af2,#ff375f);--r:16deg}'
     + '@keyframes lgfan{0%,100%{transform:rotate(0)}50%{transform:rotate(var(--r))}}@media (prefers-reduced-motion:reduce){.wpl .pm.chk .lfan i{animation:none;transform:rotate(var(--r))}}';
+  css.textContent += '.wpl .wm{font-family:ui-rounded,"SF Pro Rounded",Nunito,"Varela Round",-apple-system,system-ui,sans-serif!important;font-weight:800!important;font-size:2.6rem!important;letter-spacing:-.035em!important;padding:.08em .12em .08em 0!important;'
+    + 'background:linear-gradient(90deg,#0a84ff,#5e5ce6,#bf5af2,#ff375f,#5e5ce6,#0a84ff) 0 0/200% 100% repeat-x!important;-webkit-background-clip:text!important;background-clip:text!important}'
+    + 'html[data-skin=sunset] .wpl .wm{background:linear-gradient(90deg,#ff9f0a,#ff6a3d,#ff375f,#c86bfa,#ff6a3d,#ff9f0a) 0 0/200% 100% repeat-x!important;-webkit-background-clip:text!important;background-clip:text!important}';
   document.head.appendChild(css);
 
   var BK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m16 9-4 6m0-6 4 6"/></svg>';
