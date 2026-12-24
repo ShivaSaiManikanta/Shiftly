@@ -148,6 +148,7 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
       pick.onchange = function () { var f = pick.files[0]; if (!f) return; var img = new Image(), url = URL.createObjectURL(f); img.onload = function () { var cv = document.createElement('canvas'), n = Math.min(img.width, img.height); cv.width = cv.height = 256; cv.getContext('2d').drawImage(img, (img.width - n) / 2, (img.height - n) / 2, n, n, 0, 0, 256, 256); URL.revokeObjectURL(url); s('wp_photo', cv.toDataURL('image/jpeg', 0.85)); face(av, me); face(b, me); }; img.src = url; };
       wrap.append(av, pen, pick); c.append(x, wrap, el('h3', '', me ? me.name : 'Your account'), el('p', '', me ? me.email : (err || 'Loading your profile…')), ls);
       if (window.themeRow) c.insertBefore(window.themeRow(), ls);   // Dark mode switch
+      if (window.skinRow) c.insertBefore(window.skinRow(), ls);   // Theme picker
       if (!document.getElementById('pinbcss')) { var pc = document.createElement('style'); pc.id = 'pinbcss';
         pc.textContent = '.gp .pinb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:16px;background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;font:inherit;font-size:1.02rem;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(94,92,230,.3)}.gp .pinb:active{transform:scale(.98)}.gp .pinb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}';
         document.head.appendChild(pc); }
