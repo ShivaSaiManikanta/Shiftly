@@ -94,7 +94,7 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
     });
   }
   function exec(fn, args) {
-    if (fn === 'getData') return call(fn, args).then(function (d) { s('wp_cache', JSON.stringify(d)); return d; });
+    if (fn === 'getData' || fn === 'refreshData') return call(fn, args).then(function (d) { s('wp_cache', JSON.stringify(d)); return d; });
     if (fn === 'getPayslipData' || fn === 'getRates' || fn === 'getProfile') return call(fn, args);
     var p = chain.then(function () { return call(fn, args); }); chain = p.catch(function () {}); return p;
   }
