@@ -550,15 +550,15 @@ function payForm(){var jobs=D.jobs.map(function(j){return j.name}).concat(['Othe
  var own=0;function BASE(job,date){return slipSalFor({job:job,date:date})?'salary':'shifts'}
  /* re-check whenever the job, pay date or pay period changes */
  function upd(){var r=PARSED;if(!r||!r.read)return;var pay=r.net!=null?r.net:r.gross,ck=slipCk(r,vals.ps.value,vals.pe.value,vals.date.value,BASE(vals.job.value,vals.date.value)),c=slipCmp({job:vals.job.value,date:vals.date.value,check:ck});
-  st.className='slst '+(c?c.st:'ok');st.textContent='Read from the PDF: '+(pay!=null?(r.net!=null?'net pay ':'gross pay ')+money(pay):'no pay found')+(r.hours!=null?' · '+hrs(r.hours)+' worked':'')+(r.payDate?' · paid '+fd(r.payDate):'')+'. '
+  st.className='slst '+(c?c.st:'ok');st.textContent='Read from the PDF: '+(pay!=null?(r.net!=null?'net pay ':'gross pay ')+money(pay):'no pay found')+(ckSum(r,vals.job.value).hours!=null?' · '+hrs(ckSum(r,vals.job.value).hours)+' worked':'')+(r.payDate?' · paid '+fd(r.payDate):'')+'. '
    +(c&&c.st=='ok'?(c.sal?'✓ Matches your salary entry for this month.':'✓ Matches your logged shifts.'):c&&c.st=='warn'?'⚠ '+c.iss.join('. ')+'.':'')+(r.ps&&r.pe&&(r.ps!=vals.ps.value||r.pe!=vals.pe.value)?' (The payslip\'s own period is '+fd(r.ps)+' – '+fd(r.pe)+'.)':'')}
  vals.date.addEventListener('change',function(){if(!own){var mm=monthOf(vals.date.value);vals.ps.value=mm[0];vals.pe.value=mm[1]}upd()});
  vals.ps.addEventListener('change',function(){own=1;upd()});vals.pe.addEventListener('change',function(){own=1;upd()});vals.job.addEventListener('change',upd);
  vals.file.addEventListener('change',function(){var f=vals.file.files[0];PARSED=null;st.className='slst';st.textContent='';if(!f)return;st.textContent='Reading your payslip...';
   f.arrayBuffer().then(function(b){return slipRead(new Uint8Array(b))}).then(function(x){var r=x[0];PARSED=r;
    if(!r.read){st.className='slst warn';st.textContent='Couldn\'t find the pay in this PDF (it may be a scanned image). Enter the pay yourself.';return}
-   var pay=r.net!=null?r.net:r.gross;if(pay!=null)vals.pay.value=pay;if(r.hours!=null)vals.hours.value=r.hours;if(r.payDate)vals.date.value=r.payDate;
-   var jn=slipJob(x[1]);if(jn)vals.job.value=jn;if(r.holPay&&!r.hours&&r.holHours)vals.type.value='Holiday';
+   var pay=r.net!=null?r.net:r.gross;if(pay!=null)vals.pay.value=pay;if(r.payDate)vals.date.value=r.payDate;
+   var jn=slipJob(x[1]);if(jn)vals.job.value=jn;var TT=ckSum(r,vals.job.value);if(TT.hours!=null)vals.hours.value=TT.hours;if(r.holPay&&!r.hours&&r.holHours)vals.type.value='Holiday';
    if(!vals.title.value.trim())vals.title.value=ml(vals.date.value.slice(0,7),1)+' - '+vals.job.value;
    if(!own){var mm=monthOf(vals.date.value);vals.ps.value=mm[0];vals.pe.value=mm[1]}upd();
   },function(e){st.className='slst warn';st.textContent='Couldn\'t read this PDF. '+(e&&e.message||'')+' Enter the pay yourself.'})})}
@@ -1030,6 +1030,7 @@ function parseSlip(lines, hint) {
   var L = lines.map(function (s) { return String(s).replace(/\s+/g, ' ').trim(); }).filter(Boolean);
   var YTD = /ytd|y\.t\.d|to date|year|cumulative|\btd\b|this employment|previous/i;
   /* first amount after a label on the same line (or the next line when the label stands alone) */
+  var LAST = '';
   function after(re, skip) {
     for (var i = 0; i < L.length; i++) {
       var m = re.exec(L[i]); if (!m) continue;
@@ -1038,7 +1039,7 @@ function parseSlip(lines, hint) {
       if (skip && skip.test(cell.join(' ') + ' ' + m[0] + ' ' + rest.split(/\s+/).slice(0, 2).join(' '))) continue;
       var t = rest.split(' ').filter(function (x) { return NUM.test(x) && /\d/.test(x); });
       if (!t.length && i + 1 < L.length && !/[a-z]{3}/i.test(L[i + 1].replace(/£/g, ''))) t = L[i + 1].split(' ').filter(function (x) { return NUM.test(x); });
-      if (t.length) { var v = num(t[0]); if (v != null) return v; }
+      if (t.length) { var v = num(t[0]); if (v != null) { LAST = L[i]; return v; } }
     }
     return null;
   }
@@ -1077,12 +1078,17 @@ function parseSlip(lines, hint) {
   /* A line paid at a small rate on top (e.g. "Sunday 8.00 x 1.25", "Nights 12.00 x 0.50") is a premium on hours already in the
      basic line, not extra hours: anything under 60% of the main hourly rate counts as pay only. */
   var mainL = null; pay.forEach(function (p) { if (p.k === 'work' && (!mainL || p.a > mainL.a)) mainL = p; });
-  if (mainL) pay.forEach(function (p) { if (p !== mainL && p.k === 'work' && p.r < mainL.r * 0.6) p.k = 'prem'; });
+  if (mainL) pay.forEach(function (p) {
+    if (p === mainL || p.k !== 'work') return;
+    if (p.r < mainL.r * 0.6) p.k = 'prem';
+    else if (p.u === 1 && Math.abs(p.r - mainL.r) > 0.01) p.k = 'prem';   // "1.00 x 25.00": a one-off payment, not an hour
+  });
   var work = pay.filter(function (p) { return p.k === 'work'; }), hol = pay.filter(function (p) { return p.k === 'hol'; });
   var sumF = function (a, f) { return Math.round(a.reduce(function (s, x) { return s + x[f]; }, 0) * 100) / 100; };
   var gross = after(/total\s*gross(\s*pay)?|gross\s*pay|total\s*payments|gross\s*earnings|total\s*earnings|\bgross\b/i, YTD);
   var net = after(/net\s*pay(ment)?|take\s*home(\s*pay)?|amount\s*paid|net\s*amount|total\s*net|\bnet\b/i, YTD);
-  var hours = work.length ? sumF(work, 'u') : after(/total\s*hours|hours\s*worked|basic\s*hours|hrs\s*worked/i, YTD);
+  LAST = ''; var stated = after(/total\s*(hours|hrs|units)|hours\s*worked|hrs\s*worked|total\s*basic\s*hours|hours\s*paid/i, YTD), statedSrc = LAST;
+  var hours = work.length ? sumF(work, 'u') : stated;
   /* the most common hourly rate on the worked lines */
   var rc = {}, rate = null; work.forEach(function (p) { rc[p.r] = (rc[p.r] || 0) + p.u; });
   Object.keys(rc).forEach(function (k) { if (rate == null || rc[k] > rc[rate]) rate = k; }); rate = rate == null ? null : +rate;
@@ -1104,7 +1110,7 @@ function parseSlip(lines, hint) {
   }
   if (gross == null && pay.length) gross = sumF(pay, 'a');
   return { v: 1, gross: gross, net: net, hours: hours, workPay: work.length ? sumF(work, 'a') : null, holHours: hol.length ? sumF(hol, 'u') : 0, holPay: hol.length ? sumF(hol, 'a') : 0,
-    rate: rate, payDate: payDate, ps: ps, pe: pe, freq: freq, lines: pay.slice(0, 30), read: !!(net != null || gross != null || pay.length) };
+    rate: rate, payDate: payDate, ps: ps, pe: pe, freq: freq, lines: pay.slice(0, 30), stated: stated, statedSrc: statedSrc ? statedSrc.slice(0, 120) : '', read: !!(net != null || gross != null || pay.length) };
 }
 
 function slipRead(u8){return slipLines(u8).then(function(L){return[parseSlip(L,{rates:D.jobs.map(function(j){return j.rate})}),L.join(' ')]})}
@@ -1120,10 +1126,15 @@ var SLR={},BRK={};try{SLR=JSON.parse(localStorage.getItem('wp_slr')||'{}')||{};B
 function slrSave(){try{localStorage.setItem('wp_slr',JSON.stringify(SLR));localStorage.setItem('wp_brk',JSON.stringify(BRK))}catch(e){}}
 var KINDS=[['work','Hours worked'],['hol','Holiday pay'],['prem','Extra pay on hours already counted'],['adj','Back pay / adjustment (other period)'],['sick','Sick pay'],['skip','Ignore this line']];
 function lineKind(job,l){var r=SLR[job]&&SLR[job][l.l.toLowerCase()];return r||l.k}
-function ckSum(ck,job){var L=(ck.lines||[]).map(function(l){return Object.assign({},l,{k:lineKind(job,l)})}),r2=function(x){return Math.round(x*100)/100};
+function ckSum(ck,job){var L=(ck.lines||[]).map(function(l){return Object.assign({},l,{k:lineKind(job,l),own:!!(SLR[job]&&SLR[job][l.l.toLowerCase()])})}),r2=function(x){return Math.round(x*100)/100};
+ /* if the payslip prints its own total hours and one extra line makes up the difference, that line isn't hours */
+ var wk=L.filter(function(l){return l.k=='work'}),tot=r2(wk.reduce(function(t,l){return t+l.u},0));
+ if(ck.stated!=null&&wk.length>1&&Math.abs(tot-ck.stated)>.01){var x=wk.filter(function(l,i){return i>0&&!l.own&&Math.abs(l.u-(tot-ck.stated))<=.01})[0];if(x)x.k='prem'}
  var w=L.filter(function(l){return l.k=='work'}),hl=L.filter(function(l){return l.k=='hol'});
- return{L:L,hours:w.length?r2(w.reduce(function(t,l){return t+l.u},0)):(L.length?0:ck.hours),workPay:w.length?r2(w.reduce(function(t,l){return t+l.a},0)):(L.length?0:ck.workPay),
-  holH:r2(hl.reduce(function(t,l){return t+l.u},0)),holPay:r2(hl.reduce(function(t,l){return t+l.a},0))}}
+ var R={L:L,hours:w.length?r2(w.reduce(function(t,l){return t+l.u},0)):(L.length?0:ck.hours),workPay:w.length?r2(w.reduce(function(t,l){return t+l.a},0)):(L.length?0:ck.workPay),
+  holH:r2(hl.reduce(function(t,l){return t+l.u},0)),holPay:r2(hl.reduce(function(t,l){return t+l.a},0))};
+ if(ck.fixH!=null)R.hours=+ck.fixH;   // hours you typed from the payslip
+ return R}
 /* Unpaid breaks: minutes taken off each shift longer than a set length (set per job from the check screen) */
 function brkOf(j){return BRK[j.sheet]||{m:0,over:6}}
 function paidHrs(es,j){var b=brkOf(j),off=0,n=0;es.forEach(function(e){if(b.m&&e.hours>b.over){off+=b.m/60;n++}});return{h:Math.round((sum(es,'hours')-off)*100)/100,off:Math.round(off*100)/100,n:n,
@@ -1160,11 +1171,12 @@ function checkView(p){var o=h('div',{class:'ov'}),md=h('div',{class:'md ckv'}),c
   if(ck.ps0&&ck.pe0&&(ck.ps0!=c.pr[0]||ck.pe0!=c.pr[1])){var us=h('button',{type:'button',class:'nlink ckl2'},'Use the payslip\'s dates ('+fd(ck.ps0)+' – '+fd(ck.pe0)+')');us.onclick=function(){ck=Object.assign({},ck,{ps:ck.ps0,pe:ck.pe0,own:1});dirty=1;paint()};hint.push(us)}
   md.append(h('div',{class:'ckp'},h('span',{class:'mu'},c.sal?'Shifts in this period (for reference)':c.pr[2]?'Pay period (your dates)':'Pay period (the pay date\'s month)'),h('div',{class:'ckr'},a,h('span',{class:'mu'},'to'),b),hint.length?h('div',{class:'row'},hint):null));
   if(ck.read&&c.sal){var pay=ck.net!=null?ck.net:ck.gross,cH=c.T.hours;md.append(h('table',{class:'ckt'},h('tr',null,['','Payslip','Salary entry','Difference'].map(function(x){return h('th',null,x)})),
-    [['Hours',cH!=null?hrs(cH)+(c.T.holH?' + '+hrs(c.T.holH)+' hol':''):'—',c.sal.hours!=null?hrs(c.sal.hours):'—',df(c.dh,'h',.25)],[ck.net!=null?'Net pay':'Gross pay',pay!=null?money(pay):'—',money(c.sal.amount),df(c.dp,'m',1)],['Shifts logged','',hrs(c.lh)+' · '+money(c.le),'']].map(function(r){return h('tr',null,r.map(function(x,i){return h(i?'td':'th',null,x)}))})))}
+    [['Hours',cH!=null?hrs(cH)+(c.T.holH?' + '+hrs(c.T.holH)+' hol':''):'—',c.sal.hours!=null?hrs(c.sal.hours):'—',df(c.dh,'h',.25)],[ck.net!=null?'Net pay':'Gross pay',pay!=null?money(pay):'—',money(c.sal.amount),df(c.dp,'m',1)],['Shifts logged','',hrs(c.lh)+' · '+money(c.le),'']].map(function(r){return h('tr',null,r.map(function(x,i){return h(i?'td':'th',null,x)}))})));
+   md.append(fixRow(c));if(c.T.L.length)md.append(lineList(c));else if(ck.statedSrc)md.append(h('p',{class:'mu ckl2'},'Hours read from the line: "'+ck.statedSrc+'"'))}
   else if(ck.read){var T=c.T,rows=[['Hours worked',T.hours!=null?hrs(T.hours):'—',hrs(c.lh),df(c.dh,'h',.25)],['Pay for those hours',T.workPay!=null?money(T.workPay):'—',money(c.le),df(c.dp,'m',1)],
     ['Hourly rate',ck.rate?money(ck.rate):'—',money(c.j.rate),ck.rate?df(Math.round((ck.rate-c.j.rate)*100)/100,'m',.005):'—']];
    md.append(h('table',{class:'ckt'},h('tr',null,['','Payslip','Your shifts','Difference'].map(function(x){return h('th',null,x)})),rows.map(function(r){return h('tr',null,r.map(function(x,i){return h(i?'td':'th',null,x)}))})));
-   md.append(brkRow(c));
+   md.append(fixRow(c),brkRow(c));
    var info=[];
    if(ck.gross!=null)info.push(['Gross pay',money(ck.gross)]);if(ck.net!=null)info.push(['Net pay (take-home)',money(ck.net)]);
    if(info.length&&!c.sal)md.append(h('div',{class:'gl ckl'},info.map(function(r){return h('div',{class:'gr ni'},h('div',{class:'gt2'},r[0]),h('div',{class:'gv'},r[1]))})));
@@ -1173,6 +1185,10 @@ function checkView(p){var o=h('div',{class:'ov'}),md=h('div',{class:'md ckv'}),c
   else if(ck.read&&c.T.L.length)md.append(lineList(c));
   md.append(h('div',{class:'gh'},'Your shifts in this period ('+c.es.length+')'),h('div',{class:'gl ckl'},c.es.length?c.es.map(function(e){return h('div',{class:'gr ni'},h('div',{class:'gt2'},fd(e.date,1),h('small',null,e.start+' – '+e.end)),h('div',{class:'gv'},hrs(e.hours)+' · '+money(e.earn)))}):h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No shifts logged in this period'))));
   btns()}
+ /* when the reader gets the hours wrong, type the figure printed on the payslip */
+ function fixRow(c){var b=h('button',{type:'button',class:'nlink ckl2'},ck.fixH!=null?'Hours set by you: '+hrs(+ck.fixH)+' · change':'Hours wrong? Enter the hours shown on the payslip');
+  b.onclick=function(){var v=prompt('Hours worked shown on the payslip (leave empty to use what was read):',ck.fixH!=null?ck.fixH:(c.T.hours!=null?c.T.hours:''));if(v===null)return;v=String(v).trim();
+   if(v===''){ck=Object.assign({},ck);delete ck.fixH}else{if(isNaN(+v)||+v<0)return toast('Enter a number of hours',1);ck=Object.assign({},ck,{fixH:+v})}dirty=1;paint()};return h('div',null,b)}
  function KN(k){return nameOf(KINDS,k)||'Hours worked'}
  /* every pay line the reader found, with how it's counted; tap one to change it (remembered for this job) */
  function lineList(c){return h('div',null,h('div',{class:'gh'},'Pay lines on the payslip · tap to change how one counts'),h('div',{class:'gl ckl'},c.T.L.map(function(l){
