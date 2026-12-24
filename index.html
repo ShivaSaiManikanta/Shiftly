@@ -276,6 +276,44 @@ html[data-theme=dark] .tot2{border-color:rgba(255,255,255,.14)}
 .ptr .ldc i:nth-child(2),.ptr .ldc i:nth-child(3){transform:rotate(calc(var(--r) * var(--sp,0)))}
 .ptr.spin .ldc i{opacity:1;animation:ldfan 1.6s ease-in-out infinite;animation-delay:-.8s}
 @media (prefers-reduced-motion:reduce){.ldc i{animation:none!important;transform:rotate(var(--r))}}
+
+/* ===== Themes (Profile → Theme): iOS Classic, Aurora glass, Sunset warm. Each has a light and a dark version. ===== */
+html[data-skin] body{background:transparent}
+html[data-skin] body::before{content:''!important;display:block!important;position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:-1!important;pointer-events:none;opacity:1!important}
+/* Aurora glass: soft aurora behind frosted iOS glass */
+html[data-skin=aurora]{--bgc:#f4f2fb;--cb:rgba(255,255,255,.58);--ac:#5e5ce6;--mu:#6e6e78;--ln:rgba(60,60,67,.1)}
+html[data-skin=aurora] body::before{background:radial-gradient(circle at 12% 8%,#bcd7ff 0,transparent 42%),radial-gradient(circle at 92% 28%,#f5c6ff 0,transparent 42%),radial-gradient(circle at 35% 92%,#b8f5e0 0,transparent 48%),radial-gradient(circle at 85% 85%,#ffd6e3 0,transparent 40%),#f4f2fb}
+html[data-skin=aurora][data-theme=dark]{--bgc:#0b0b1a;--cb:rgba(255,255,255,.07);--mu:#9a9ab4;--ln:rgba(255,255,255,.1);--ac:#7d7aff}
+html[data-skin=aurora][data-theme=dark] body::before{background:radial-gradient(circle at 12% 8%,#1d2f66 0,transparent 45%),radial-gradient(circle at 92% 30%,#4a1d5c 0,transparent 45%),radial-gradient(circle at 35% 92%,#0f4a3c 0,transparent 50%),#0b0b1a}
+html[data-skin=aurora] .card,html[data-skin=aurora] .gl,html[data-skin=aurora] .tot2,html[data-skin=aurora] .md,html[data-skin=aurora] .sqw{-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 8px 28px rgba(80,70,160,.1)!important;border-color:transparent!important}
+html[data-skin=aurora][data-theme=dark] .card,html[data-skin=aurora][data-theme=dark] .gl,html[data-skin=aurora][data-theme=dark] .tot2,html[data-skin=aurora][data-theme=dark] .md,html[data-skin=aurora][data-theme=dark] .sqw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 8px 28px rgba(0,0,0,.35)!important}
+html[data-skin=aurora] .md{background:rgba(255,255,255,.78)}html[data-skin=aurora][data-theme=dark] .md{background:rgba(28,28,46,.82)}
+html[data-skin=aurora] .ical,html[data-skin=aurora] .srch{background:rgba(244,242,251,.92)!important;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+html[data-skin=aurora][data-theme=dark] .ical,html[data-skin=aurora][data-theme=dark] .srch{background:rgba(11,11,26,.9)!important}
+/* Sunset warm: peach, coral and amber with warm cream cards */
+html[data-skin=sunset]{--bgc:#fff5ef;--cb:rgba(255,255,255,.82);--tx:#2b1a16;--mu:#9a7f78;--ln:rgba(120,60,40,.12);--ac:#ff6a3d;
+ --g1:linear-gradient(135deg,#ff9f0a,#ff6a3d);--g2:linear-gradient(135deg,#ffb86b,#ff8f70);--g3:linear-gradient(135deg,#ff6b8a,#c86bfa)}
+html[data-skin=sunset] body::before{background:linear-gradient(180deg,#fff2e8 0%,#fdeef2 60%,#fbeaf4 100%)}
+html[data-skin=sunset][data-theme=dark]{--bgc:#160d0b;--cb:rgba(255,236,226,.07);--tx:#fff1ea;--mu:#b39a92;--ln:rgba(255,220,200,.12);--ac:#ff8a5c}
+html[data-skin=sunset][data-theme=dark] body::before{background:linear-gradient(180deg,#1b0f0b 0%,#1d0f16 100%)}
+html[data-skin=sunset] .wc1{background:linear-gradient(135deg,#ff9f0a,#ff6a3d)}html[data-skin=sunset] .wc2{background:linear-gradient(135deg,#ffb86b,#ff8f70)}html[data-skin=sunset] .wc3{background:linear-gradient(135deg,#ff6b8a,#c86bfa)}
+html[data-skin=sunset] .ldc i:nth-child(1),html[data-skin=sunset] .lfan i:nth-child(1){background:linear-gradient(135deg,#ff9f0a,#ff6a3d)}
+html[data-skin=sunset] .ldc i:nth-child(2),html[data-skin=sunset] .lfan i:nth-child(2){background:linear-gradient(135deg,#ffb86b,#ff8f70)}
+html[data-skin=sunset] .ldc i:nth-child(3),html[data-skin=sunset] .lfan i:nth-child(3){background:linear-gradient(135deg,#ff6b8a,#c86bfa)}
+html[data-skin=sunset] .fab{box-shadow:0 8px 22px rgba(255,106,61,.38)}html[data-skin=sunset] .kpi:before{background:var(--g1)}
+html[data-skin=sunset] .md{background:#fffaf6}html[data-skin=sunset][data-theme=dark] .md{background:#241713}
+html[data-skin=sunset] .ical,html[data-skin=sunset] .srch{background:#fff7f2!important}html[data-skin=sunset][data-theme=dark] .ical,html[data-skin=sunset][data-theme=dark] .srch{background:#160d0b!important}
+/* theme picker in the profile panel */
+.skr{background:#fff;border-radius:16px;padding:12px 14px 14px;margin:0 0 14px;text-align:left}html[data-theme=dark] .skr{background:#2c2c2e}
+.skr>span{font-size:1.02rem;display:block;margin-bottom:10px}
+.skg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skb{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.8rem}
+.skb i{display:block;width:100%;height:54px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);position:relative;overflow:hidden}
+.skb i:after{content:'';position:absolute;left:18%;right:18%;bottom:8px;height:16px;border-radius:6px;background:var(--sc)}
+.skb.on i{box-shadow:0 0 0 2.5px var(--ac),inset 0 0 0 1px rgba(0,0,0,.06)}.skb.on{font-weight:600;color:var(--ac)}
+
+/* money colours stay the same in every theme: spent red, received green */
+.tot2.rc .tic,.rvk2 .tic.rc{background:linear-gradient(135deg,#30d158,#00c7be)!important}.tot2.sp .tic,.rvk2 .tic.sp{background:linear-gradient(135deg,#ff6b6b,#ff375f)!important}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -1515,9 +1553,17 @@ var tabSel=function(){};
  dk.addEventListener('click',function(e){if(Date.now()-justDragged<450){e.stopPropagation();e.preventDefault()}},true);
  addEventListener('resize',function(){tabSel(false)});requestAnimationFrame(function(){tabSel(false)})})();$('#hb').onclick=function(){go('home')};
 var TH=document.documentElement.dataset.theme||'light';
-function applyTh(){document.documentElement.dataset.theme=TH;$('#th').textContent=TH=='dark'?'\u2600\uFE0E':'\u263E';document.querySelectorAll('meta[name=theme-color]').forEach(function(x){x.removeAttribute('media');x.content=TH=='dark'?'#000000':'#f2f2f7'})}
+function applyTh(){document.documentElement.dataset.theme=TH;$('#th').textContent=TH=='dark'?'\u2600\uFE0E':'\u263E';document.querySelectorAll('meta[name=theme-color]').forEach(function(x){x.removeAttribute('media');x.content=getComputedStyle(document.documentElement).getPropertyValue('--bgc').trim()||(TH=='dark'?'#000000':'#f2f2f7')})}
 $('#th').onclick=function(){this.blur();TH=TH=='dark'?'light':'dark';try{localStorage.setItem('th',TH)}catch(e){}applyTh()};applyTh();
-$('#sq').onclick=function(){this.blur();if(D)openSearch()};$('#cq').onclick=function(){this.blur();if(D)openCal()};
+$('#sq').onclick=function(){this.blur();if(D)openSearch()};
+/* Themes: chosen in the profile panel, remembered on this device */
+var SKINS=[['classic','iOS Classic','#f2f2f7','linear-gradient(135deg,#0a84ff,#5e5ce6)'],['aurora','Aurora glass','radial-gradient(circle at 20% 20%,#bcd7ff,transparent 60%),radial-gradient(circle at 85% 40%,#f5c6ff,transparent 60%),radial-gradient(circle at 40% 100%,#b8f5e0,transparent 60%),#f4f2fb','linear-gradient(135deg,#5e5ce6,#bf5af2)'],['sunset','Sunset warm','linear-gradient(180deg,#fff2e8,#fdeef2)','linear-gradient(135deg,#ff9f0a,#ff6a3d)']];
+function applySkin(k){if(!k||k=='classic')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;
+ var bg=getComputedStyle(document.documentElement).getPropertyValue('--bgc').trim();document.querySelectorAll('meta[name=theme-color]').forEach(function(x){x.removeAttribute('media');if(bg)x.content=bg})}
+try{applySkin(localStorage.getItem('wp_skin'))}catch(e){}
+window.skinRow=function(){var cur=document.documentElement.dataset.skin||'classic',bs=SKINS.map(function(k){var b=h('button',{type:'button',class:'skb'+(k[0]==cur?' on':''),'aria-pressed':String(k[0]==cur)},h('i',{style:'background:'+k[2]+';--sc:'+k[3]}),k[1]);
+  b.onclick=function(){try{localStorage.setItem('wp_skin',k[0])}catch(e){}applySkin(k[0]);bs.forEach(function(x){x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',String(x==b))})};return b});
+ return h('div',{class:'skr'},h('span',null,'Theme'),h('div',{class:'skg'},bs))};$('#cq').onclick=function(){this.blur();if(D)openCal()};
 /* Dark mode switch, shown in the profile panel (tap your photo) */
 window.themeRow=function(){var cb=h('input',{type:'checkbox',class:'tgl',role:'switch','aria-label':'Dark mode'});cb.checked=TH=='dark';
  cb.onchange=function(){TH=cb.checked?'dark':'light';try{localStorage.setItem('th',TH)}catch(e){}applyTh()};return h('label',{class:'thr'},h('span',null,'Dark mode'),cb)};
