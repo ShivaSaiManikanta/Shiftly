@@ -134,9 +134,14 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
       pick.onchange = function () { var f = pick.files[0]; if (!f) return; var img = new Image(), url = URL.createObjectURL(f); img.onload = function () { var cv = document.createElement('canvas'), n = Math.min(img.width, img.height); cv.width = cv.height = 256; cv.getContext('2d').drawImage(img, (img.width - n) / 2, (img.height - n) / 2, n, n, 0, 0, 256, 256); URL.revokeObjectURL(url); s('wp_photo', cv.toDataURL('image/jpeg', 0.85)); face(av, me); face(b, me); }; img.src = url; };
       wrap.append(av, pen, pick); c.append(x, wrap, el('h3', '', me ? me.name : 'Your account'), el('p', '', me ? me.email : (err || 'Loading your profile…')), ls);
       if (window.themeRow) c.insertBefore(window.themeRow(), ls);   // Dark mode switch
+      if (!document.getElementById('pinbcss')) { var pc = document.createElement('style'); pc.id = 'pinbcss';
+        pc.textContent = '.gp .pinb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0 0 14px;padding:14px 16px;border:0;border-radius:16px;background:#007aff;color:#fff;font:inherit;font-size:1.02rem;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(0,122,255,.28)}.gp .pinb:active{transform:scale(.98)}.gp .pinb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}html[data-theme=dark] .gp .pinb{background:#0a84ff}';
+        document.head.appendChild(pc); }
       link('Open Shiftly sheet', (me && me.sheet) || 'https://docs.google.com/spreadsheets/');
       link('Open payslips in Drive', (me && me.folder) || 'https://drive.google.com/drive/search?q=Work%20Portfolio%20Payslips');
-      var pinb = el('div', 'ls'), cp = el('button', '', 'Change PIN'); cp.onclick = function () { o.remove(); changePin(); }; pinb.appendChild(cp); c.appendChild(pinb);
+      var cp = el('button', 'pinb'); cp.type = 'button';
+      cp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Change PIN</span>';
+      cp.onclick = function () { o.remove(); changePin(); }; c.insertBefore(cp, ls);   // right under Dark mode
       var box = el('div', 'ls'), out = el('button', 'r', 'Sign out'); out.onclick = function () { ss('wp_s', ''); r('wp_me'); r('wp_cache'); location.reload(); }; box.appendChild(out); c.appendChild(box);
       document.body.appendChild(o);
     };
