@@ -23,17 +23,20 @@
       if (a[1]) { var e = j.entries.filter(function (x) { return x.row == a[1]; })[0]; if (e) for (var k in n) e[k] = n[k]; }
       else { n.row = 0; n.pend = 1; j.entries.push(n); }
     } else if (fn == 'saveExpense') {
-      var o2 = a[1], n2 = { date: o2.date, category: o2.category, desc: o2.desc || '', amount: parseFloat(o2.amount) || 0 };
-      if (a[0]) { var e2 = D.expenses.filter(function (x) { return x.row == a[0]; })[0]; if (e2) for (var k2 in n2) e2[k2] = n2[k2]; }
-      else { n2.row = 0; n2.pend = 1; D.expenses.push(n2); }
+      var o2 = a[1], cr = o2.type == 'credit', n2 = { date: o2.date, category: o2.category, desc: o2.desc || '', amount: parseFloat(o2.amount) || 0 };
+      D.credits = D.credits || []; if (cr) n2.credit = true;
+      if (a[0]) {   // an edit can move an entry between spent and received
+        [D.expenses, D.credits].forEach(function (L) { var i = L.findIndex(function (x) { return x.row == a[0]; }); if (i >= 0) L.splice(i, 1); });
+        n2.row = a[0]; (cr ? D.credits : D.expenses).push(n2);
+      } else { n2.row = 0; n2.pend = 1; (cr ? D.credits : D.expenses).push(n2); }
     } else if (fn == 'saveSaving') {
       var o3 = a[1], n3 = { date: o3.date, amount: parseFloat(o3.amount) || 0, rate: parseFloat(o3.rate) || null, inr: o3.inr === '' || o3.inr == null ? null : parseFloat(o3.inr) || 0 };
       if (a[0]) { var e3 = D.savings.filter(function (x) { return x.row == a[0]; })[0]; if (e3) for (var k3 in n3) e3[k3] = n3[k3]; }
       else { n3.row = 0; n3.pend = 1; D.savings.push(n3); }
     } else if (fn == 'delEntry') {
-      var L = a[0] == 'Expenses Log' ? D.expenses : a[0] == 'Savings Log' ? D.savings : (jobOf(a[0]) || { entries: [] }).entries, i = L.findIndex(function (x) { return x.row == a[1]; });
-      if (i >= 0) L.splice(i, 1);
-      L.forEach(function (x) { if (x.row > a[1]) x.row--; });
+      var Ls = a[0] == 'Expenses Log' ? [D.expenses, D.credits || []] : [a[0] == 'Savings Log' ? D.savings : (jobOf(a[0]) || { entries: [] }).entries];
+      Ls.forEach(function (L) { var i = L.findIndex(function (x) { return x.row == a[1]; }); if (i >= 0) L.splice(i, 1); });
+      Ls.forEach(function (L) { L.forEach(function (x) { if (x.row > a[1]) x.row--; }); });
     }
   }
   function sync() {
@@ -56,7 +59,7 @@
   var busy = function () { toast('Still syncing, one moment', 1); };
   var _ef = entryForm; entryForm = function (j, e) { if (e && e.pend) return busy(); _ef.apply(null, arguments); };
   var _sf = savForm; savForm = function (e) { if (e && e.pend) return busy(); _sf(e); };
-  var _xf = expForm; expForm = function (e) { if (e && e.pend) return busy(); _xf(e); };
+  var _xf = expForm; expForm = function (e) { if (e && e.pend) return busy(); _xf.apply(null, arguments); };
   var _del = del; del = function (s, r, w) { if (!r) return busy(); _del(s, r, w); };
 
   /* ---------- load libraries only when needed ---------- */
