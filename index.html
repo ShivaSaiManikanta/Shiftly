@@ -261,6 +261,21 @@ html[data-theme=dark] .tot2{border-color:rgba(255,255,255,.14)}
 .rvk2 .tic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:.8rem}
 .rvk2 .tic.sp{background:linear-gradient(135deg,#ff6b6b,#ff375f)}.rvk2 .tic.rc{background:var(--g2)}
 .rvk2 .rvl{display:flex;flex-direction:column;min-width:0}.rvk2 .rvl span{font-size:.74rem}.rvk2 b{font-size:1.1rem!important}
+
+/* loading animation: the three gradient cards fan open and close, like a hand of cards */
+.ldc{display:block;position:relative;width:54px;height:36px}
+.ldc i{position:absolute;left:0;top:0;width:54px;height:36px;border-radius:9px;opacity:1;transform-origin:50% 125%;animation:ldfan 1.6s ease-in-out infinite}
+.ldc i:nth-child(1){background:linear-gradient(135deg,#0a84ff,#5e5ce6);--r:-16deg;animation-delay:0s}
+.ldc i:nth-child(2){background:linear-gradient(135deg,#30d158,#00c7be);--r:0deg;animation-delay:0s}
+.ldc i:nth-child(3){background:linear-gradient(135deg,#bf5af2,#ff375f);--r:16deg;animation-delay:0s}
+@keyframes ldfan{0%,100%{transform:rotate(0)}50%{transform:rotate(var(--r))}}
+.ldr{gap:18px}
+/* pull to refresh: the cards fan open as you pull, then keep fanning while it loads */
+.ptr{width:54px;margin-left:-27px}
+.ptr .ldc i{animation:none;opacity:calc(.35 + .65*var(--sp,0));transform:rotate(calc(var(--r) * var(--sp,0)))}
+.ptr .ldc i:nth-child(2),.ptr .ldc i:nth-child(3){transform:rotate(calc(var(--r) * var(--sp,0)))}
+.ptr.spin .ldc i{opacity:1;animation:ldfan 1.6s ease-in-out infinite;animation-delay:-.8s}
+@media (prefers-reduced-motion:reduce){.ldc i{animation:none!important;transform:rotate(var(--r))}}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -344,8 +359,8 @@ function expForm(e,recv){var isR=e?!!e.credit:!!recv,cat0=e?e.category:(isR?recv
   var hd=v.type.closest('.md').querySelector('h3');if(hd&&!e)hd.textContent=cr?'Add money received':'Add expense'})}
 /* Spent vs received for one category: totals, how much the money received covers, and week by week (Sunday to Saturday) */
 function recvCard(title,la,A,lb,B){return h('div',{class:'card rvc'},h('h3',null,title),
-  h('div',{class:'rvk2'},h('div',null,h('i',{class:'tic sp','aria-hidden':'true'},'↓'),h('div',{class:'rvl'},h('span',{class:'mu'},la),h('b',{class:'neg'},money(A)))),
-   h('div',null,h('i',{class:'tic rc','aria-hidden':'true'},'↑'),h('div',{class:'rvl'},h('span',{class:'mu'},lb),h('b',{class:'pos'},money(B))))))}
+  h('div',{class:'rvk2'},h('div',null,h('i',{class:'tic sp','aria-hidden':'true'},'↑'),h('div',{class:'rvl'},h('span',{class:'mu'},la),h('b',{class:'neg'},money(A)))),
+   h('div',null,h('i',{class:'tic rc','aria-hidden':'true'},'↓'),h('div',{class:'rvl'},h('span',{class:'mu'},lb),h('b',{class:'pos'},money(B))))))}
 var PETROL=/petrol|fuel|diesel/i,MILE=/mile/i;
 /* Petrol vs mileage: every Petrol expense against money received under Mileage (or under Petrol, from before). Other money received is compared with its own category. */
 function recvCards(cs){var out=[],inP=function(e){return inR(e.date)},cr=(D.credits||[]).filter(inP),pc=cs.filter(function(c){return PETROL.test(c)}),mc=cs.filter(function(c){return MILE.test(c)});
@@ -412,7 +427,7 @@ function homeAll(R,A,SV){var net=A.e-A.x,rate=A.e>0?Math.max(0,Math.min(100,net/
   h('div',{class:'bar',style:'margin-top:18px'},h('i',{style:'width:'+rate+'%;background:var(--gr);box-shadow:none'})),
   h('div',{class:'mu',style:'display:flex;justify-content:space-between'},h('span',null,'Share left over'),h('span',null,A.e>0?Math.round(rate)+'%':'-'))));
  var src=A.n?'From your salaries log':'Add salaries to see this';
- R.append(grp('All time',[row('£','#34c759','Total earned',A.n?(A.hol?'Sum of your regular salaries':'Sum of all your salaries'):src,N(A.e,'m')),A.hol?row('☀','#ff9f0a','Holiday pay','Not included in Total earned',N(A.hol,'m')):null,row('◷','#007aff','Hours worked',src,N(A.h,'h')),row('↓','#ff9500','Spent',src,N(A.x,'m')),row('◆','#af52de','Total saved',(D.savings||[]).length?'All entries in your Savings tab':'No savings added yet',N(SV,'m'))].filter(Boolean)));
+ R.append(grp('All time',[row('£','#34c759','Total earned',A.n?(A.hol?'Sum of your regular salaries':'Sum of all your salaries'):src,N(A.e,'m')),A.hol?row('☀','#ff9f0a','Holiday pay','Not included in Total earned',N(A.hol,'m')):null,row('◷','#007aff','Hours worked',src,N(A.h,'h')),row('↑','#ff9500','Spent',src,N(A.x,'m')),row('◆','#af52de','Total saved',(D.savings||[]).length?'All entries in your Savings tab':'No savings added yet',N(SV,'m'))].filter(Boolean)));
  if(A.n){var ks=[];for(var i=5;i>=0;i--)ks.push(ds(new Date(Y,M-1-i,1)).slice(0,7));
   var mx=Math.max.apply(null,ks.map(function(k){var o=A.m[k]||{e:0,x:0};return Math.max(o.e,o.x)}).concat([1]));
   R.append(h('section',{class:'rv'},h('div',{class:'gh'},'Last six months'),h('div',{class:'gl cp'},h('div',{class:'bars'},ks.map(function(k){var o=A.m[k]||{e:0,x:0};return h('div',{class:'bc','data-tip':ml(k,1)+' · Earned '+money(o.e)+' · Spent '+money(o.x),'data-tc':tc([[ml(k,1)+' · ',null],['Earned '+money(o.e),TC.e],[' · ',null],['Spent '+money(o.x),TC.x]])},h('div',{class:'bp'},h('i',{class:'b b1',style:'height:'+o.e/mx*100+'%'}),h('i',{class:'b b2',style:'height:'+o.x/mx*100+'%'})),h('span',{class:'mu'},ml(k)))})),
@@ -445,7 +460,7 @@ function dualBars(title,items,note){var me=Math.max.apply(null,items.map(functio
 /* Month tab: purely from the salaries log for the chosen month (all jobs added together) */
 function homeMonth(R,A,mo){var lm=ds(new Date(+mo.slice(0,4),+mo.slice(5)-2,1)).slice(0,7),o=A.m[mo]||{e:0,h:0,x:0,hol:0,list:[]},reg=o.list.filter(function(s){return s.type!='holiday'}),po=A.m[lm]||{e:0},ch=po.e>0?(o.e-po.e)/po.e*100:null;
  R.append(monthGrp(mo,[row('£','#34c759','Earned',reg.length?'Regular salaries this month'+(ch==null?'':' · '+(ch>=0?'↑ ':'↓ ')+Math.abs(Math.round(ch))+'% vs '+ml(lm)):'No salary added for this month',N(o.e,'m')),
-  o.hol?row('☀','#ff9f0a','Holiday pay','Not included in Earned',N(o.hol,'m')):null,row('◷','#007aff','Hours',reg.length?'From your salaries log':null,N(o.h,'h')),row('↓','#ff9500','Spent','Expenses in your salaries log',N(o.x,'m')),(function(){var sv=(D.savings||[]).filter(function(x){return x.date.slice(0,7)==mo});return row('◆','#af52de','Saved',sv.length?sv.length+(sv.length==1?' entry':' entries')+' in your Savings tab':'No savings this month',N(sum(sv,'amount'),'m'))})()].filter(Boolean)));
+  o.hol?row('☀','#ff9f0a','Holiday pay','Not included in Earned',N(o.hol,'m')):null,row('◷','#007aff','Hours',reg.length?'From your salaries log':null,N(o.h,'h')),row('↑','#ff9500','Spent','Expenses in your salaries log',N(o.x,'m')),(function(){var sv=(D.savings||[]).filter(function(x){return x.date.slice(0,7)==mo});return row('◆','#af52de','Saved',sv.length?sv.length+(sv.length==1?' entry':' entries')+' in your Savings tab':'No savings this month',N(sum(sv,'amount'),'m'))})()].filter(Boolean)));
  if(reg.length)R.append(dualBars('By job',reg.map(function(s){return{l:(jobBySheet(s.sheet)||{}).name||s.job,e:s.amount,h:s.hours||0}}),'Salary and hours you entered for each job this month.'));
  else R.append(grp('By job',[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No salaries for '+ml(mo,1)+'. Add one from a job\'s page or View salaries.'))]));
  var rr=[mo+'-01',mo+'-'+p2(new Date(+mo.slice(0,4),+mo.slice(5),0).getDate())],hp=D.jobs.map(function(j){var e=salFold(j,rr);return{j:j,e:e,h:sum(e,'hours')}}).filter(function(x){return x.h>0});
@@ -461,8 +476,8 @@ function homeOngoing(R,A){var mo=TODAY.slice(0,7),cov={};(D.salaries||[]).forEac
  var ex=D.expenses.filter(function(e){return e.date.slice(0,7)==mo&&e.date<=TODAY}),span='1 '+dt(TODAY).toLocaleDateString('en-GB',{month:'short'})+' – '+fd(TODAY);
  R.append(grp('Ongoing · '+ml(mo,1),[row('£','#34c759','Earned so far','Shifts since '+span.split(' – ')[0]+', not in your salaries yet',N(sum(sh,'earn'),'m')),
   row('◷','#007aff','Hours',sh.length+(sh.length==1?' shift':' shifts'),N(sum(sh,'hours'),'h')),
-  (function(){var rc=(D.credits||[]).filter(function(e){return e.date.slice(0,7)==mo&&e.date<=TODAY});return rc.length?row('↑','#34c759','Received',rc.length+(rc.length==1?' entry':' entries')+' · mileage, refunds',N(sum(rc,'amount'),'m')):null})(),
-  row('↓','#ff9500','Spent',ex.length+(ex.length==1?' expense':' expenses')+' logged since '+span.split(' – ')[0],N(sum(ex,'amount'),'m'))]));
+  (function(){var rc=(D.credits||[]).filter(function(e){return e.date.slice(0,7)==mo&&e.date<=TODAY});return rc.length?row('↓','#34c759','Received',rc.length+(rc.length==1?' entry':' entries')+' · mileage, refunds',N(sum(rc,'amount'),'m')):null})(),
+  row('↑','#ff9500','Spent',ex.length+(ex.length==1?' expense':' expenses')+' logged since '+span.split(' – ')[0],N(sum(ex,'amount'),'m'))]));
  if(sh.length){var W={};sh.forEach(function(e){var w=mon(e.date);W[w]=W[w]||{e:0,h:0};W[w].e+=e.earn;W[w].h+=e.hours});
   R.append(dualBars('Week by week',Object.keys(W).sort().map(function(w){return{l:dt(w).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),e:W[w].e,h:W[w].h}}),'Weeks run Sunday to Saturday. This month\'s ongoing shifts only.'))}
  R.append(jobs.length?grp('By job',jobs.map(function(x){return row('◷','#007aff',x.j.name,x.n+(x.n==1?' shift':' shifts')+' · '+hrs(x.h),N(x.e,'m'))}))
@@ -884,8 +899,8 @@ function expPage(){var m=$('#m'),cs=D.cats.slice();D.expenses.forEach(function(e
    L=L.concat(crs).sort(function(a,b){return a.date<b.date?-1:1});dlTable({name:'Expenses',title:'Expenses',sub:sb,file:'Expenses '+sb,empty:'No expenses in this view to download',cols:[{t:'Date',w:15,f:fd},{t:'Category',w:16},{t:'Description',w:30},{t:'Spent (GBP)',w:15,num:1,z:'£#,##0.00',f:money},{t:'Received (GBP)',w:15,num:1,z:'£#,##0.00',f:money}],
    rows:L.map(function(e){return[e.date,e.category,e.desc,e.credit?'':e.amount,e.credit?e.amount:'']}),total:['Total','','',sum(es,'amount'),sum(crs,'amount')]})}}]]}),
   h('div',{class:'tots'+(crs.length?'':' one'),'aria-live':'polite'},
-   h('div',{class:'tot2 sp',title:(EC=='all'?'Spent':EC+' spent')+' · '+es.length+(es.length==1?' expense':' expenses'),'aria-label':(EC=='all'?'Spent ':EC+' spent ')+money(sum(es,'amount'))},h('i',{class:'tic','aria-hidden':'true'},'↓'),h('b',null,money(sum(es,'amount'))),EC=='all'?null:h('small',null,EC)),
-   crs.length?h('div',{class:'tot2 rc',title:'Received · '+crs.length+(crs.length==1?' entry':' entries'),'aria-label':'Received '+money(sum(crs,'amount'))},h('i',{class:'tic','aria-hidden':'true'},'↑'),h('b',null,money(sum(crs,'amount')))):null),
+   h('div',{class:'tot2 sp',title:(EC=='all'?'Spent':EC+' spent')+' · '+es.length+(es.length==1?' expense':' expenses'),'aria-label':(EC=='all'?'Spent ':EC+' spent ')+money(sum(es,'amount'))},h('i',{class:'tic','aria-hidden':'true'},'↑'),h('b',null,money(sum(es,'amount'))),EC=='all'?null:h('small',null,EC)),
+   crs.length?h('div',{class:'tot2 rc',title:'Received · '+crs.length+(crs.length==1?' entry':' entries'),'aria-label':'Received '+money(sum(crs,'amount'))},h('i',{class:'tic','aria-hidden':'true'},'↓'),h('b',null,money(sum(crs,'amount')))):null),
   recvCards(cs),
   recLink(),expCharts(D.expenses.filter(function(e){return inR(e.date)}),cs,cl),h('h2',null,'Expenses'),
   !es.length?h('div',{class:'card'},h('p',{class:'empty'},EC=='all'?'No expenses in this period.':'No '+EC+' expenses in this period.')):v=='icons'
@@ -1370,8 +1385,8 @@ function srchLocal(q){var tk=sNorm(q).split(/\s+/).filter(Boolean),G=[];if(!tk.l
  var sh=[];D.jobs.forEach(function(j){j.entries.forEach(function(e){if(hit(j.name+' shift '+sDay(e.date)+e.start+' '+e.end+' '+sMon(e.hours)+' h '+sMon(e.earn)))sh.push({d:e.date,i:'◷',c:jobCol(j.sheet),t:j.name+' · '+fd(e.date,1),s:e.start+' – '+e.end+' · '+hrs(e.hours),v:money(e.earn),fn:function(){entryForm(j,e)}})})});
  grp('Shifts',sh.sort(function(a,b){return a.d<b.d?1:-1}));
  grp('Planned shifts',(D.rota||[]).filter(function(p){return hit(p.job+' planned rota '+sDay(p.date)+p.start+' '+p.end+' '+p.note)}).sort(function(a,b){return a.date<b.date?1:-1}).map(function(p){return{i:'▦',c:'#ff9f0a',t:p.job+' · '+fd(p.date,1),s:p.start+' – '+p.end+(p.note?' · '+p.note:''),fn:function(){RD=p.date;RM=p.date.slice(0,7);go('rota')}}}));
- grp('Expenses',D.expenses.filter(function(e){return hit('expense '+e.category+' '+e.desc+sDay(e.date)+sMon(e.amount))}).sort(function(a,b){return a.date<b.date?1:-1}).map(function(e){return{i:'↓',c:'#ff9500',t:e.desc||e.category,s:e.category+' · '+fd(e.date),v:money(e.amount),fn:function(){expForm(e)}}}));
- grp('Money received',(D.credits||[]).filter(function(e){return hit('received credit mileage refund '+e.category+' '+e.desc+sDay(e.date)+sMon(e.amount))}).sort(function(a,b){return a.date<b.date?1:-1}).map(function(e){return{i:'↑',c:'#34c759',t:e.desc||e.category,s:e.category+' · '+fd(e.date),v:'+'+money(e.amount),fn:function(){expForm(e)}}}));
+ grp('Expenses',D.expenses.filter(function(e){return hit('expense '+e.category+' '+e.desc+sDay(e.date)+sMon(e.amount))}).sort(function(a,b){return a.date<b.date?1:-1}).map(function(e){return{i:'↑',c:'#ff9500',t:e.desc||e.category,s:e.category+' · '+fd(e.date),v:money(e.amount),fn:function(){expForm(e)}}}));
+ grp('Money received',(D.credits||[]).filter(function(e){return hit('received credit mileage refund '+e.category+' '+e.desc+sDay(e.date)+sMon(e.amount))}).sort(function(a,b){return a.date<b.date?1:-1}).map(function(e){return{i:'↓',c:'#34c759',t:e.desc||e.category,s:e.category+' · '+fd(e.date),v:'+'+money(e.amount),fn:function(){expForm(e)}}}));
  grp('Recurring payments',(D.recurring||[]).filter(function(r){return hit('recurring '+r.category+' '+r.desc+' '+evName(r.every)+sMon(r.amount))}).map(function(r){return{i:'↻',c:'#ff9500',t:r.desc||r.category,s:evName(r.every)+' · next '+fd(r.next),v:money(r.amount),fn:function(){recForm(r)}}}));
  grp('Salaries',(D.salaries||[]).filter(function(s){var j=jobBySheet(s.sheet);return hit('salary pay '+(j?j.name:s.job)+' '+ml(s.month,1)+' '+dt(s.month+'-01').toLocaleDateString('en-GB',{month:'long'})+' '+s.month+sMon(s.amount)+(s.hours!=null?sMon(s.hours):'')+(s.type=='holiday'?' holiday':''))}).sort(function(a,b){return a.month<b.month?1:-1}).map(function(s){var j=jobBySheet(s.sheet);return{i:'£',c:'#34c759',t:(j?j.name:s.job)+' · '+ml(s.month,1),s:(s.type=='holiday'?'Holiday pay':'Salary')+(s.hours!=null?' · '+hrs(s.hours):''),v:money(s.amount),fn:function(){salForm(null,s)}}}));
  grp('Payslips',(D.payslips||[]).filter(function(p){var v=paySal(p);return hit('payslip '+p.title+' '+p.job+sDay(p.date)+(v!=null?sMon(v):''))}).sort(function(a,b){return a.date<b.date?1:-1}).map(function(p){return{id:p.id,i:'▤',c:'#5856d6',t:p.title,s:(p.job||'')+' · paid '+fd(p.date),fn:function(){viewPay(p)}}}));
