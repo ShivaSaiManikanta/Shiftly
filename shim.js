@@ -128,8 +128,11 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
       var o = el('div', 'gp'), c = el('div'), x = el('button', 'x', 'Done'), av = el('div', 'av'), ls = el('div', 'ls'); o.appendChild(c);
       o.onclick = function (e) { if (e.target === o) o.remove(); }; x.onclick = function () { o.remove(); };
       function link(text, url) { var a = el('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; ls.appendChild(a); }
-      face(av, me); var wrap = el('div'), pen = el('button', '', '\u270F\uFE0E'), pick = el('input'); wrap.style.cssText = 'clear:both;position:relative;width:92px;margin:0 auto';
-      pen.type = 'button'; pen.setAttribute('aria-label', 'Change photo'); pen.style.cssText = 'position:absolute;right:-4px;bottom:8px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#007aff;color:#fff;padding:0';
+      face(av, me); var wrap = el('div'), pen = el('button', 'pen'), pick = el('input'); wrap.style.cssText = 'clear:both;position:relative;width:92px;margin:0 auto';
+      pen.type = 'button'; pen.setAttribute('aria-label', 'Change photo'); pen.title = 'Change photo';
+      pen.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>';
+      pen.style.cssText = 'position:absolute;right:-2px;bottom:6px;width:34px;height:34px;border-radius:50%;border:3px solid var(--bgc,#f2f2f7);background:#007aff;color:#fff;padding:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);box-sizing:border-box';
+      if (!document.getElementById('pencss')) { var pcs = document.createElement('style'); pcs.id = 'pencss'; pcs.textContent = '.gp .pen svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}.gp .pen:active{transform:scale(.92)}html[data-theme=dark] .gp .pen{border-color:#1c1c1e!important}'; document.head.appendChild(pcs); }
       pick.type = 'file'; pick.accept = 'image/*'; pick.hidden = true; pen.onclick = function () { pick.click(); };
       pick.onchange = function () { var f = pick.files[0]; if (!f) return; var img = new Image(), url = URL.createObjectURL(f); img.onload = function () { var cv = document.createElement('canvas'), n = Math.min(img.width, img.height); cv.width = cv.height = 256; cv.getContext('2d').drawImage(img, (img.width - n) / 2, (img.height - n) / 2, n, n, 0, 0, 256, 256); URL.revokeObjectURL(url); s('wp_photo', cv.toDataURL('image/jpeg', 0.85)); face(av, me); face(b, me); }; img.src = url; };
       wrap.append(av, pen, pick); c.append(x, wrap, el('h3', '', me ? me.name : 'Your account'), el('p', '', me ? me.email : (err || 'Loading your profile…')), ls);
