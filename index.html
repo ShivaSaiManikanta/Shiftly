@@ -247,6 +247,20 @@ html:not([data-theme=dark]) .ichr span{background:#fff}html[data-theme=dark] .ic
 .ptr .ldc i{animation:none;opacity:calc(.28 + .72*var(--sp,0));transform:scaleX(calc(.5 + .5*var(--sp,0)))}
 .ptr .ldc i:nth-child(2){transform:scaleX(calc(.4 + .6*var(--sp,0)))}.ptr .ldc i:nth-child(3){transform:scaleX(calc(.3 + .7*var(--sp,0)))}
 .ptr.spin .ldc i{animation:ldp 1.2s ease-in-out infinite}.ptr.spin .ldc i:nth-child(2){animation-delay:.15s}.ptr.spin .ldc i:nth-child(3){animation-delay:.3s}
+
+/* Expenses: spent and received side by side, icons instead of words */
+.tots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}.tots.one{grid-template-columns:minmax(0,1fr);max-width:210px}
+.tot2{display:flex;align-items:center;gap:9px;height:44px;padding:0 12px 0 8px;border-radius:14px;background:var(--cb);border:1px solid rgba(60,60,67,.18);min-width:0;box-sizing:border-box}
+html[data-theme=dark] .tot2{border-color:rgba(255,255,255,.14)}
+.tot2 .tic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:.95rem;line-height:1}
+.tot2.sp .tic{background:linear-gradient(135deg,#ff6b6b,#ff375f)}.tot2.rc .tic{background:var(--g2)}
+.tot2 b{font-size:1rem;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tot2.rc b{color:#1f9d47}html[data-theme=dark] .tot2.rc b{color:#30d158}
+.tot2 small{margin-left:auto;color:var(--mu);font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* smaller Petrol vs mileage card, figures side by side */
+.rvc{padding:12px 14px!important;margin-top:12px}.rvc h3{font-size:.95rem;margin:2px 0 0}.rvk2{gap:10px;margin-top:8px}.rvk2>div{flex-direction:row;align-items:center;gap:8px}
+.rvk2 .tic{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:.8rem}
+.rvk2 .tic.sp{background:linear-gradient(135deg,#ff6b6b,#ff375f)}.rvk2 .tic.rc{background:var(--g2)}
+.rvk2 .rvl{display:flex;flex-direction:column;min-width:0}.rvk2 .rvl span{font-size:.74rem}.rvk2 b{font-size:1.1rem!important}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -330,7 +344,8 @@ function expForm(e,recv){var isR=e?!!e.credit:!!recv,cat0=e?e.category:(isR?recv
   var hd=v.type.closest('.md').querySelector('h3');if(hd&&!e)hd.textContent=cr?'Add money received':'Add expense'})}
 /* Spent vs received for one category: totals, how much the money received covers, and week by week (Sunday to Saturday) */
 function recvCard(title,la,A,lb,B){return h('div',{class:'card rvc'},h('h3',null,title),
-  h('div',{class:'rvk2'},h('div',null,h('span',{class:'mu'},la),h('b',{class:'neg'},money(A))),h('div',null,h('span',{class:'mu'},lb),h('b',{class:'pos'},money(B)))))}
+  h('div',{class:'rvk2'},h('div',null,h('i',{class:'tic sp','aria-hidden':'true'},'↓'),h('div',{class:'rvl'},h('span',{class:'mu'},la),h('b',{class:'neg'},money(A)))),
+   h('div',null,h('i',{class:'tic rc','aria-hidden':'true'},'↑'),h('div',{class:'rvl'},h('span',{class:'mu'},lb),h('b',{class:'pos'},money(B))))))}
 var PETROL=/petrol|fuel|diesel/i,MILE=/mile/i;
 /* Petrol vs mileage: every Petrol expense against money received under Mileage (or under Petrol, from before). Other money received is compared with its own category. */
 function recvCards(cs){var out=[],inP=function(e){return inR(e.date)},cr=(D.credits||[]).filter(inP),pc=cs.filter(function(c){return PETROL.test(c)}),mc=cs.filter(function(c){return MILE.test(c)});
@@ -868,7 +883,9 @@ function expPage(){var m=$('#m'),cs=D.cats.slice();D.expenses.forEach(function(e
  m.append(head(h('h1',null,'Expenses'),label()+(EC=='all'?'':' · '+EC),function(){var so=sortGet('exp',EXF),sf=EXF.filter(function(f){return f.k==so.f})[0];return[periodItems().concat([pick('Category','tag','All categories',cs.map(function(c){return[c,c]}),EC,function(x){EC=x})]),[subm('Display','grid',(VW.expc=='bar'?'Bar':VW.expc=='both'?'Pie and bar':'Pie')+' · '+(view('exp','list')=='icons'?'Icons':'List'),[chartItems(),viewItems('exp','list')]),subm('Sort By','list',sf?sf.t:'',[sortItems('exp',EXF)])],[{t:'Edit Categories',ic:'tag',fn:function(){go('cats')}},{t:'Download Data',ic:'dl',fn:function(){var L=es.slice().sort(function(a,b){return a.date<b.date?-1:1}),sb=label()+(EC=='all'?'':' - '+EC);
    L=L.concat(crs).sort(function(a,b){return a.date<b.date?-1:1});dlTable({name:'Expenses',title:'Expenses',sub:sb,file:'Expenses '+sb,empty:'No expenses in this view to download',cols:[{t:'Date',w:15,f:fd},{t:'Category',w:16},{t:'Description',w:30},{t:'Spent (GBP)',w:15,num:1,z:'£#,##0.00',f:money},{t:'Received (GBP)',w:15,num:1,z:'£#,##0.00',f:money}],
    rows:L.map(function(e){return[e.date,e.category,e.desc,e.credit?'':e.amount,e.credit?e.amount:'']}),total:['Total','','',sum(es,'amount'),sum(crs,'amount')]})}}]]}),
-  h('div',{class:'row'},h('div',{class:'tot','aria-live':'polite',title:es.length+(es.length==1?' expense':' expenses')},h('span',null,EC=='all'?(crs.length?'Spent':'Total'):EC),h('b',null,money(sum(es,'amount')))),crs.length?h('div',{class:'tot rtot'},h('span',null,'Received'),h('b',null,'+'+money(sum(crs,'amount')))):null),
+  h('div',{class:'tots'+(crs.length?'':' one'),'aria-live':'polite'},
+   h('div',{class:'tot2 sp',title:(EC=='all'?'Spent':EC+' spent')+' · '+es.length+(es.length==1?' expense':' expenses'),'aria-label':(EC=='all'?'Spent ':EC+' spent ')+money(sum(es,'amount'))},h('i',{class:'tic','aria-hidden':'true'},'↓'),h('b',null,money(sum(es,'amount'))),EC=='all'?null:h('small',null,EC)),
+   crs.length?h('div',{class:'tot2 rc',title:'Received · '+crs.length+(crs.length==1?' entry':' entries'),'aria-label':'Received '+money(sum(crs,'amount'))},h('i',{class:'tic','aria-hidden':'true'},'↑'),h('b',null,money(sum(crs,'amount')))):null),
   recvCards(cs),
   recLink(),expCharts(D.expenses.filter(function(e){return inR(e.date)}),cs,cl),h('h2',null,'Expenses'),
   !es.length?h('div',{class:'card'},h('p',{class:'empty'},EC=='all'?'No expenses in this period.':'No '+EC+' expenses in this period.')):v=='icons'
@@ -1431,7 +1448,8 @@ function render(){if(!D)return;closeFan();if(CAL)try{CAL.refresh()}catch(e){}if(
  if(!NDR){NDR=1;try{var dr=JSON.parse(localStorage.getItem('wp_nd')||'null');if(dr&&V!='note'){NE=dr;noteFlush()}}catch(e){}}if(!D.savings)D.savings=[];if(!D.payslips)D.payslips=[];var m=$('#m');m.textContent='';fixl().textContent='';document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.className=b.dataset.v==tabOf(V)?'on':''});tabSel();
  if(V=='home')home();else if(V=='exp')expPage();else if(V=='pay')payPage();else if(V=='sav')savPage();else if(V=='fx')fxPage();else if(V=='jobs')jobsPage();else if(V=='sal')salPage();else if(V=='notes')notesPage();else if(V=='rec')recPage();else if(V=='cats')catsPage();else if(V=='rota')rotaPage();else if(V=='note')notePage();else jobPage(V.slice(4));brandTitles(m);
  var nav=PG||FIRSTR;FIRSTR=0;
- if(PG){PG=false;m.classList.remove('pg');void m.offsetWidth;m.classList.add('pg');setTimeout(function(){m.classList.remove('pg')},1100)}anim(!!nav);recAuto()}
+ if(PG){PG=false;m.classList.remove('pg');void m.offsetWidth;m.classList.add('pg');setTimeout(function(){m.classList.remove('pg')},1100)}[].slice.call($('#m').childNodes).forEach(function(n){if(n.nodeType==3&&n.textContent=='null')n.remove()});   // empty sections are passed as null
+ anim(!!nav);recAuto()}
 document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 /* Tab bar in the iOS 26 "Liquid Glass" style (like the App Store / Apple Store apps).
    Tap a tab and a glass lens slides from the old tab to the new one, stretching as it moves and magnifying the icons under it,
