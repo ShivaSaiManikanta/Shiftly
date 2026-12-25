@@ -387,10 +387,6 @@ tr.sw td,.nrow,.nrow *{-webkit-backdrop-filter:none!important;backdrop-filter:no
 tr.sw,tr.sw *,tr.ck,tr.ck *,.card.ck,.card.ck *,.gr,.gr *,.nrw,.nrw *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 tr.sw ::selection,tr.ck ::selection{background:transparent}
 
-.acr{padding:12px 16px}.acn{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
-.acg{display:flex;flex-wrap:wrap;gap:10px}
-.acb{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .2s}
-.acb.on{box-shadow:0 0 0 2px var(--bgc),0 0 0 4px var(--tx);transform:scale(1.05)}
 /* page transitions, iOS style: deeper pages slide in from the right, back slides the other way, tabs fade */
 #m.pgf{animation:pgf .42s cubic-bezier(.2,.85,.25,1) both}
 #m.pgb{animation:pgb .38s cubic-bezier(.2,.85,.25,1) both}
@@ -449,6 +445,19 @@ body.aifull #m{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .ov.busy{display:grid;place-items:center;background:color-mix(in srgb,var(--bgc) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .sai{display:flex;align-items:center;gap:10px}
 .repb{display:flex;flex-direction:column;gap:10px;margin-top:6px}.repb>.btn{width:100%;padding:12px}.repb .row>.btn{flex:1}
+
+.aifab{position:fixed;right:calc(23px + env(safe-area-inset-right));bottom:calc(156px + env(safe-area-inset-bottom));z-index:7;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;color:#fff;display:grid;place-items:center;
+ background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.55),transparent 45%),linear-gradient(135deg,#0a84ff,#bf5af2 55%,#ff2d78);box-shadow:0 6px 18px rgba(125,92,255,.4)}
+.aifab svg{width:22px;height:22px;fill:currentColor}.aifab:active{transform:scale(.92)}
+.wgo{align-items:stretch}
+.wgsh{position:fixed;inset:0;background:var(--bgc);overflow:auto;-webkit-overflow-scrolling:touch;padding:0 16px calc(24px + env(safe-area-inset-bottom));animation:pgf .38s cubic-bezier(.2,.85,.25,1)}
+.wgtop{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px;background:color-mix(in srgb,var(--bgc) 85%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.wgtop .nlink{justify-self:start;margin:0}.wgtop b{font-size:1.05rem}.wgtop .wgdone{justify-self:end;margin:0}
+.wgsc .wg{cursor:pointer}.wgtg{position:absolute;top:-7px;left:-7px;width:26px;height:26px;border-radius:50%;color:#fff;font-size:1.2rem;line-height:1;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.wgtg.rm{background:#ff3b30}.wgtg.ad{background:#34c759}
+.wrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:12px 16px;cursor:pointer}
+.wrt{flex:1;display:flex;flex-direction:column}.wrt small{color:var(--mu);font-size:.78rem}
+body.aifull .aifab{display:none}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -585,7 +594,7 @@ function wMeta(k){var mo=TODAY.slice(0,7),W={
  notes:{t:'Notes',ic:'✎',c:'#ffcc00',go:function(){NF='all';go('notes')}},
  slip:{t:'Latest payslip',ic:'▤',c:'#5856d6',go:function(){PY='all';PJ='all';go('pay')}},
  ai:{t:'Ask Shiftly',ic:'✦',c:'#bf5af2',go:function(){go('ai')}},
- report:{t:'Monthly report',ic:'▥',c:'#5e5ce6',go:function(){openReport()}}};return W[k]}
+ report:{t:'Summary report',ic:'▥',c:'#5e5ce6',go:function(){openReport()}}};return W[k]}
 function wBody(k){var mo=TODAY.slice(0,7),b=[];
  function big(v){return h('div',{class:'wgb'},v)}function sub(v){return h('div',{class:'wgs'},v)}
  if(k=='week'){var w=wkShifts();b=[big(money(w.e)),sub(hrs(w.h)+' · '+w.n+(w.n==1?' shift':' shifts'))]}
@@ -606,7 +615,7 @@ function wBody(k){var mo=TODAY.slice(0,7),b=[];
    r.addEventListener('click',function(e){if(WEDIT)return;e.stopPropagation();noteOpen(n)});return r}):[sub('No notes yet')]}
  else if(k=='slip'){var lp=(D.payslips||[]).slice().sort(function(a,b){return a.date<b.date?1:-1})[0];b=lp?[big(lp.job),sub(fd(lp.date)+' · '+D.payslips.length+(D.payslips.length==1?' payslip':' payslips'))]:[sub('None uploaded yet')]}
  else if(k=='ai'){b=[h('div',{class:'wgb wgai'},'Ask anything'),sub('"How much did I spend on petrol in November?"')]}
- else if(k=='report'){b=[h('div',{class:'wgb'},ml(mo,1)),sub('Hours, pay, spending and savings as a PDF')]}
+ else if(k=='report'){b=[h('div',{class:'wgb'},'PDF'),sub('By job, month, week or your own dates')]}
  return b}
 function widgetGrid(){var G=h('div',{class:'wgg'+(WEDIT?' wedit':'')}),bar=h('div',{class:'wgbar0'});
  function build(){G.innerHTML='';wids().forEach(function(k){var d=WDEF.filter(function(x){return x[0]==k})[0],M=wMeta(k),
@@ -637,50 +646,82 @@ function widgetGrid(){var G=h('div',{class:'wgg'+(WEDIT?' wedit':'')}),bar=h('di
   el.addEventListener('contextmenu',function(e){e.preventDefault();if(!WEDIT)setEdit(true)})}
  build();bar.classList.toggle('on',WEDIT);return h('div',{class:'rv'},bar,G)}
 
-/* ---------- Monthly report: one page per month as a PDF ---------- */
-function openReport(mo0){var opts=[],n=new Date();for(var i=0;i<24;i++){opts.push(ml(ds(new Date(n.getFullYear(),n.getMonth()-i,1)).slice(0,7),1))}
- var keys={};opts.forEach(function(l,i){keys[l]=ds(new Date(n.getFullYear(),n.getMonth()-i,1)).slice(0,7)});
- form('Monthly report',[{k:'m',label:'Month',opts:opts,val:mo0?ml(mo0,1):opts[0]},{k:'d',label:'Include',opts:['Summary and every entry','Summary only']}],function(r){makeReport(keys[r.m],r.d=='Summary only')},
-  h('div',{class:'mu'},'Hours, pay, spending, money received and savings for the month, as a PDF to keep or share.'));var bs=document.querySelectorAll('.ov .md .row .btn');if(bs.length)bs[bs.length-1].textContent='Create PDF'}
-function repData(mo){var R={mo:mo,jobs:[],sh:[],ex:[],cr:[],sv:[],sal:[]};
- D.jobs.forEach(function(j){var e=j.entries.filter(function(x){return x.date.slice(0,7)==mo});e.forEach(function(x){R.sh.push({d:x.date,j:j.name,s:x.start,e:x.end,h:x.hours||0,p:x.earn||0})});
-  var sl=(D.salaries||[]).filter(function(s){return s.month==mo&&s.sheet==j.sheet&&s.type!='holiday'}),hol=(D.salaries||[]).filter(function(s){return s.month==mo&&s.sheet==j.sheet&&s.type=='holiday'});
+/* ---------- Summary report: pick a job (or all) and a month, a week or your own dates, and get a PDF ---------- */
+function openReport(pre){pre=pre||{};var n=new Date(),o=h('div',{class:'ov'}),months=[],weeks=[];
+ for(var i=0;i<24;i++){var k=ds(new Date(n.getFullYear(),n.getMonth()-i,1)).slice(0,7);months.push([k,ml(k,1)])}
+ for(var w=0;w<26;w++){var s0=dt(mon(TODAY));s0.setDate(s0.getDate()-7*w);var sk=ds(s0);weeks.push([sk,(w==0?'This week · ':w==1?'Last week · ':'')+wl(sk)])}
+ function sel(opts,v){var s=h('select',null,opts.map(function(x){var e=h('option',{value:x[0]},x[1]);if(x[0]==v)e.selected=true;return e}));return s}
+ var job=sel([['','All jobs']].concat(D.jobs.map(function(j){return[j.sheet,j.name]})),pre.job||''),
+  per=sel([['month','A month'],['week','A week'],['custom','Choose dates']],pre.per||'month'),
+  mo=sel(months,pre.mo||months[0][0]),wk=sel(weeks,weeks[0][0]),
+  a=h('input',{type:'date',value:TODAY.slice(0,8)+'01'}),b=h('input',{type:'date',value:TODAY}),
+  inc=sel([['full','Summary and every entry'],['short','Summary only']],'full'),
+  lm=h('label',null,'Month',mo),lw=h('label',null,'Week (Sunday to Saturday)',wk),lc=h('div',{class:'row',style:'gap:10px'},h('label',{style:'flex:1'},'From',a),h('label',{style:'flex:1'},'To',b)),
+  note=h('div',{class:'mu',style:'font-size:.82rem'});
+ function upd(){lm.style.display=per.value=='month'?'':'none';lw.style.display=per.value=='week'?'':'none';lc.style.display=per.value=='custom'?'':'none';
+  note.textContent=job.value?'Spending, money received and savings aren\'t tied to a job, so a one-job summary shows only that job\'s shifts and pay.':'Hours, pay, spending, money received and savings, as a PDF to keep or share.'}
+ per.onchange=upd;job.onchange=upd;upd();
+ var go2=h('button',{class:'btn',type:'button'},'Create PDF');go2.onclick=function(){var r;
+  if(per.value=='month'){var k=mo.value;r=[k+'-01',k+'-'+p2(new Date(+k.slice(0,4),+k.slice(5),0).getDate())]}
+  else if(per.value=='week'){var e=dt(wk.value);e.setDate(e.getDate()+6);r=[wk.value,ds(e)]}
+  else{if(!a.value||!b.value||a.value>b.value){toast('Pick a start date before the end date',1);return}r=[a.value,b.value]}
+  o.remove();makeReport({r:r,per:per.value,mo:per.value=='month'?mo.value:null,job:job.value,short:inc.value=='short'})};
+ o.append(h('div',{class:'md'},h('h3',null,'Summary report'),h('label',null,'Job',job),h('label',null,'Period',per),lm,lw,lc,h('label',null,'Include',inc),note,
+  h('div',{class:'row',style:'justify-content:flex-end'},h('button',{class:'btn g',type:'button',onclick:function(){o.remove()}},'Cancel'),go2)));
+ o.onclick=function(e){if(e.target==o)o.remove()};document.body.append(o)}
+function repTitle(q){var j=q.job?(jobBySheet(q.job)||{}).name:'',t=q.per=='month'?ml(q.mo,1):q.per=='week'?'Week of '+wl(q.r[0]):fd(q.r[0])+' – '+fd(q.r[1]);return t+(j?' · '+j:'')}
+function repData(q){var a=q.r[0],b=q.r[1],inr=function(d){return d>=a&&d<=b},R={q:q,jobs:[],sh:[],ex:[],cr:[],sv:[]},js=D.jobs.filter(function(j){return!q.job||j.sheet==q.job});
+ js.forEach(function(j){var e=j.entries.filter(function(x){return inr(x.date)});e.forEach(function(x){R.sh.push({d:x.date,j:j.name,s:x.start,e:x.end,h:x.hours||0,p:x.earn||0})});
+  var sl=q.mo?(D.salaries||[]).filter(function(s){return s.month==q.mo&&s.sheet==j.sheet&&s.type!='holiday'}):[],hol=q.mo?(D.salaries||[]).filter(function(s){return s.month==q.mo&&s.sheet==j.sheet&&s.type=='holiday'}):[];
   if(e.length||sl.length||hol.length)R.jobs.push({n:j.name,c:e.length,h:sum(e,'hours'),p:sum(e,'earn'),sal:sl.length?sum(sl,'amount'):null,hol:hol.length?sum(hol,'amount'):0})});
- R.sh.sort(function(a,b){return a.d<b.d?-1:1});
- R.ex=D.expenses.filter(function(x){return x.date.slice(0,7)==mo}).sort(function(a,b){return a.date<b.date?-1:1});
- R.cr=(D.credits||[]).filter(function(x){return x.date.slice(0,7)==mo}).sort(function(a,b){return a.date<b.date?-1:1});
- R.sv=(D.savings||[]).filter(function(x){return x.date.slice(0,7)==mo});
- R.hours=sum(R.sh,'h');R.shiftPay=sum(R.sh,'p');R.salary=R.jobs.reduce(function(t,j){return t+(j.sal||0)},0);R.hol=R.jobs.reduce(function(t,j){return t+j.hol},0);
- R.anySal=R.jobs.some(function(j){return j.sal!=null});R.earned=R.jobs.reduce(function(t,j){return t+(j.sal!=null?j.sal:j.p)},0);
- R.spent=sum(R.ex,'amount');R.recv=sum(R.cr,'amount');R.saved=sum(R.sv,'amount');return R}
-function repHtml(R,short){function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ R.sh.sort(function(x,y){return x.d<y.d?-1:1});
+ if(!q.job){R.ex=D.expenses.filter(function(x){return inr(x.date)}).sort(function(x,y){return x.date<y.date?-1:1});R.cr=(D.credits||[]).filter(function(x){return inr(x.date)}).sort(function(x,y){return x.date<y.date?-1:1});R.sv=(D.savings||[]).filter(function(x){return inr(x.date)})}
+ R.hours=sum(R.sh,'h');R.hol=R.jobs.reduce(function(t,j){return t+j.hol},0);R.anySal=R.jobs.some(function(j){return j.sal!=null});
+ R.earned=R.jobs.reduce(function(t,j){return t+(j.sal!=null?j.sal:j.p)},0);R.spent=sum(R.ex,'amount');R.recv=sum(R.cr,'amount');R.saved=sum(R.sv,'amount');return R}
+function repHtml(R){var q=R.q,short=q.short,one=!!q.job;function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function m(v){return e(money(v))}function d(s){return e(dt(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}
  function tile(l,v,c){return '<td style="width:25%;padding:6px"><div style="border:1px solid #e5e5ea;border-radius:10px;padding:10px 12px"><div style="font-size:9pt;color:#6e6e73">'+l+'</div><div style="font-size:15pt;font-weight:bold;color:'+(c||'#111')+'">'+v+'</div></div></td>'}
- function table(head,rows,al){if(!rows.length)return '<p style="color:#8e8e93;font-size:10pt">None this month.</p>';
+ function table(head,rows,al){if(!rows.length)return '<p style="color:#8e8e93;font-size:10pt">None in this period.</p>';
   return '<table style="width:100%;border-collapse:collapse;font-size:10pt"><tr>'+head.map(function(x,i){return '<th style="text-align:'+(al[i]||'left')+';color:#6e6e73;font-weight:normal;border-bottom:1px solid #d1d1d6;padding:5px 4px">'+x+'</th>'}).join('')+'</tr>'+
    rows.map(function(r){return '<tr>'+r.map(function(x,i){return '<td style="text-align:'+(al[i]||'left')+';border-bottom:1px solid #f0f0f2;padding:5px 4px">'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
  function h2(t){return '<h2 style="font-size:12pt;margin:20px 0 6px;color:#111">'+t+'</h2>'}
  var cats={};R.ex.forEach(function(x){var c=x.category||'Other';cats[c]=(cats[c]||0)+x.amount});var cl=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}),cmx=cl.length?cats[cl[0]]:1;
- var net=R.earned+R.hol+R.recv-R.spent,o='<html><head><meta charset="utf-8"></head><body style="font-family:Helvetica,Arial,sans-serif;color:#111;margin:28px">';
- o+='<table style="width:100%"><tr><td><div style="font-size:22pt;font-weight:bold;color:#0a84ff">Shiftly</div><div style="font-size:16pt;font-weight:bold;margin-top:2px">'+e(ml(R.mo,1))+' report</div></td>'+
-  '<td style="text-align:right;color:#6e6e73;font-size:9pt;vertical-align:bottom">Made '+e(fd(TODAY))+'</td></tr></table>';
- o+='<table style="width:100%;margin-top:14px;border-collapse:separate"><tr>'+tile(R.anySal?'Earned (salaries)':'Earned (shifts)',m(R.earned),'#1f9d4c')+tile('Hours',e(hrs(R.hours)))+tile('Shifts',R.sh.length)+tile('Spent',m(R.spent),'#d70015')+'</tr><tr>'+
-  tile('Received',m(R.recv),'#1f9d4c')+tile('Holiday pay',m(R.hol))+tile('Saved',m(R.saved),'#c76a00')+tile('Left over',m(net),net<0?'#d70015':'#111')+'</tr></table>';
- o+='<p style="font-size:8.5pt;color:#8e8e93;margin:4px 6px">Left over = earned + holiday pay + received − spent. '+(R.anySal?'Jobs with a salary for this month use the salary; others use their logged shifts.':'No salaries added for this month, so earnings come from logged shifts.')+'</p>';
- o+=h2('By job')+table(['Job','Shifts','Hours','Shift pay','Salary'],R.jobs.map(function(j){return[e(j.n),j.c,e(hrs(j.h)),m(j.p),j.sal!=null?m(j.sal):'<span style="color:#8e8e93">not added</span>']}),['','right','right','right','right']);
- o+=h2('Spending by category')+(cl.length?'<table style="width:100%;border-collapse:collapse;font-size:10pt">'+cl.map(function(c){return '<tr><td style="width:30%;padding:4px">'+e(c)+'</td><td style="padding:4px"><div style="background:#ff9500;height:9px;border-radius:5px;width:'+Math.max(2,cats[c]/cmx*100).toFixed(1)+'%"></div></td><td style="width:18%;text-align:right;padding:4px">'+m(cats[c])+'</td></tr>'}).join('')+'</table>':'<p style="color:#8e8e93;font-size:10pt">No spending this month.</p>');
- if(!short){o+=h2('Shifts')+table(['Date','Job','Start','End','Hours','Pay'],R.sh.map(function(x){return[d(x.d),e(x.j),e(x.s),e(x.e),e(hrs(x.h)),m(x.p)]}),['','','','','right','right']);
-  o+=h2('Expenses')+table(['Date','Description','Category','Amount'],R.ex.map(function(x){return[d(x.date),e(x.desc||''),e(x.category||''),m(x.amount)]}),['','','','right']);
-  if(R.cr.length)o+=h2('Money received')+table(['Date','Description','Category','Amount'],R.cr.map(function(x){return[d(x.date),e(x.desc||''),e(x.category||''),m(x.amount)]}),['','','','right']);
-  if(R.sv.length)o+=h2('Savings added')+table(['Date','Amount','INR'],R.sv.map(function(x){return[d(x.date),m(x.amount),x.inr?'₹'+Math.round(x.inr).toLocaleString('en-IN'):'']}),['','right','right'])}
+ var net=R.earned+R.hol+R.recv-R.spent,days=Math.round((dt(q.r[1])-dt(q.r[0]))/864e5)+1,o='<html><head><meta charset="utf-8"></head><body style="font-family:Helvetica,Arial,sans-serif;color:#111;margin:28px">';
+ o+='<table style="width:100%"><tr><td><div style="font-size:22pt;font-weight:bold;color:#0a84ff">Shiftly</div><div style="font-size:16pt;font-weight:bold;margin-top:2px">'+e(repTitle(q))+'</div>'+
+  '<div style="font-size:9.5pt;color:#6e6e73;margin-top:3px">'+e(fd(q.r[0]))+' to '+e(fd(q.r[1]))+' · '+days+(days==1?' day':' days')+'</div></td><td style="text-align:right;color:#6e6e73;font-size:9pt;vertical-align:bottom">Made '+e(fd(TODAY))+'</td></tr></table>';
+ var earnL=R.anySal?'Earned (salaries)':'Earned (shifts)',avg=R.hours?R.earned/R.hours:0;
+ o+='<table style="width:100%;margin-top:14px;border-collapse:separate"><tr>'+tile(earnL,m(R.earned),'#1f9d4c')+tile('Hours',e(hrs(R.hours)))+tile('Shifts',R.sh.length)+(one?tile('Per hour',m(avg)):tile('Spent',m(R.spent),'#d70015'))+'</tr>'+
+  (one?'':'<tr>'+tile('Received',m(R.recv),'#1f9d4c')+tile('Holiday pay',m(R.hol))+tile('Saved',m(R.saved),'#c76a00')+tile('Left over',m(net),net<0?'#d70015':'#111')+'</tr>')+'</table>';
+ o+='<p style="font-size:8.5pt;color:#8e8e93;margin:4px 6px">'+(one?'This job only. ':'Left over = earned + holiday pay + received − spent. ')+(q.mo?(R.anySal?'Jobs with a salary for this month use the salary; others use their logged shifts.':'No salaries added for this month, so earnings come from logged shifts.'):'Salaries are monthly, so for a week or your own dates earnings come from logged shifts.')+'</p>';
+ if(!one)o+=h2('By job')+table(['Job','Shifts','Hours','Shift pay'].concat(q.mo?['Salary']:[]),R.jobs.map(function(j){return[e(j.n),j.c,e(hrs(j.h)),m(j.p)].concat(q.mo?[j.sal!=null?m(j.sal):'<span style="color:#8e8e93">not added</span>']:[])}),['','right','right','right','right']);
+ if(!one)o+=h2('Spending by category')+(cl.length?'<table style="width:100%;border-collapse:collapse;font-size:10pt">'+cl.map(function(c){return '<tr><td style="width:30%;padding:4px">'+e(c)+'</td><td style="padding:4px"><div style="background:#ff9500;height:9px;border-radius:5px;width:'+Math.max(2,cats[c]/cmx*100).toFixed(1)+'%"></div></td><td style="width:18%;text-align:right;padding:4px">'+m(cats[c])+'</td></tr>'}).join('')+'</table>':'<p style="color:#8e8e93;font-size:10pt">No spending in this period.</p>');
+ if(!short){o+=h2('Shifts')+table(['Date'].concat(one?[]:['Job']).concat(['Start','End','Hours','Pay']),R.sh.map(function(x){return[d(x.d)].concat(one?[]:[e(x.j)]).concat([e(x.s),e(x.e),e(hrs(x.h)),m(x.p)])}),one?['','','','right','right']:['','','','','right','right']);
+  if(!one){o+=h2('Expenses')+table(['Date','Description','Category','Amount'],R.ex.map(function(x){return[d(x.date),e(x.desc||''),e(x.category||''),m(x.amount)]}),['','','','right']);
+   if(R.cr.length)o+=h2('Money received')+table(['Date','Description','Category','Amount'],R.cr.map(function(x){return[d(x.date),e(x.desc||''),e(x.category||''),m(x.amount)]}),['','','','right']);
+   if(R.sv.length)o+=h2('Savings added')+table(['Date','Amount','INR'],R.sv.map(function(x){return[d(x.date),m(x.amount),x.inr?'₹'+Math.round(x.inr).toLocaleString('en-IN'):'']}),['','right','right'])}}
  return o+'<p style="margin-top:22px;font-size:8pt;color:#aeaeb2">From your Shiftly sheet. Figures are what you logged in the app, not an official statement.</p></body></html>'}
-function makeReport(mo,short){var R=repData(mo),name='Shiftly '+ml(mo,1)+' report';busy('Making your report');
+function makeReport(q){var R=repData(q),name=('Shiftly '+repTitle(q)+' summary').replace(/[^\w \-]/g,' ').replace(/\s+/g,' ').trim();busy('Making your summary');
  google.script.run.withSuccessHandler(function(b64){busyOff();var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
    var blob=new Blob([u],{type:'application/pdf'}),o=h('div',{class:'ov'}),sv=h('button',{class:'btn'},'Save or share PDF'),vw=h('button',{class:'btn g'},'Open');
    sv.onclick=function(){saveFile(blob,name+'.pdf')};vw.onclick=function(){var url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(function(){URL.revokeObjectURL(url)},120000)};
-   o.append(h('div',{class:'md'},h('h3',null,'Report ready'),h('p',{class:'mu'},ml(mo,1)+' · '+R.sh.length+(R.sh.length==1?' shift':' shifts')+' · '+money(R.earned)+' earned · '+money(R.spent)+' spent'),
+   o.append(h('div',{class:'md'},h('h3',null,'Summary ready'),h('p',{class:'mu'},repTitle(q)+' · '+R.sh.length+(R.sh.length==1?' shift':' shifts')+' · '+money(R.earned)+' earned'+(q.job?'':' · '+money(R.spent)+' spent')),
     h('div',{class:'repb'},sv,h('div',{class:'row',style:'gap:8px'},vw,h('button',{class:'btn g',onclick:function(){o.remove()}},'Close')))));o.onclick=function(e){if(e.target==o)o.remove()};document.body.append(o)})
-  .withFailureHandler(function(e){busyOff();toast(e.message||'Could not make the report',1)}).reportPdf(repHtml(R,short),name)}
+  .withFailureHandler(function(e){busyOff();toast(e.message||'Could not make the summary',1)}).reportPdf(repHtml(R),name)}
+/* ---------- Widget gallery, opened from the profile panel ---------- */
+function widGallery(){document.querySelectorAll('.gp').forEach(function(x){x.remove()});var o=h('div',{class:'ov wgo'}),body=h('div',{class:'wgsc'}),dn=h('button',{type:'button',class:'wgdone'},'Done');
+ function card(k,on){var d=WDEF.filter(function(x){return x[0]==k})[0],M=wMeta(k),bt=h('span',{class:'wgtg '+(on?'rm':'ad'),'aria-hidden':'true'},on?'−':'+'),
+  el=h('div',{class:'wg wg-'+d[1]+' wg-'+k,role:'button',tabindex:'0','aria-label':(on?'Remove ':'Add ')+M.t+(on?' from Home':' to Home')},
+   h('div',{class:'wgh'},h('span',{class:'wgi',style:'background:'+M.c,'aria-hidden':'true'},M.ic),h('span',null,M.t)),h('div',{class:'wgc'},wBody(k)),bt);
+  function t(){var a=wids();if(on)a=a.filter(function(x){return x!=k});else a.push(k);widSave(a);draw()}
+  el.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();t()});el.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}});return el}
+ function draw(){var on=wids(),off=WDEF.map(function(d){return d[0]}).filter(function(k){return on.indexOf(k)<0});body.innerHTML='';
+  body.append(h('div',{class:'gh'},'On Home ('+on.length+')'),on.length?h('div',{class:'wgg'},on.map(function(k){return card(k,1)})):h('p',{class:'mu'},'Nothing on Home yet. Tap a widget below to add it.'),
+   h('div',{class:'gh'},'Add to Home'),off.length?h('div',{class:'wgg'},off.map(function(k){return card(k,0)})):h('p',{class:'mu'},'Every widget is already on Home.'),
+   h('p',{class:'mu',style:'font-size:.8rem;text-align:center'},'Tip: on Home, press and hold a widget to drag it into a new place.'))}
+ dn.onclick=function(){o.remove();if(V=='home')render()};var rs=h('button',{type:'button',class:'nlink'},'Reset');rs.onclick=function(){widSave(WDEFAULT.slice());draw()};
+ o.append(h('div',{class:'wgsh'},h('div',{class:'wgtop'},rs,h('b',null,'Widgets'),dn),body));draw();document.body.append(o)}
+window.widRow=function(){var b=h('button',{type:'button',class:'wrow'},h('span',{class:'gi',style:'background:linear-gradient(135deg,#0a84ff,#5e5ce6)','aria-hidden':'true'},'▦'),h('span',{class:'wrt'},'Home widgets',h('small',null,wids().length+' on Home · tap to add or remove')),h('span',{class:'mu'},'›'));
+ b.onclick=widGallery;return b};
 
 /* A full-screen "working on it" card stack for longer server jobs */
 function busy(t){busyOff();var o=h('div',{class:'ov busy',id:'busy'},loader(t));document.body.append(o)}
@@ -1131,7 +1172,8 @@ function EDIT(fn){return{t:'Edit',ic:'pen',c:'e',fn:fn}}
 function DEL(fn){return{t:'Delete',ic:'bin',c:'d',fn:fn}}
 /* One floating + in the same corner on every page. Several actions open a small menu above it. */
 function fab(lbl,act,menu){var b=h('button',{type:'button',class:'nfab fab','aria-label':lbl,title:lbl});b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
- b.onclick=function(){if(menu)openMenu(b,act());else act()};fixl().append(b);$('#m').append(h('div',{class:'fabsp','aria-hidden':'true'}));return b}
+ b.onclick=function(){if(menu)openMenu(b,act());else act()};fixl().append(b);
+ var ai=h('button',{type:'button',class:'aifab','aria-label':'Ask Shiftly',title:'Ask Shiftly'});ai.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>';ai.onclick=function(){go('ai')};fixl().append(ai);$('#m').append(h('div',{class:'fabsp','aria-hidden':'true'}));return b}
 function backL(t,v){var b=h('button',{type:'button',class:'nlink bkl'},nic('back','nbk'),t);b.onclick=function(){var st=hs();if(st&&st.d)history.back();else go(v)};return b}
 function links(items){return h('div',{class:'gl lks'},items.map(function(it){return ck(h('div',{class:'gr'},h('span',{class:'gi',style:'background:'+it.c},it.i),h('div',{class:'gt2'},it.t,it.s?h('small',null,it.s):null),h('div',{class:'gv lkc'},it.v||'','›')),it.fn)}))}
 function quickAdd(){return[[{t:'Add Shift',ic:'plus',kids:[D.jobs.map(function(j){return{t:j.name,fn:function(){entryForm(j)}}})]},{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Add Money Received',ic:'plus',fn:function(){expForm(null,1)}},{t:'Add Saving',ic:'plus',fn:function(){savForm()}},{t:'Add Payslip',ic:'plus',fn:payForm},{t:'New Note',ic:'list',fn:function(){noteOpen(null)}}]]}
@@ -1210,7 +1252,7 @@ function jobRow(j){var w=weekHrs(j);
 function jobsPage(){var m=$('#m'),js=sorted(D.jobs.slice(),'jobs',JOBF),v=view('jobs','icons');
  var np=(D.payslips||[]).length,ns=(D.salaries||[]).filter(function(s){return jobBySheet(s.sheet)}).length;
  m.append(head(h('h1',null,'Jobs'),'Tap a job to log shifts. Press and hold'+(v=='icons'?'':' or swipe')+' to edit or delete.',function(){return[[{t:'New Job',ic:'plus',fn:function(){jobForm()}},{t:'View Salaries',ic:'cal',fn:function(){SLJ='all';go('sal')}},{t:'Payslips',ic:'doc',fn:function(){PJ='all';go('pay')}}],viewItems('jobs','icons'),D.jobs.length>1?sortItems('jobs',JOBF):null]}),
-  links([{i:'▦',c:'#ff9f0a',t:'Rota',s:(function(){var x=nextPlan();return x?'Next: '+x.job+' · '+fd(x.date,1)+' '+x.start:'Plan your shifts on a calendar'})(),fn:function(){RD=TODAY;RM=TODAY.slice(0,7);go('rota')}},{i:'£',c:'#34c759',t:'Salaries',s:'Monthly pay for all jobs',v:ns?String(ns):'',fn:function(){SLJ='all';go('sal')}},{i:'▤',c:'#5856d6',t:'Payslips',s:'Your payslip PDFs',v:np?String(np):'',fn:function(){PJ='all';PY='all';go('pay')}}]),
+  links([{i:'▥',c:'#5e5ce6',t:'Summary report',s:'PDF for a job, a month, a week or your own dates',fn:function(){openReport()}},{i:'▦',c:'#ff9f0a',t:'Rota',s:(function(){var x=nextPlan();return x?'Next: '+x.job+' · '+fd(x.date,1)+' '+x.start:'Plan your shifts on a calendar'})(),fn:function(){RD=TODAY;RM=TODAY.slice(0,7);go('rota')}},{i:'£',c:'#34c759',t:'Salaries',s:'Monthly pay for all jobs',v:ns?String(ns):'',fn:function(){SLJ='all';go('sal')}},{i:'▤',c:'#5856d6',t:'Payslips',s:'Your payslip PDFs',v:np?String(np):'',fn:function(){PJ='all';PY='all';go('pay')}}]),
   !js.length?h('p',{class:'empty'},'No jobs yet. Tap + to create your first one.'):v=='icons'?h('div',{class:'grid'},js.map(jobCard)):h('div',{class:'card tw'},tbl(Object.assign(['Job','Rate','This week'],{n:3}),js.map(jobRow))));
  fab('New job',function(){jobForm()})}
 
@@ -1223,7 +1265,7 @@ function jobPage(sh){var j=D.jobs.filter(function(x){return x.sheet==sh})[0],m=$
  m.append(head(h('h1',{class:'jt','data-logo':okLogo(j.logo)?j.logo:null},jl(j,'big'),j.name),money(j.rate)+' per hour · '+label(),function(){return[[CLK&&CLK.sheet==j.sheet?{t:'Cancel Clock-in',ic:'cal',d:'Discard the running timer',fn:function(){if(confirm('Stop the timer without saving a shift?')){CLK=null;clkSave();render()}}}:null,{t:'Plan Shift',ic:'cal',fn:function(){planForm({sheet:j.sheet})}},{t:'Add Shift',ic:'plus',fn:function(){entryForm(j)}},{t:'Add Salary',ic:'plus',fn:function(){salForm(j)}},{t:'Edit Job',ic:'pen',fn:function(){jobForm(j)}},{t:'Payslips',ic:'doc',fn:function(){PJ=j.name;PY='all';go('pay')}},{t:'Notes for this Job',ic:'list',fn:function(){NF=j.sheet;go('notes')}},{t:'Download Data',ic:'dl',fn:function(){exportForm(j,es)}}],periodItems(),viewItems('shifts','list'),sortItems('shifts',SHF)]}),
   clockCard(j),
   h('div',{class:'kpis'},[['Hours',sum(es,'hours'),'h'],['Earnings',sum(es,'earn'),'m'],['Shifts',es.length,'i']].map(function(k){return h('div',{class:'card kpi'},h('span',{class:'mu'},k[0]),h('b',{'data-n':k[1],'data-f':k[2]},fmtN(k[1],k[2])))})),
-  links([{i:'£',c:'#34c759',t:'Salaries',s:'Monthly pay for '+j.name,v:jsl?String(jsl):'',fn:function(){SLJ=j.sheet;go('sal')}},{i:'▤',c:'#5856d6',t:'Payslips',s:j.name+' payslips',v:jp?String(jp):'',fn:function(){PJ=j.name;PY='all';go('pay')}}]),
+  links([{i:'▥',c:'#5e5ce6',t:'Summary report',s:j.name+' for a month, a week or your own dates',fn:function(){openReport({job:j.sheet})}},{i:'£',c:'#34c759',t:'Salaries',s:'Monthly pay for '+j.name,v:jsl?String(jsl):'',fn:function(){SLJ=j.sheet;go('sal')}},{i:'▤',c:'#5856d6',t:'Payslips',s:j.name+' payslips',v:jp?String(jp):'',fn:function(){PJ=j.name;PY='all';go('pay')}}]),
   h('h2',null,'Shifts'),
   !es.length?h('div',{class:'card'},h('p',{class:'empty'},'No shifts in this period.')):v=='icons'
    ?h('div',{class:'tiles'},es.map(function(e){return swp(ck(h('div',{class:'card tile'+wmc(j.logo),style:wms(j.logo),'data-wmk':wmd(j.logo),'aria-label':'Edit shift on '+fd(e.date)},h('span',{class:'mu'},fd(e.date,1)),h('b',{class:'tb'},e.start+' – '+e.end),h('span',null,hrs(e.hours)+' · '+money(e.earn))),function(){entryForm(j,e)}),eAct(e),{menu:1})}))
@@ -1884,19 +1926,7 @@ window.skinRow=function(){var cur=document.documentElement.dataset.skin||'classi
   b.onclick=function(){try{localStorage.setItem('wp_skin',k[0])}catch(e){}applySkin(k[0]);bs.forEach(function(x){x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',String(x==b))})};return b});
  return h('div',{class:'skr'},h('span',null,'Theme'),h('div',{class:'skg'},bs))};$('#cq').onclick=function(){this.blur();if(D)openCal()};
 /* Dark mode switch, shown in the profile panel (tap your photo) */
-/* Accent colour: picked in the profile panel, on top of any theme. Each colour has an iOS light and dark shade */
-var ACCS=[['','Theme',''],['blue','Blue','#007aff','#0a84ff'],['indigo','Indigo','#5856d6','#5e5ce6'],['purple','Purple','#af52de','#bf5af2'],['pink','Pink','#ff2d55','#ff375f'],['red','Red','#ff3b30','#ff453a'],['orange','Orange','#ff9500','#ff9f0a'],['green','Green','#34c759','#30d158'],['teal','Teal','#30b0c7','#40c8e0'],['graphite','Graphite','#8e8e93','#98989d']];
-function applyAcc(k){var a=ACCS.filter(function(x){return x[0]==k})[0],el=document.getElementById('accst');if(!a||!a[0]){if(el)el.remove();return}
- if(!el){el=document.createElement('style');el.id='accst';document.head.append(el)}
- el.textContent='html,html[data-skin]{--ac:'+a[2]+'!important}html[data-theme=dark],html[data-skin][data-theme=dark]{--ac:'+a[3]+'!important}'+
-  '#dk button.on,.fi.on{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#bf5af2))!important}.fab,.nfab.fab{background:var(--ac)!important}'}
-try{applyAcc(localStorage.getItem('wp_acc')||'')}catch(e){}
-window.accRow=function(){var cur='';try{cur=localStorage.getItem('wp_acc')||''}catch(e){}
- var bs=ACCS.map(function(a){var b=h('button',{type:'button',class:'acb'+(a[0]==cur?' on':''),'aria-label':a[1],'aria-pressed':String(a[0]==cur),title:a[1]});
-  b.style.background=a[0]?a[2]:'conic-gradient(#0a84ff,#bf5af2,#ff2d78,#ff9f0a,#30d158,#0a84ff)';
-  b.onclick=function(){try{localStorage.setItem('wp_acc',a[0])}catch(e){}applyAcc(a[0]);bs.forEach(function(x){x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',String(x==b))});nm.textContent=a[0]?a[1]:'From theme'};return b});
- var nm=h('small',{class:'mu'},cur?(ACCS.filter(function(x){return x[0]==cur})[0]||[0,''])[1]:'From theme');
- return h('div',{class:'acr'},h('div',{class:'acn'},h('span',null,'Accent colour'),nm),h('div',{class:'acg'},bs))};
+try{localStorage.removeItem('wp_acc')}catch(e){}
 window.themeRow=function(){var cb=h('input',{type:'checkbox',class:'tgl',role:'switch','aria-label':'Dark mode'});cb.checked=TH=='dark';
  cb.onchange=function(){TH=cb.checked?'dark':'light';try{localStorage.setItem('th',TH)}catch(e){}applyTh()};return h('label',{class:'thr'},h('span',null,'Dark mode'),cb)};
 google.script.run.withSuccessHandler(function(d){D=d;render()}).withFailureHandler(function(e){$('#m').textContent='Could not load: '+e.message}).getData();
