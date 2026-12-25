@@ -922,7 +922,7 @@ function aiPage(){var f=fixl(),W=h('div',{id:'aiw'}),SC=h('div',{class:'aisc'}),
   var ty=h('div',{class:'aib aia aity','aria-label':'Thinking'},h('i'),h('i'),h('i'));LIST.append(ty);AIBUSY=true;grow();down(1);
   function done(x){AIBUSY=false;ty.remove();AIH.push(x);aiSave();if(V!='ai')return;var b=bub(x);LIST.append(b);grow();
    requestAnimationFrame(function(){var room=SC.clientHeight-150;SC.scrollTo({top:b.offsetHeight<room?SC.scrollHeight:b.offsetTop-80,behavior:'smooth'})})}
-  google.script.run.withSuccessHandler(function(a){done({r:'a',t:a})}).withFailureHandler(function(e){done({r:'a',t:e&&e.message||'Something went wrong. Try again.',err:1})}).askAI(q,hist)}
+  google.script.run.withSuccessHandler(function(a){done({r:'a',t:a})}).withFailureHandler(function(e){done({r:'a',t:String(e&&e.message||'Something went wrong. Try again.').replace(/^BUSY:\s*/,''),err:1})}).askAI(q,hist)}
  window.aiAsk=send;
  ta.addEventListener('input',grow);ta.addEventListener('keydown',function(e){if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();send(ta.value)}});
  ta.addEventListener('focus',function(){setTimeout(function(){down(1)},300)});
@@ -1022,11 +1022,13 @@ function readCalendar(file,done){var mime=file.type||(/\.pdf$/i.test(file.name)?
  busy('Reading the payroll calendar');var fr=new FileReader();
  fr.onload=function(){var b64=String(fr.result).split(',')[1];
   google.script.run.withSuccessHandler(function(r){busyOff();if(!r.groups.length){toast('No pay dates found in that calendar',1);return}done(r.groups,'calendar')})
-   .withFailureHandler(function(e){if(e&&/NOKEY/.test(e.message)){
+   .withFailureHandler(function(e){var nokey=e&&/NOKEY/.test(e.message);
+    if(nokey||/pdf/.test(mime)){
      if(!/pdf/.test(mime)){busyOff();toast('Reading a photo needs your Gemini key. Add it in Ask Shiftly, or upload the PDF',1);return}
+     if(!nokey)toast('Gemini is busy, so the PDF is being read on your phone');
      file.arrayBuffer().then(function(b){return slipLines(new Uint8Array(b))}).then(function(L){busyOff();var r=calLocal(L);
       if(!r.dates.length){toast('No dates found in that PDF',1);return}done([{name:'Pay dates',dates:r.dates}],r.sure?'calendar':'unsure')}).catch(function(){busyOff();toast('Could not read that PDF',1)})}
-    else{busyOff();toast(e&&e.message||'Could not read that calendar',1)}}).readPayCalendar(b64,mime)};
+    else{busyOff();toast(String(e&&e.message||'Could not read that calendar').replace(/^BUSY:\s*/,''),1)}}).readPayCalendar(b64,mime)};
  fr.onerror=function(){busyOff();toast('Could not open that file',1)};fr.readAsDataURL(file)}
 
 function paydayForm(j){var c=PAYD[j.sheet]||{},o=h('div',{class:'ov'}),md=h('div',{class:'md pdm'}),
