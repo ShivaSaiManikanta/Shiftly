@@ -481,6 +481,42 @@ body.noted #sedge,body.aifull #sedge{display:none}
 .navcap{margin-left:auto;display:flex;align-items:center;border-radius:99px;padding:0 4px;height:44px}
 nav .navcap #cq,nav .navcap #sq{margin:0!important;width:42px;height:42px;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .dots{width:44px;height:44px}
+
+/* Ask Shiftly, full screen */
+body.aifull{overflow:hidden;overscroll-behavior:none}
+#aiw{position:fixed;left:0;right:0;top:0;height:100%;height:100dvh;z-index:6;display:flex;flex-direction:column}
+.aisc{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 64px) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}
+.aisc{position:relative}.aisc .aim{padding:0}
+.aitop{position:absolute;left:0;right:0;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;height:calc(env(safe-area-inset-top) + 58px);padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.aitop .aibk{justify-self:start}.aitop>.cbb:last-child,.aitop>span:last-child{justify-self:end}
+.aitt{display:flex;align-items:center;gap:7px;font-weight:600;font-size:1.02rem}
+.aidot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#bf5af2,#ff2d78)}
+.aiedge{position:absolute;left:0;right:0;top:-40px;bottom:-14px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s}
+.aitop.sc .aiedge{opacity:1}
+.aiedge i,.aiedge b{position:absolute;inset:0}
+.aiedge i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.aiedge i:nth-child(2){-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 45%,transparent 85%);mask-image:linear-gradient(#000 45%,transparent 85%)}
+.aiedge i:nth-child(3){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 35%,transparent 70%);mask-image:linear-gradient(#000 35%,transparent 70%)}
+.aiedge b{background:linear-gradient(color-mix(in srgb,var(--bgc) 85%,transparent) 30%,transparent)}
+#aiw .aiin{position:relative;left:auto;right:auto;bottom:auto;flex:none;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+#aiw .aiin::before{content:'';position:absolute;left:0;right:0;top:-18px;bottom:-40px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,color-mix(in srgb,var(--bgc) 85%,transparent) 40%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+#aiw .aiin textarea{background:rgba(255,255,255,.62);border:0;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);min-height:42px;padding:10px 16px;border-radius:22px}
+html[data-theme=dark] #aiw .aiin textarea{background:rgba(58,58,64,.55);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
+#aiw .aisd{width:42px;height:42px;margin-bottom:0}
+/* the assistant button matches the + button */
+.aifab{width:56px!important;height:56px!important;right:calc(17px + env(safe-area-inset-right))!important;bottom:calc(156px + env(safe-area-inset-bottom))!important}
+.aifab svg{width:26px!important;height:26px!important}
+/* no thin line at the very top: blurred layers reach above the screen edge, so the blur's edge is never on screen */
+#sedge{top:-40px!important;height:calc(env(safe-area-inset-top) + 106px)!important}
+#sedge i:nth-child(1){-webkit-mask-image:linear-gradient(#000 60%,transparent)!important;mask-image:linear-gradient(#000 60%,transparent)!important}
+#sedge i:nth-child(2){-webkit-mask-image:linear-gradient(#000 48%,transparent 82%)!important;mask-image:linear-gradient(#000 48%,transparent 82%)!important}
+#sedge i:nth-child(3){-webkit-mask-image:linear-gradient(#000 40%,transparent 68%)!important;mask-image:linear-gradient(#000 40%,transparent 68%)!important}
+#sedge b{background:linear-gradient(color-mix(in srgb,var(--bgc) 88%,transparent) 38%,color-mix(in srgb,var(--bgc) 40%,transparent) 68%,transparent)!important}
+.nbar.nsc{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.nbar::before{content:'';position:absolute;left:0;right:0;top:-40px;bottom:-12px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .2s;background:color-mix(in srgb,var(--bgc) 75%,transparent);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.nbar.nsc::before{opacity:1}
+.nbar{isolation:isolate}
+.aibk svg{fill:none!important;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -757,28 +793,43 @@ function aiText(t){var e=function(x){return x.replace(/[&<>]/g,function(c){retur
  var L=String(t).split('\n'),out='',ul=false;L.forEach(function(l){var b=/^\s*[-*•]\s+/.test(l);if(b&&!ul){out+='<ul>';ul=true}if(!b&&ul){out+='</ul>';ul=false}
   var x=e(l.replace(/^\s*[-*•]\s+/,'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#+\s*(.*)$/,'<b>$1</b>');out+=b?'<li>'+x+'</li>':(x.trim()?'<p>'+x+'</p>':'')});
  if(ul)out+='</ul>';return out}
-function aiPage(){var m=$('#m'),back=h('button',{type:'button',class:'nlink'},nic('back','nbk'),'Back');back.onclick=function(){if(hs()&&hs().d)history.back();else go('home')};
- var mb=h('button',{type:'button',class:'dots','aria-label':'More options'});mb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>';
- mb.onclick=function(){openMenu(mb,[[{t:'New Chat',ic:'plus',fn:function(){AIH=[];aiSave();render()}}],[{t:'Change Gemini Key',ic:'lock',fn:aiKeyForm},{t:'Remove Gemini Key',ic:'bin',red:1,fn:function(){if(confirm('Remove your Gemini key from Shiftly?'))google.script.run.withSuccessHandler(function(){AIR=false;render()}).withFailureHandler(function(e){toast(e.message,1)}).setAiKey('')}}]])};
- m.append(h('div',{class:'nbar nsc aibar'},back,h('div',{class:'nbt',style:'opacity:1'},'Ask Shiftly'),mb));
- if(AIR===null){m.append(h('div',{style:'padding:40px 0'},loader('Checking your assistant')));google.script.run.withSuccessHandler(function(s){AIR=!!(s&&s.ready);if(V=='ai')render()}).withFailureHandler(function(){AIR=false;if(V=='ai')render()}).aiStatus();return}
- if(!AIR){m.append(aiSetup());return}
- var list=h('div',{class:'aim',role:'log','aria-live':'polite'});
- if(!AIH.length)list.append(h('div',{class:'aie'},h('div',{class:'aiorb','aria-hidden':'true'},'✦'),h('b',null,'Ask about your shifts and money'),h('p',{class:'mu'},'Answers come from your Shiftly data. It can read, not change anything.'),
-  h('div',{class:'aisg'},['How much did I earn last month?','What did I spend on petrol this month?','How many hours did I work this week?','When is my next shift?','Which job pays me more per hour?'].map(function(q){var b=h('button',{type:'button',class:'aichip'},q);b.onclick=function(){aiAsk(q)};return b}))));
- AIH.forEach(function(x){var b=h('div',{class:'aib '+(x.r=='a'?'aia':'aiu')+(x.err?' aierr':'')});if(x.r=='a')b.innerHTML=aiText(x.t);else b.textContent=x.t;list.append(b)});
- if(AIBUSY)list.append(h('div',{class:'aib aia aity','aria-label':'Thinking'},h('i'),h('i'),h('i')));
- m.append(list);
+/* Ask Shiftly is its own full-screen layer: a glass top bar, the messages (the only part that scrolls) and the box you type in.
+   It follows the iPhone keyboard (visualViewport), so the box stays just above the keys. New messages are added in place, not by redrawing the page. */
+function aiPage(){var f=fixl(),W=h('div',{id:'aiw'}),SC=h('div',{class:'aisc'}),LIST=h('div',{class:'aim',role:'log','aria-live':'polite'});
+ function gbtn(lbl,svg,fn){var b=h('button',{type:'button',class:'cbb gls','aria-label':lbl});b.innerHTML=svg;b.onclick=fn;return b}
+ var back=gbtn('Back','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',function(){if(hs()&&hs().d)history.back();else go('home')}),
+  more=gbtn('More options','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>',function(){
+   openMenu(more,[[{t:'New Chat',ic:'plus',d:'Clear this conversation',fn:function(){AIH=[];aiSave();render()}}],[{t:'Change Gemini Key',ic:'list',d:'Paste a new key',fn:aiKeyForm},{t:'Remove Gemini Key',ic:'bin',red:1,fn:function(){if(confirm('Remove your Gemini key from Shiftly?'))google.script.run.withSuccessHandler(function(){AIR=false;render()}).withFailureHandler(function(e){toast(e.message,1)}).setAiKey('')}}]])});
+ back.classList.add('aibk');
+ var top=h('div',{class:'aitop'},h('div',{class:'aiedge','aria-hidden':'true'},h('i'),h('i'),h('i'),h('b')),back,h('div',{class:'aitt'},h('span',{class:'aidot','aria-hidden':'true'}),'Ask Shiftly'),AIR?more:h('span'));
+ W.append(top,SC);f.append(W);
+ function fit(){var vv=window.visualViewport;if(!vv)return;W.style.height=vv.height+'px';W.style.top=vv.offsetTop+'px'}
+ if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);fit()}
+ SC.addEventListener('scroll',function(){top.classList.toggle('sc',SC.scrollTop>4)},{passive:true});
+ if(AIR===null){SC.append(h('div',{style:'padding:60px 0'},loader('Checking your assistant')));google.script.run.withSuccessHandler(function(s){AIR=!!(s&&s.ready);if(V=='ai')render()}).withFailureHandler(function(){AIR=false;if(V=='ai')render()}).aiStatus();return}
+ if(!AIR){SC.append(aiSetup());return}
+ SC.append(LIST);
+ function bub(x){var b=h('div',{class:'aib '+(x.r=='a'?'aia':'aiu')+(x.err?' aierr':'')});if(x.r=='a')b.innerHTML=aiText(x.t);else b.textContent=x.t;return b}
+ function empty(){return h('div',{class:'aie'},h('div',{class:'aiorb','aria-hidden':'true'},'✦'),h('b',null,'Ask about your shifts and money'),h('p',{class:'mu'},'Answers come from your Shiftly data. It can read, not change anything.'),
+  h('div',{class:'aisg'},['How much did I earn last month?','What did I spend on petrol this month?','How many hours did I work this week?','When is my next shift?','Which job pays me more per hour?'].map(function(q){var b=h('button',{type:'button',class:'aichip'},q);b.onclick=function(){send(q)};return b})))}
+ function down(smooth){requestAnimationFrame(function(){SC.scrollTo({top:SC.scrollHeight,behavior:smooth?'smooth':'auto'})})}
+ if(!AIH.length)LIST.append(empty());else AIH.forEach(function(x){LIST.append(bub(x))});
  var ta=h('textarea',{rows:1,placeholder:'Ask anything about your data','aria-label':'Your question',enterkeyhint:'send'}),sd=h('button',{type:'button',class:'aisd','aria-label':'Send'});
  sd.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
- if(AIQ){ta.value=AIQ;AIQ=null}
  function grow(){ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px';sd.disabled=!ta.value.trim()||AIBUSY}
- ta.addEventListener('input',grow);ta.addEventListener('keydown',function(e){if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();if(ta.value.trim())aiAsk(ta.value)}});
- sd.onclick=function(){if(ta.value.trim())aiAsk(ta.value)};
- fixl().append(h('div',{class:'aiin'},ta,sd));setTimeout(function(){grow();scrollTo(0,document.body.scrollHeight)},0)}
-function aiAsk(q){q=String(q).trim();if(!q||AIBUSY)return;var hist=AIH.filter(function(x){return!x.err}).slice(-12);AIH.push({r:'u',t:q});AIBUSY=true;aiSave();render();
- google.script.run.withSuccessHandler(function(a){AIBUSY=false;AIH.push({r:'a',t:a});aiSave();if(V=='ai')render()})
-  .withFailureHandler(function(e){AIBUSY=false;AIH.push({r:'a',t:e&&e.message||'Something went wrong. Try again.',err:1});aiSave();if(V=='ai')render()}).askAI(q,hist)}
+ function send(q){q=String(q||'').trim();if(!q||AIBUSY)return;var hist=AIH.filter(function(x){return!x.err}).slice(-12);
+  var e0=LIST.querySelector('.aie');if(e0)e0.remove();var u={r:'u',t:q};AIH.push(u);aiSave();LIST.append(bub(u));ta.value='';grow();
+  var ty=h('div',{class:'aib aia aity','aria-label':'Thinking'},h('i'),h('i'),h('i'));LIST.append(ty);AIBUSY=true;grow();down(1);
+  function done(x){AIBUSY=false;ty.remove();AIH.push(x);aiSave();if(V!='ai')return;var b=bub(x);LIST.append(b);grow();
+   requestAnimationFrame(function(){var room=SC.clientHeight-150;SC.scrollTo({top:b.offsetHeight<room?SC.scrollHeight:b.offsetTop-80,behavior:'smooth'})})}
+  google.script.run.withSuccessHandler(function(a){done({r:'a',t:a})}).withFailureHandler(function(e){done({r:'a',t:e&&e.message||'Something went wrong. Try again.',err:1})}).askAI(q,hist)}
+ window.aiAsk=send;
+ ta.addEventListener('input',grow);ta.addEventListener('keydown',function(e){if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();send(ta.value)}});
+ ta.addEventListener('focus',function(){setTimeout(function(){down(1)},300)});
+ sd.onclick=function(){send(ta.value)};
+ W.append(h('div',{class:'aiin'},ta,sd));
+ if(AIQ){ta.value=AIQ;AIQ=null}grow();down(0)}
+
 function aiSetup(){var inp=h('input',{type:'password',placeholder:'Paste your key here',autocomplete:'off','aria-label':'Gemini API key'}),sv=h('button',{class:'btn',type:'button'},'Save key'),
  lk=h('a',{href:'https://aistudio.google.com/apikey',target:'_blank',rel:'noopener',class:'nlink',style:'display:inline-flex'},'Open Google AI Studio ↗');
  sv.onclick=function(){var k=inp.value.trim();if(!k){toast('Paste your key first',1);return}busy('Checking your key');
