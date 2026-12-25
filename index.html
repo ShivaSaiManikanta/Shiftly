@@ -386,6 +386,69 @@ tr.sw td,.nrow,.nrow *{-webkit-backdrop-filter:none!important;backdrop-filter:no
 /* iPhone: pressing a log row selected its text, and Safari painted blue selection boxes over each cell. Rows you tap or swipe can't be text-selected */
 tr.sw,tr.sw *,tr.ck,tr.ck *,.card.ck,.card.ck *,.gr,.gr *,.nrw,.nrw *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 tr.sw ::selection,tr.ck ::selection{background:transparent}
+
+.acr{padding:12px 16px}.acn{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.acg{display:flex;flex-wrap:wrap;gap:10px}
+.acb{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .2s}
+.acb.on{box-shadow:0 0 0 2px var(--bgc),0 0 0 4px var(--tx);transform:scale(1.05)}
+/* page transitions, iOS style: deeper pages slide in from the right, back slides the other way, tabs fade */
+#m.pgf{animation:pgf .42s cubic-bezier(.2,.85,.25,1) both}
+#m.pgb{animation:pgb .38s cubic-bezier(.2,.85,.25,1) both}
+@keyframes pgf{from{transform:translateX(42%);opacity:.35}to{transform:none;opacity:1}}
+@keyframes pgb{from{transform:translateX(-22%);opacity:.45}to{transform:none;opacity:1}}
+#m.swd{box-shadow:-14px 0 30px rgba(0,0,0,.14)}
+@media (prefers-reduced-motion:reduce){#m.pgf,#m.pgb{animation:none}}
+/* widget Home */
+.wgg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.wg{position:relative;background:var(--cb);border-radius:22px;padding:14px 15px;min-height:148px;display:flex;flex-direction:column;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .22s,opacity .22s}
+.wg-w{grid-column:1/-1;min-height:0}
+.wg:active{transform:scale(.98)}
+.wgh{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;color:var(--mu)}
+.wgi{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:.72rem;font-weight:700}
+.wgc{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.wgb{font-family:ui-rounded,-apple-system,system-ui,sans-serif;font-size:1.55rem;font-weight:700;letter-spacing:-.4px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wgs{font-size:.78rem;color:var(--mu);line-height:1.35}
+.wgai{background:linear-gradient(90deg,#0a84ff,#bf5af2,#ff2d78);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.3rem}
+.wgbar{display:flex;align-items:flex-end;gap:5px;height:34px;margin-top:6px}.wgbar i{flex:1;border-radius:4px;background:color-mix(in srgb,#30d158 40%,transparent)}.wgbar i.td{background:#30d158}
+.wgd{display:flex;gap:5px;font-size:.62rem;color:var(--mu)}.wgd span{flex:1;text-align:center}
+.wgn{display:flex;justify-content:space-between;align-items:center;gap:10px}.wgn>div{min-width:0}.wgpill{flex:none;font-size:.78rem;font-weight:600;color:#ff9f0a;background:color-mix(in srgb,#ff9f0a 14%,transparent);padding:5px 10px;border-radius:99px}
+.wgr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:.5px solid var(--ln);font-size:.92rem}.wgr:first-child{border-top:0;padding-top:0}
+.wgr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wgr small{display:block;color:var(--mu);font-size:.74rem}.wgr b{flex:none;font-weight:600}
+.wgx{position:absolute;top:-7px;left:-7px;width:26px;height:26px;border-radius:50%;border:0;background:#8e8e93;color:#fff;font-size:1.2rem;line-height:1;display:none;cursor:pointer;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.wedit .wgx{display:grid;place-items:center}
+.wedit .wg{animation:jig .32s ease-in-out infinite alternate;touch-action:none}
+.wedit .wg:nth-child(2n){animation-delay:-.16s}
+.wedit .wg.wgdrag{animation:none;z-index:5;opacity:.94;box-shadow:0 18px 40px rgba(0,0,0,.22);transition:none}
+.wgout{transform:scale(.6)!important;opacity:0}
+@keyframes jig{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.wgbar0{display:none;align-items:center;gap:10px;margin-top:12px}.wgbar0.on{display:flex}
+.wgadd,.wgdone{border:0;font:inherit;font-weight:600;border-radius:99px;padding:8px 16px;cursor:pointer}
+.wgadd{background:color-mix(in srgb,var(--tx) 8%,transparent);color:var(--tx)}.wgdone{margin-left:auto;background:var(--ac);color:#fff}
+@media (prefers-reduced-motion:reduce){.wedit .wg{animation:none}}
+/* Ask Shiftly */
+body.aifull #dk,body.aifull #fanb,body.aifull nav{display:none}
+body.aifull #m{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.aim{display:flex;flex-direction:column;gap:10px;padding:6px 0 10px}
+.aib{max-width:84%;padding:10px 14px;border-radius:20px;font-size:.98rem;line-height:1.45;word-wrap:break-word}
+.aiu{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap}
+.aia{align-self:flex-start;background:var(--cb);border-bottom-left-radius:6px}
+.aia p{margin:0 0 6px}.aia p:last-child{margin:0}.aia ul{margin:4px 0 6px;padding-left:20px}.aia li{margin:2px 0}
+.aierr{color:#ff3b30}
+.aity{display:flex;gap:5px;padding:14px 16px}.aity i{width:7px;height:7px;border-radius:50%;background:var(--mu);animation:aity 1s infinite ease-in-out}.aity i:nth-child(2){animation-delay:.15s}.aity i:nth-child(3){animation-delay:.3s}
+@keyframes aity{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.aie,.aiset{text-align:center;padding:24px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.aiset{text-align:left;align-items:stretch}.aiset .aiorb,.aiset h2{align-self:center}.aiset h2{margin:4px 0 0}.aiset ol{margin:0;padding-left:20px;line-height:1.6}
+.aikl{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--mu);margin-top:6px}
+.aiorb{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;color:#fff;background:radial-gradient(circle at 30% 25%,#fff 0,#9ad0ff 22%,#7d5cff 60%,#ff2d78 100%);box-shadow:0 10px 30px rgba(125,92,255,.35);margin-bottom:6px}
+.aisg{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:10px}
+.aichip{border:0;background:var(--cb);color:var(--tx);font:inherit;font-size:.92rem;padding:11px 14px;border-radius:14px;text-align:left;cursor:pointer}
+.aiin{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bgc) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+.aiin textarea{flex:1;resize:none;border:.5px solid var(--ln);background:var(--cb);color:var(--tx);font:inherit;font-size:1rem;border-radius:20px;padding:9px 14px;max-height:120px;outline:0}
+.aisd{width:36px;height:36px;flex:none;border-radius:50%;border:0;background:var(--ac);color:#fff;display:grid;place-items:center;cursor:pointer;margin-bottom:2px}
+.aisd:disabled{opacity:.35}.aisd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ov.busy{display:grid;place-items:center;background:color-mix(in srgb,var(--bgc) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sai{display:flex;align-items:center;gap:10px}
+.repb{display:flex;flex-direction:column;gap:10px;margin-top:6px}.repb>.btn{width:100%;padding:12px}.repb .row>.btn{flex:1}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -500,10 +563,173 @@ function stats(){var S={w:{},m:{},jE:{},h:0,e:0,n:0,tx:0,lg:null,se:0,ms:{}};
  D.expenses.forEach(function(e){var k=e.date.slice(0,7);S.m[k]=S.m[k]||{e:0,h:0,x:0};S.m[k].x+=e.amount;S.tx+=e.amount});return S}
 function row(ic,col,t,sub,val,vc){return h('div',{class:'gr'+(ic?'':' ni')},ic?h('span',{class:'gi',style:'background:'+col},ic):null,h('div',{class:'gt2'},t,sub?h('small',null,sub):null),h('div',{class:'gv',style:vc?'color:'+vc:''},val))}
 function grp(t,rows){return h('section',{class:'rv'},t?h('div',{class:'gh'},t):null,h('div',{class:'gl'},rows))}
+/* ---------- Widget Home, like iPhone widgets ----------
+   Small widgets take half the width, wide ones the full width. Press and hold any widget to edit:
+   they jiggle, drag to reorder, tap − to remove, "Add Widget" brings one back. The layout is kept on this device. */
+var WDEF=[['week','s'],['hours','s'],['next','w'],['spent','s'],['save','s'],['recent','w'],['notes','w'],['ai','s'],['report','s'],['recv','s'],['slip','s'],['month','s']],
+ WDEFAULT=['week','hours','next','spent','save','recent','notes','ai','report'],WEDIT=false;
+function wids(){var a=null;try{a=JSON.parse(localStorage.getItem('wp_wid')||'null')}catch(e){}if(!Array.isArray(a))a=WDEFAULT.slice();return a.filter(function(k){return WDEF.some(function(d){return d[0]==k})})}
+function widSave(a){try{localStorage.setItem('wp_wid',JSON.stringify(a))}catch(e){}}
+function wkDays(){var s=mon(TODAY),o=[];for(var i=0;i<7;i++){var d=dt(s);d.setDate(d.getDate()+i);o.push(ds(d))}return o}
+function wkShifts(){var ws=wkDays(),r={e:0,h:0,n:0,day:{}};ws.forEach(function(d){r.day[d]={e:0,h:0}});
+ D.jobs.forEach(function(j){j.entries.forEach(function(x){if(r.day[x.date]){r.e+=x.earn||0;r.h+=x.hours||0;r.n++;r.day[x.date].e+=x.earn||0;r.day[x.date].h+=x.hours||0}})});return r}
+function wMeta(k){var mo=TODAY.slice(0,7),W={
+ week:{t:'This week',ic:'◷',c:'#0a84ff',go:function(){RD=TODAY;RM=mo;go('rota')}},
+ hours:{t:'Hours this week',ic:'▮',c:'#30d158',go:function(){RD=TODAY;RM=mo;go('rota')}},
+ month:{t:'Shifts this month',ic:'£',c:'#34c759',go:function(){go('jobs')}},
+ spent:{t:'Spent this month',ic:'↑',c:'#ff3b30',go:function(){go('exp')}},
+ recv:{t:'Received this month',ic:'↓',c:'#34c759',go:function(){go('exp')}},
+ save:{t:'Savings',ic:'◎',c:'#ff9f0a',go:function(){go('sav')}},
+ next:{t:'Next shift',ic:'▦',c:'#ff9f0a',go:function(){var n=nextPlan();RD=n?n.date:TODAY;RM=RD.slice(0,7);go('rota')}},
+ recent:{t:'Recent expenses',ic:'↑',c:'#ff9500',go:function(){go('exp')}},
+ notes:{t:'Notes',ic:'✎',c:'#ffcc00',go:function(){NF='all';go('notes')}},
+ slip:{t:'Latest payslip',ic:'▤',c:'#5856d6',go:function(){PY='all';PJ='all';go('pay')}},
+ ai:{t:'Ask Shiftly',ic:'✦',c:'#bf5af2',go:function(){go('ai')}},
+ report:{t:'Monthly report',ic:'▥',c:'#5e5ce6',go:function(){openReport()}}};return W[k]}
+function wBody(k){var mo=TODAY.slice(0,7),b=[];
+ function big(v){return h('div',{class:'wgb'},v)}function sub(v){return h('div',{class:'wgs'},v)}
+ if(k=='week'){var w=wkShifts();b=[big(money(w.e)),sub(hrs(w.h)+' · '+w.n+(w.n==1?' shift':' shifts'))]}
+ else if(k=='hours'){var w2=wkShifts(),ds7=wkDays(),mx=Math.max.apply(null,ds7.map(function(d){return w2.day[d].h}).concat([1]));
+  b=[big(hrs(w2.h)),h('div',{class:'wgbar'},ds7.map(function(d){return h('i',{class:d==TODAY?'td':'',style:'height:'+Math.max(6,w2.day[d].h/mx*100)+'%','aria-hidden':'true'})})),
+   h('div',{class:'wgd'},ds7.map(function(d){return h('span',null,'SMTWTFS'[dt(d).getDay()])}))]}
+ else if(k=='month'){var e=0,hh=0;D.jobs.forEach(function(j){j.entries.forEach(function(x){if(x.date.slice(0,7)==mo){e+=x.earn||0;hh+=x.hours||0}})});b=[big(money(e)),sub(hrs(hh)+' logged in '+ml(mo))]}
+ else if(k=='spent'){var ex=D.expenses.filter(function(x){return x.date.slice(0,7)==mo}),c={};ex.forEach(function(x){c[x.category||'Other']=(c[x.category||'Other']||0)+x.amount});
+  var top=Object.keys(c).sort(function(a,b){return c[b]-c[a]})[0];b=[big(money(sum(ex,'amount'))),sub(top?'Most on '+top:'Nothing spent yet')]}
+ else if(k=='recv'){var cr=(D.credits||[]).filter(function(x){return x.date.slice(0,7)==mo});b=[big(money(sum(cr,'amount'))),sub(cr.length?cr.length+(cr.length==1?' payment':' payments'):'Nothing received yet')]}
+ else if(k=='save'){var sv=(D.savings||[]).slice().sort(function(a,b){return a.date<b.date?1:-1});b=[big(money(sum(sv,'amount'))),sub(sv[0]?'Last added '+fd(sv[0].date):'No savings yet')]}
+ else if(k=='next'){var n=nextPlan();if(!n)b=[sub('No shifts planned. Tap to plan one in the rota.')];else{var dd=Math.round((dt(n.date)-dt(TODAY))/864e5);
+  b=[h('div',{class:'wgn'},h('div',null,h('div',{class:'wgb'},n.job),sub(fd(n.date,1)+' · '+n.start+' – '+n.end+(n.note?' · '+n.note:''))),h('div',{class:'wgpill'},dd==0?'Today':dd==1?'Tomorrow':'In '+dd+' days'))]}}
+ else if(k=='recent'){var rx=D.expenses.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,3);
+  b=rx.length?rx.map(function(x){return h('div',{class:'wgr'},h('span',null,x.desc||x.category,h('small',null,x.category+' · '+dt(x.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))),h('b',null,money(x.amount)))}):[sub('No expenses yet')]}
+ else if(k=='notes'){var ns=liveNotes().slice().sort(function(a,b){return(b.pinned-a.pinned)||(a.updated<b.updated?1:-1)}).slice(0,2);
+  b=ns.length?ns.map(function(n){var T=noteTitle(n.text),r=h('div',{class:'wgr wgnote'},h('span',null,T.t,h('small',null,(n.pinned?'Pinned · ':'')+(n.job||'General'))),h('b',{class:'mu'},'›'));
+   r.addEventListener('click',function(e){if(WEDIT)return;e.stopPropagation();noteOpen(n)});return r}):[sub('No notes yet')]}
+ else if(k=='slip'){var lp=(D.payslips||[]).slice().sort(function(a,b){return a.date<b.date?1:-1})[0];b=lp?[big(lp.job),sub(fd(lp.date)+' · '+D.payslips.length+(D.payslips.length==1?' payslip':' payslips'))]:[sub('None uploaded yet')]}
+ else if(k=='ai'){b=[h('div',{class:'wgb wgai'},'Ask anything'),sub('"How much did I spend on petrol in November?"')]}
+ else if(k=='report'){b=[h('div',{class:'wgb'},ml(mo,1)),sub('Hours, pay, spending and savings as a PDF')]}
+ return b}
+function widgetGrid(){var G=h('div',{class:'wgg'+(WEDIT?' wedit':'')}),bar=h('div',{class:'wgbar0'});
+ function build(){G.innerHTML='';wids().forEach(function(k){var d=WDEF.filter(function(x){return x[0]==k})[0],M=wMeta(k),
+  el=h('div',{class:'wg wg-'+d[1]+' wg-'+k,'data-k':k,role:'button',tabindex:'0','aria-label':M.t},
+   h('div',{class:'wgh'},h('span',{class:'wgi',style:'background:'+M.c,'aria-hidden':'true'},M.ic),h('span',null,M.t)),h('div',{class:'wgc'},wBody(k)));
+  var rm=h('button',{type:'button',class:'wgx','aria-label':'Remove '+M.t},'−');rm.onclick=function(e){e.stopPropagation();widSave(wids().filter(function(x){return x!=k}));el.classList.add('wgout');setTimeout(build,220)};el.append(rm);
+  el.addEventListener('click',function(){if(WEDIT||el.dataset.lp)return;M.go()});
+  el.addEventListener('keydown',function(e){if((e.key=='Enter'||e.key==' ')&&!WEDIT){e.preventDefault();M.go()}});
+  hold(el);G.append(el)});
+  var hid=WDEF.filter(function(d){return wids().indexOf(d[0])<0});
+  bar.innerHTML='';if(WEDIT){var add=h('button',{type:'button',class:'wgadd'},'+ Add Widget'),dn=h('button',{type:'button',class:'wgdone'},'Done');
+   add.onclick=function(){if(!hid.length){toast('All widgets are already on Home');return}openMenu(add,[hid.map(function(d){var M=wMeta(d[0]);return{t:M.t,d:d[1]=='w'?'Wide':'Small',fn:function(){var a=wids();a.push(d[0]);widSave(a);build()}}})])};
+   dn.onclick=function(){setEdit(false)};var rs=h('button',{type:'button',class:'nlink'},'Reset');rs.onclick=function(){widSave(WDEFAULT.slice());build()};bar.append(add,rs,dn)}}
+ function setEdit(on){WEDIT=on;G.classList.toggle('wedit',on);bar.classList.toggle('on',on);build()}
+ /* press and hold to start editing; while editing, drag a widget to move it */
+ function hold(el){var t=null,x0=0,y0=0,drag=null,ox=0,oy=0;
+  el.addEventListener('pointerdown',function(e){if(e.button>0||e.target.closest('.wgx'))return;x0=e.clientX;y0=e.clientY;delete el.dataset.lp;
+   if(WEDIT){drag=el;var r=el.getBoundingClientRect();ox=x0;oy=y0;el.setPointerCapture&&el.setPointerCapture(e.pointerId);el.classList.add('wgdrag');return}
+   t=setTimeout(function(){t=null;el.dataset.lp=1;setEdit(true);if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}},480)});
+  el.addEventListener('pointermove',function(e){if(t&&(Math.abs(e.clientX-x0)>8||Math.abs(e.clientY-y0)>8)){clearTimeout(t);t=null}
+   if(drag!==el)return;e.preventDefault();el.style.transform='translate('+(e.clientX-ox)+'px,'+(e.clientY-oy)+'px) scale(1.04)';
+   el.style.pointerEvents='none';var u=document.elementFromPoint(e.clientX,e.clientY);el.style.pointerEvents='';var tg=u&&u.closest('.wg');
+   if(tg&&tg!==el&&tg.parentNode==G){var ks=[].slice.call(G.children),a=ks.indexOf(el),b=ks.indexOf(tg),r0=el.getBoundingClientRect();
+    G.insertBefore(el,a<b?tg.nextSibling:tg);var r1=el.getBoundingClientRect();ox+=r1.left-r0.left;oy+=r1.top-r0.top;el.style.transform='translate('+(e.clientX-ox)+'px,'+(e.clientY-oy)+'px) scale(1.04)'}});
+  function up(){clearTimeout(t);t=null;if(drag===el){drag=null;el.classList.remove('wgdrag');el.style.transform='';widSave([].map.call(G.children,function(c){return c.dataset.k}))}
+   if(el.dataset.lp)setTimeout(function(){delete el.dataset.lp},350)}
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('contextmenu',function(e){e.preventDefault();if(!WEDIT)setEdit(true)})}
+ build();bar.classList.toggle('on',WEDIT);return h('div',{class:'rv'},bar,G)}
+
+/* ---------- Monthly report: one page per month as a PDF ---------- */
+function openReport(mo0){var opts=[],n=new Date();for(var i=0;i<24;i++){opts.push(ml(ds(new Date(n.getFullYear(),n.getMonth()-i,1)).slice(0,7),1))}
+ var keys={};opts.forEach(function(l,i){keys[l]=ds(new Date(n.getFullYear(),n.getMonth()-i,1)).slice(0,7)});
+ form('Monthly report',[{k:'m',label:'Month',opts:opts,val:mo0?ml(mo0,1):opts[0]},{k:'d',label:'Include',opts:['Summary and every entry','Summary only']}],function(r){makeReport(keys[r.m],r.d=='Summary only')},
+  h('div',{class:'mu'},'Hours, pay, spending, money received and savings for the month, as a PDF to keep or share.'));var bs=document.querySelectorAll('.ov .md .row .btn');if(bs.length)bs[bs.length-1].textContent='Create PDF'}
+function repData(mo){var R={mo:mo,jobs:[],sh:[],ex:[],cr:[],sv:[],sal:[]};
+ D.jobs.forEach(function(j){var e=j.entries.filter(function(x){return x.date.slice(0,7)==mo});e.forEach(function(x){R.sh.push({d:x.date,j:j.name,s:x.start,e:x.end,h:x.hours||0,p:x.earn||0})});
+  var sl=(D.salaries||[]).filter(function(s){return s.month==mo&&s.sheet==j.sheet&&s.type!='holiday'}),hol=(D.salaries||[]).filter(function(s){return s.month==mo&&s.sheet==j.sheet&&s.type=='holiday'});
+  if(e.length||sl.length||hol.length)R.jobs.push({n:j.name,c:e.length,h:sum(e,'hours'),p:sum(e,'earn'),sal:sl.length?sum(sl,'amount'):null,hol:hol.length?sum(hol,'amount'):0})});
+ R.sh.sort(function(a,b){return a.d<b.d?-1:1});
+ R.ex=D.expenses.filter(function(x){return x.date.slice(0,7)==mo}).sort(function(a,b){return a.date<b.date?-1:1});
+ R.cr=(D.credits||[]).filter(function(x){return x.date.slice(0,7)==mo}).sort(function(a,b){return a.date<b.date?-1:1});
+ R.sv=(D.savings||[]).filter(function(x){return x.date.slice(0,7)==mo});
+ R.hours=sum(R.sh,'h');R.shiftPay=sum(R.sh,'p');R.salary=R.jobs.reduce(function(t,j){return t+(j.sal||0)},0);R.hol=R.jobs.reduce(function(t,j){return t+j.hol},0);
+ R.anySal=R.jobs.some(function(j){return j.sal!=null});R.earned=R.jobs.reduce(function(t,j){return t+(j.sal!=null?j.sal:j.p)},0);
+ R.spent=sum(R.ex,'amount');R.recv=sum(R.cr,'amount');R.saved=sum(R.sv,'amount');return R}
+function repHtml(R,short){function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function m(v){return e(money(v))}function d(s){return e(dt(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}
+ function tile(l,v,c){return '<td style="width:25%;padding:6px"><div style="border:1px solid #e5e5ea;border-radius:10px;padding:10px 12px"><div style="font-size:9pt;color:#6e6e73">'+l+'</div><div style="font-size:15pt;font-weight:bold;color:'+(c||'#111')+'">'+v+'</div></div></td>'}
+ function table(head,rows,al){if(!rows.length)return '<p style="color:#8e8e93;font-size:10pt">None this month.</p>';
+  return '<table style="width:100%;border-collapse:collapse;font-size:10pt"><tr>'+head.map(function(x,i){return '<th style="text-align:'+(al[i]||'left')+';color:#6e6e73;font-weight:normal;border-bottom:1px solid #d1d1d6;padding:5px 4px">'+x+'</th>'}).join('')+'</tr>'+
+   rows.map(function(r){return '<tr>'+r.map(function(x,i){return '<td style="text-align:'+(al[i]||'left')+';border-bottom:1px solid #f0f0f2;padding:5px 4px">'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+ function h2(t){return '<h2 style="font-size:12pt;margin:20px 0 6px;color:#111">'+t+'</h2>'}
+ var cats={};R.ex.forEach(function(x){var c=x.category||'Other';cats[c]=(cats[c]||0)+x.amount});var cl=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}),cmx=cl.length?cats[cl[0]]:1;
+ var net=R.earned+R.hol+R.recv-R.spent,o='<html><head><meta charset="utf-8"></head><body style="font-family:Helvetica,Arial,sans-serif;color:#111;margin:28px">';
+ o+='<table style="width:100%"><tr><td><div style="font-size:22pt;font-weight:bold;color:#0a84ff">Shiftly</div><div style="font-size:16pt;font-weight:bold;margin-top:2px">'+e(ml(R.mo,1))+' report</div></td>'+
+  '<td style="text-align:right;color:#6e6e73;font-size:9pt;vertical-align:bottom">Made '+e(fd(TODAY))+'</td></tr></table>';
+ o+='<table style="width:100%;margin-top:14px;border-collapse:separate"><tr>'+tile(R.anySal?'Earned (salaries)':'Earned (shifts)',m(R.earned),'#1f9d4c')+tile('Hours',e(hrs(R.hours)))+tile('Shifts',R.sh.length)+tile('Spent',m(R.spent),'#d70015')+'</tr><tr>'+
+  tile('Received',m(R.recv),'#1f9d4c')+tile('Holiday pay',m(R.hol))+tile('Saved',m(R.saved),'#c76a00')+tile('Left over',m(net),net<0?'#d70015':'#111')+'</tr></table>';
+ o+='<p style="font-size:8.5pt;color:#8e8e93;margin:4px 6px">Left over = earned + holiday pay + received − spent. '+(R.anySal?'Jobs with a salary for this month use the salary; others use their logged shifts.':'No salaries added for this month, so earnings come from logged shifts.')+'</p>';
+ o+=h2('By job')+table(['Job','Shifts','Hours','Shift pay','Salary'],R.jobs.map(function(j){return[e(j.n),j.c,e(hrs(j.h)),m(j.p),j.sal!=null?m(j.sal):'<span style="color:#8e8e93">not added</span>']}),['','right','right','right','right']);
+ o+=h2('Spending by category')+(cl.length?'<table style="width:100%;border-collapse:collapse;font-size:10pt">'+cl.map(function(c){return '<tr><td style="width:30%;padding:4px">'+e(c)+'</td><td style="padding:4px"><div style="background:#ff9500;height:9px;border-radius:5px;width:'+Math.max(2,cats[c]/cmx*100).toFixed(1)+'%"></div></td><td style="width:18%;text-align:right;padding:4px">'+m(cats[c])+'</td></tr>'}).join('')+'</table>':'<p style="color:#8e8e93;font-size:10pt">No spending this month.</p>');
+ if(!short){o+=h2('Shifts')+table(['Date','Job','Start','End','Hours','Pay'],R.sh.map(function(x){return[d(x.d),e(x.j),e(x.s),e(x.e),e(hrs(x.h)),m(x.p)]}),['','','','','right','right']);
+  o+=h2('Expenses')+table(['Date','Description','Category','Amount'],R.ex.map(function(x){return[d(x.date),e(x.desc||''),e(x.category||''),m(x.amount)]}),['','','','right']);
+  if(R.cr.length)o+=h2('Money received')+table(['Date','Description','Category','Amount'],R.cr.map(function(x){return[d(x.date),e(x.desc||''),e(x.category||''),m(x.amount)]}),['','','','right']);
+  if(R.sv.length)o+=h2('Savings added')+table(['Date','Amount','INR'],R.sv.map(function(x){return[d(x.date),m(x.amount),x.inr?'₹'+Math.round(x.inr).toLocaleString('en-IN'):'']}),['','right','right'])}
+ return o+'<p style="margin-top:22px;font-size:8pt;color:#aeaeb2">From your Shiftly sheet. Figures are what you logged in the app, not an official statement.</p></body></html>'}
+function makeReport(mo,short){var R=repData(mo),name='Shiftly '+ml(mo,1)+' report';busy('Making your report');
+ google.script.run.withSuccessHandler(function(b64){busyOff();var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+   var blob=new Blob([u],{type:'application/pdf'}),o=h('div',{class:'ov'}),sv=h('button',{class:'btn'},'Save or share PDF'),vw=h('button',{class:'btn g'},'Open');
+   sv.onclick=function(){saveFile(blob,name+'.pdf')};vw.onclick=function(){var url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(function(){URL.revokeObjectURL(url)},120000)};
+   o.append(h('div',{class:'md'},h('h3',null,'Report ready'),h('p',{class:'mu'},ml(mo,1)+' · '+R.sh.length+(R.sh.length==1?' shift':' shifts')+' · '+money(R.earned)+' earned · '+money(R.spent)+' spent'),
+    h('div',{class:'repb'},sv,h('div',{class:'row',style:'gap:8px'},vw,h('button',{class:'btn g',onclick:function(){o.remove()}},'Close')))));o.onclick=function(e){if(e.target==o)o.remove()};document.body.append(o)})
+  .withFailureHandler(function(e){busyOff();toast(e.message||'Could not make the report',1)}).reportPdf(repHtml(R,short),name)}
+
+/* A full-screen "working on it" card stack for longer server jobs */
+function busy(t){busyOff();var o=h('div',{class:'ov busy',id:'busy'},loader(t));document.body.append(o)}
+function busyOff(){var b=document.getElementById('busy');if(b)b.remove()}
+/* ---------- Ask Shiftly: chat with Gemini about your own data ---------- */
+var AIH=[],AIQ=null,AIR=null,AIBUSY=false;
+try{AIH=JSON.parse(localStorage.getItem('wp_ai')||'[]')||[]}catch(e){AIH=[]}
+function aiSave(){try{localStorage.setItem('wp_ai',JSON.stringify(AIH.slice(-40)))}catch(e){}}
+function aiText(t){var e=function(x){return x.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+ var L=String(t).split('\n'),out='',ul=false;L.forEach(function(l){var b=/^\s*[-*•]\s+/.test(l);if(b&&!ul){out+='<ul>';ul=true}if(!b&&ul){out+='</ul>';ul=false}
+  var x=e(l.replace(/^\s*[-*•]\s+/,'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^#+\s*(.*)$/,'<b>$1</b>');out+=b?'<li>'+x+'</li>':(x.trim()?'<p>'+x+'</p>':'')});
+ if(ul)out+='</ul>';return out}
+function aiPage(){var m=$('#m'),back=h('button',{type:'button',class:'nlink'},nic('back','nbk'),'Back');back.onclick=function(){if(hs()&&hs().d)history.back();else go('home')};
+ var mb=h('button',{type:'button',class:'dots','aria-label':'More options'});mb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>';
+ mb.onclick=function(){openMenu(mb,[[{t:'New Chat',ic:'plus',fn:function(){AIH=[];aiSave();render()}}],[{t:'Change Gemini Key',ic:'lock',fn:aiKeyForm},{t:'Remove Gemini Key',ic:'bin',red:1,fn:function(){if(confirm('Remove your Gemini key from Shiftly?'))google.script.run.withSuccessHandler(function(){AIR=false;render()}).withFailureHandler(function(e){toast(e.message,1)}).setAiKey('')}}]])};
+ m.append(h('div',{class:'nbar nsc aibar'},back,h('div',{class:'nbt',style:'opacity:1'},'Ask Shiftly'),mb));
+ if(AIR===null){m.append(h('div',{style:'padding:40px 0'},loader('Checking your assistant')));google.script.run.withSuccessHandler(function(s){AIR=!!(s&&s.ready);if(V=='ai')render()}).withFailureHandler(function(){AIR=false;if(V=='ai')render()}).aiStatus();return}
+ if(!AIR){m.append(aiSetup());return}
+ var list=h('div',{class:'aim',role:'log','aria-live':'polite'});
+ if(!AIH.length)list.append(h('div',{class:'aie'},h('div',{class:'aiorb','aria-hidden':'true'},'✦'),h('b',null,'Ask about your shifts and money'),h('p',{class:'mu'},'Answers come from your Shiftly data. It can read, not change anything.'),
+  h('div',{class:'aisg'},['How much did I earn last month?','What did I spend on petrol this month?','How many hours did I work this week?','When is my next shift?','Which job pays me more per hour?'].map(function(q){var b=h('button',{type:'button',class:'aichip'},q);b.onclick=function(){aiAsk(q)};return b}))));
+ AIH.forEach(function(x){var b=h('div',{class:'aib '+(x.r=='a'?'aia':'aiu')+(x.err?' aierr':'')});if(x.r=='a')b.innerHTML=aiText(x.t);else b.textContent=x.t;list.append(b)});
+ if(AIBUSY)list.append(h('div',{class:'aib aia aity','aria-label':'Thinking'},h('i'),h('i'),h('i')));
+ m.append(list);
+ var ta=h('textarea',{rows:1,placeholder:'Ask anything about your data','aria-label':'Your question',enterkeyhint:'send'}),sd=h('button',{type:'button',class:'aisd','aria-label':'Send'});
+ sd.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+ if(AIQ){ta.value=AIQ;AIQ=null}
+ function grow(){ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px';sd.disabled=!ta.value.trim()||AIBUSY}
+ ta.addEventListener('input',grow);ta.addEventListener('keydown',function(e){if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();if(ta.value.trim())aiAsk(ta.value)}});
+ sd.onclick=function(){if(ta.value.trim())aiAsk(ta.value)};
+ fixl().append(h('div',{class:'aiin'},ta,sd));setTimeout(function(){grow();scrollTo(0,document.body.scrollHeight)},0)}
+function aiAsk(q){q=String(q).trim();if(!q||AIBUSY)return;var hist=AIH.filter(function(x){return!x.err}).slice(-12);AIH.push({r:'u',t:q});AIBUSY=true;aiSave();render();
+ google.script.run.withSuccessHandler(function(a){AIBUSY=false;AIH.push({r:'a',t:a});aiSave();if(V=='ai')render()})
+  .withFailureHandler(function(e){AIBUSY=false;AIH.push({r:'a',t:e&&e.message||'Something went wrong. Try again.',err:1});aiSave();if(V=='ai')render()}).askAI(q,hist)}
+function aiSetup(){var inp=h('input',{type:'password',placeholder:'Paste your key here',autocomplete:'off','aria-label':'Gemini API key'}),sv=h('button',{class:'btn',type:'button'},'Save key'),
+ lk=h('a',{href:'https://aistudio.google.com/apikey',target:'_blank',rel:'noopener',class:'nlink',style:'display:inline-flex'},'Open Google AI Studio ↗');
+ sv.onclick=function(){var k=inp.value.trim();if(!k){toast('Paste your key first',1);return}busy('Checking your key');
+  google.script.run.withSuccessHandler(function(s){busyOff();AIR=!!(s&&s.ready);toast('Gemini is ready');render()}).withFailureHandler(function(e){busyOff();toast(e.message||'That key didn\'t work',1)}).setAiKey(k)};
+ return h('div',{class:'aiset'},h('div',{class:'aiorb','aria-hidden':'true'},'✦'),h('h2',null,'Set up Ask Shiftly'),h('p',{class:'mu'},'Ask Shiftly uses Google Gemini. It needs a free key from your Google account; it\'s stored in your Apps Script settings, not in the app.'),
+  h('ol',null,h('li',null,'Open Google AI Studio and sign in with Google.'),h('li',null,'Tap "Create API key" and copy it.'),h('li',null,'Paste it below and tap Save key.')),lk,
+  h('label',{class:'aikl'},'Gemini API key',inp),sv,
+  h('p',{class:'mu',style:'font-size:.78rem'},'Each question sends a text summary of your Shiftly data (shifts, pay, expenses, savings, rota and notes from the last 18 months) to Google. On Gemini\'s free tier Google may use what\'s sent to improve its products.'))}
+function aiKeyForm(){AIR=false;render()}
+
 function home(){var m=$('#m'),A=salAgg(),SV=sum(D.savings||[],'amount'),now=TODAY.slice(0,7),R=h('div',{class:'ios'});
  R.append(h('h1',{class:'lt'},h('span',{id:'gr'},greet())),h('p',{class:'ld'},dt(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})));
  R.append(walletStack(A,SV,HM&&HM<=now?HM:now));
  var cb0=clockBanner();if(cb0)R.append(cb0);
+ R.append(widgetGrid());
  if(HV=='month')homeMonth(R,A,HM&&HM<=now?HM:now);else if(HV=='ongoing')homeOngoing(R,A);else homeAll(R,A,SV);
  m.append(R);fab('Add',quickAdd,1)}
 /* Home switcher: a stack of cards like Apple Wallet, in the login page's colours. The card you pick slides to the front;
@@ -548,13 +774,13 @@ function homeAll(R,A,SV){var net=A.e-A.x,rate=A.e>0?Math.max(0,Math.min(100,net/
  if(bw||A.n)R.append(grp('Highlights',[row('★','#ff9500','Best week',bw?wl(bw[0])+' · from your shifts':'No shifts logged yet',N(bw?bw[1]:0,'m')),row('★','#ff9500','Best month',bm?ml(bm[0],1):'No salaries yet',N(bm?bm[1]:0,'m')),
   row('◷','#007aff','Most hours in a month',bh&&bh[1]?ml(bh[0],1):'Add hours to your salaries',N(bh?bh[1]:0,'h')),row('£','#30b0c7','Average per week','Across all your salary months',N(days?A.e/(days/7):0,'m')),row('£','#30b0c7','Average per hour','Salaries that have hours',N(A.h?A.eh/A.h:0,'r'))]));
  R.append(catGrp(D.expenses,'Spending by category'));
- var nx=nextPlan();R.append(grp('Coming up',[ck(row('▦','#ff9f0a',nx?nx.job+' · '+fd(nx.date,1):'No shifts planned',nx?nx.start+' – '+nx.end+(nx.note?' · '+nx.note:''):'Plan your shifts in the rota','›'),function(){RD=nx?nx.date:TODAY;RM=RD.slice(0,7);go('rota')})]));
+ if(0){var nx=nextPlan();R.append(grp('Coming up',[ck(row('▦','#ff9f0a',nx?nx.job+' · '+fd(nx.date,1):'No shifts planned',nx?nx.start+' – '+nx.end+(nx.note?' · '+nx.note:''):'Plan your shifts in the rota','›'),function(){RD=nx?nx.date:TODAY;RM=RD.slice(0,7);go('rota')})]));
  var lp=(D.payslips||[]).slice().sort(function(a,b){return a.date<b.date?1:-1})[0];
- R.append(grp('Payslips',[ck(row('▤','#5856d6','Payslips',lp?D.payslips.length+(D.payslips.length==1?' payslip':' payslips')+' · latest '+fd(lp.date):'None uploaded yet','›'),function(){PY='all';PJ='all';go('pay')})]));
- var ev=[];D.jobs.forEach(function(j){j.entries.forEach(function(e){ev.push({d:e.date,t:j.name+' shift',s:hrs(e.hours),v:'+'+money(e.earn),c:'var(--gr)',i:'◷',g:'#007aff'})})});
+ R.append(grp('Payslips',[ck(row('▤','#5856d6','Payslips',lp?D.payslips.length+(D.payslips.length==1?' payslip':' payslips')+' · latest '+fd(lp.date):'None uploaded yet','›'),function(){PY='all';PJ='all';go('pay')})]))}
+ if(0){var ev=[];D.jobs.forEach(function(j){j.entries.forEach(function(e){ev.push({d:e.date,t:j.name+' shift',s:hrs(e.hours),v:'+'+money(e.earn),c:'var(--gr)',i:'◷',g:'#007aff'})})});
  D.expenses.forEach(function(e){ev.push({d:e.date,t:e.desc||e.category,s:e.category,v:'-'+money(e.amount),c:'',i:'↓',g:'#ff9500'})});
  ev.sort(function(a,b){return a.d<b.d?1:-1});ev=ev.slice(0,6);
- if(ev.length)R.append(grp('Recent activity',ev.map(function(e){return row(e.i,e.g,e.t,e.s+' · '+dt(e.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),e.v,e.c)})))}
+ if(ev.length)R.append(grp('Recent activity',ev.map(function(e){return row(e.i,e.g,e.t,e.s+' · '+dt(e.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),e.v,e.c)})))}}
 /* Spending by category from the expenses you log (top 5) */
 function catGrp(exs,title){var cats={};exs.forEach(function(e){var c=e.category||'Uncategorised';cats[c]=(cats[c]||0)+e.amount});
  var cl=Object.keys(cats).map(function(k){return[k,cats[k]]}).filter(function(c){return c[1]>0}).sort(function(a,b){return b[1]-a[1]}).slice(0,5);
@@ -1532,13 +1758,15 @@ function openSearch(){var o=h('div',{class:'ov srch',role:'dialog','aria-label':
    if(more.length){G.push({t:'Inside payslip PDFs',items:more});paint(G,s,1)}}).withFailureHandler(function(){}).searchPayslips(s)},450)}
  function paint(G,s){res.textContent='';
   if(!s){res.append(h('div',{class:'shint'},h('b',null,'Search everything in Shiftly'),h('p',{class:'mu'},'Shifts, planned shifts, expenses, recurring payments, salaries, payslips (including the text inside the PDFs), savings and notes. Try "Tesco", "November", "Co-op" or "600".')));return}
+  var ask=h('div',{class:'gl',style:'margin-bottom:14px'},h('div',{class:'gr ck sai',role:'button',tabindex:'0'},h('span',{class:'gi',style:'background:linear-gradient(135deg,#0a84ff,#bf5af2,#ff2d78)'},'✦'),h('div',{class:'gt2'},'Ask Shiftly',h('small',null,'"'+s+'"')),h('div',{class:'gv'},'›')));
+  ask.firstChild.onclick=function(){o.remove();AIQ=s;go('ai')};res.append(ask);
   if(!G.length){res.append(h('p',{class:'empty'},'No results for "'+s+'"'+(s.length>=3?'. Still checking your payslip PDFs...':'')));return}
   G.forEach(function(g){var lim=open[g.t]?g.items.length:5;res.append(h('div',{class:'gh'},g.t+' ('+g.items.length+')'),h('div',{class:'gl'},g.items.slice(0,lim).map(function(x){
    return ck(h('div',{class:'gr'},h('span',{class:'gi',style:'background:'+x.c},x.i),h('div',{class:'gt2'},x.t,x.s?h('small',null,x.s):null),x.v?h('div',{class:'gv'},x.v):null),function(){close();x.fn()})}),
    g.items.length>lim?ck(h('div',{class:'gr smore'},h('div',{class:'gt2'},'Show all '+g.items.length)),function(){open[g.t]=1;paint(G,s)}):null))})}
  run()}
 
-var PG=false;
+var PG=false,PGD='tab',SWB=0;var ROOTS=['home','jobs','exp','sav','notes'];
 function fmtN(v,f){return f=='inr'?inr(v):f=='m'?money(v):f=='h'?hrs(v):f=='p'?Math.round(v)+'%':f=='r'?money(v)+'/h':String(Math.round(v))}
 function animOne(e){var to=+e.dataset.n,f=e.dataset.f,t0=null;if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=fmtN(to,f);return}
  function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200),k=1-Math.pow(1-p,3);e.textContent=fmtN(to*k,f);if(p<1)requestAnimationFrame(step);else e.textContent=fmtN(to,f)}requestAnimationFrame(step)}
@@ -1554,6 +1782,8 @@ function anim(nav){var m=$('#m'),fl=$('#fixl');if(nav===false){m.classList.add('
 /* Navigation history: phone back gestures and back buttons move between pages */
 function hs(){return history.state&&history.state.sh?history.state:null}
 function go(v,pop,y){if(V=='note'&&v!='note')noteFlush();if(!pop&&v!==V){try{history.replaceState({sh:1,v:V,d:(hs()||{d:0}).d,y:scrollY},'');history.pushState({sh:1,v:v,d:(hs()||{d:0}).d+1,y:0},'')}catch(e){}}
+ if(SWB){var mm=$('#m');mm.style.transition='none';mm.style.transform='';mm.style.opacity='';mm.classList.remove('swd')}
+ PGD=SWB?'none':pop?'back':(ROOTS.indexOf(v)>=0&&tabOf(v)!=tabOf(V))||v==V?'tab':(ROOTS.indexOf(v)>=0?'back':'fwd');SWB=0;
  V=v;PG=true;closeMenu();render();scrollTo(0,y||0)}
 try{if(!hs())history.replaceState({sh:1,v:V,d:0,y:0},'')}catch(e){}
 addEventListener('popstate',function(e){var st=e.state&&e.state.sh?e.state:{v:'home',y:0};
@@ -1563,15 +1793,15 @@ addEventListener('popstate',function(e){var st=e.state&&e.state.sh?e.state:{v:'h
 (function(){var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
  if(!ios||!(navigator.standalone||matchMedia('(display-mode: standalone)').matches))return;
  var E=28,x0=0,y0=0,t0=0,dir=0,st=0,dx=0,m=null;
- function reset(){if(m){m.style.transition='';m.style.transform='';m.style.opacity=''}st=0;dir=0}
+ function reset(){if(m){m.style.transition='';m.style.transform='';m.style.opacity='';m.classList.remove('swd')}st=0;dir=0}
  document.addEventListener('touchstart',function(e){reset();if(e.touches.length!=1||MENU||document.querySelector('.ov,.gp,.pv,.wpl'))return;var h0=hs();if(!h0||!h0.d)return;
-  var t=e.touches[0];dir=t.clientX<E?1:t.clientX>innerWidth-E?-1:0;if(!dir)return;x0=t.clientX;y0=t.clientY;t0=Date.now();st=1;m=$('#m')},{passive:true});
+  var t=e.touches[0];dir=t.clientX<E?1:0;if(!dir)return;x0=t.clientX;y0=t.clientY;t0=Date.now();st=1;m=$('#m')},{passive:true});
  document.addEventListener('touchmove',function(e){if(!st)return;var t=e.touches[0];dx=(t.clientX-x0)*dir;var dy=Math.abs(t.clientY-y0);
   if(st==1){if(dy>12&&dy>dx){st=0;return}if(dx>8)st=2;else return}
-  e.preventDefault();var d=Math.max(0,dx);m.style.transform='translateX('+(d*dir)+'px)';m.style.opacity=String(1-Math.min(.35,d/innerWidth*.6))},{passive:false});
+  e.preventDefault();var d=Math.max(0,dx);m.classList.add('swd');m.style.transform='translateX('+(d*dir)+'px)';m.style.opacity=String(1-Math.min(.25,d/innerWidth*.4))},{passive:false});
  function end(){if(st!=2){reset();return}var v=dx/Math.max(1,Date.now()-t0);
   if(dx>innerWidth*.28||v>.5){m.style.transition='transform .18s ease-out,opacity .18s';m.style.transform='translateX('+(innerWidth*dir)+'px)';m.style.opacity='0';
-   setTimeout(function(){reset();history.back()},170)}
+   setTimeout(function(){SWB=1;st=0;dir=0;history.back()},170)}
   else{m.style.transition='transform .25s cubic-bezier(.3,1.3,.5,1),opacity .25s';m.style.transform='';m.style.opacity='';setTimeout(reset,260)}}
  document.addEventListener('touchend',end);document.addEventListener('touchcancel',function(){reset()});})();
 function brandTitles(m){m.querySelectorAll('h1:not(.lt)').forEach(function(t){[].slice.call(t.childNodes).forEach(function(n){if(n.nodeType==3&&n.textContent.trim()){var sp=h('span',{class:'bt'},n.textContent);t.replaceChild(sp,n);
@@ -1586,11 +1816,11 @@ function logoColor(src,cb){function fit(v){if(!v)return null;var l=TH=='dark'?Ma
 function fixl(){var f=$('#fixl');if(!f){f=h('div',{id:'fixl'});document.body.append(f)}return f}
 function tabOf(v){return v.indexOf('job:')==0||v=='sal'||v=='pay'||v=='rota'?'jobs':v=='fx'?'sav':v=='rec'||v=='cats'?'exp':v=='note'||v=='nfold'?'notes':v}
 addEventListener('scroll',function(){var b=document.querySelector('.nbar');if(b)b.classList.toggle('nsc',scrollY>40)},{passive:true});
-function render(){if(!D)return;closeFan();if(CAL)try{CAL.refresh()}catch(e){}if(V=='dash'){V='home';HV='month'}SWO=null;document.body.classList.toggle('nh',V!='home');document.body.classList.toggle('noted',V=='note');document.body.classList.toggle('nfull',V=='notes');
+function render(){if(!D)return;closeFan();if(CAL)try{CAL.refresh()}catch(e){}if(V=='dash'){V='home';HV='month'}SWO=null;document.body.classList.toggle('nh',V!='home');document.body.classList.toggle('noted',V=='note');document.body.classList.toggle('nfull',V=='notes');document.body.classList.toggle('aifull',V=='ai');
  if(!NDR){NDR=1;try{var dr=JSON.parse(localStorage.getItem('wp_nd')||'null');if(dr&&V!='note'){NE=dr;noteFlush()}}catch(e){}}if(!D.savings)D.savings=[];if(!D.payslips)D.payslips=[];var m=$('#m');m.textContent='';fixl().textContent='';document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.className=b.dataset.v==tabOf(V)?'on':''});tabSel();
- if(V=='home')home();else if(V=='exp')expPage();else if(V=='pay')payPage();else if(V=='sav')savPage();else if(V=='fx')fxPage();else if(V=='jobs')jobsPage();else if(V=='sal')salPage();else if(V=='notes')notesPage();else if(V=='rec')recPage();else if(V=='nfold')nfoldPage();else if(V=='cats')catsPage();else if(V=='rota')rotaPage();else if(V=='note')notePage();else jobPage(V.slice(4));brandTitles(m);
+ if(V=='home')home();else if(V=='exp')expPage();else if(V=='pay')payPage();else if(V=='sav')savPage();else if(V=='fx')fxPage();else if(V=='jobs')jobsPage();else if(V=='sal')salPage();else if(V=='notes')notesPage();else if(V=='rec')recPage();else if(V=='nfold')nfoldPage();else if(V=='ai')aiPage();else if(V=='cats')catsPage();else if(V=='rota')rotaPage();else if(V=='note')notePage();else jobPage(V.slice(4));brandTitles(m);
  var nav=PG||FIRSTR;FIRSTR=0;
- if(PG){PG=false;m.classList.remove('pg');void m.offsetWidth;m.classList.add('pg');setTimeout(function(){m.classList.remove('pg')},1100)}[].slice.call($('#m').childNodes).forEach(function(n){if(n.nodeType==3&&n.textContent=='null')n.remove()});   // empty sections are passed as null
+ if(PG){PG=false;m.classList.remove('pg','pgf','pgb');if(PGD!='none'){void m.offsetWidth;var pc=PGD=='fwd'?'pgf':PGD=='back'?'pgb':'pg';m.classList.add(pc);setTimeout(function(){m.classList.remove(pc)},1100)}}[].slice.call($('#m').childNodes).forEach(function(n){if(n.nodeType==3&&n.textContent=='null')n.remove()});   // empty sections are passed as null
  anim(!!nav);recAuto()}
 document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.onclick=function(){NFROM=0;go(b.dataset.v)}});
 /* Tab bar in the iOS 26 "Liquid Glass" style (like the App Store / Apple Store apps).
@@ -1654,6 +1884,19 @@ window.skinRow=function(){var cur=document.documentElement.dataset.skin||'classi
   b.onclick=function(){try{localStorage.setItem('wp_skin',k[0])}catch(e){}applySkin(k[0]);bs.forEach(function(x){x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',String(x==b))})};return b});
  return h('div',{class:'skr'},h('span',null,'Theme'),h('div',{class:'skg'},bs))};$('#cq').onclick=function(){this.blur();if(D)openCal()};
 /* Dark mode switch, shown in the profile panel (tap your photo) */
+/* Accent colour: picked in the profile panel, on top of any theme. Each colour has an iOS light and dark shade */
+var ACCS=[['','Theme',''],['blue','Blue','#007aff','#0a84ff'],['indigo','Indigo','#5856d6','#5e5ce6'],['purple','Purple','#af52de','#bf5af2'],['pink','Pink','#ff2d55','#ff375f'],['red','Red','#ff3b30','#ff453a'],['orange','Orange','#ff9500','#ff9f0a'],['green','Green','#34c759','#30d158'],['teal','Teal','#30b0c7','#40c8e0'],['graphite','Graphite','#8e8e93','#98989d']];
+function applyAcc(k){var a=ACCS.filter(function(x){return x[0]==k})[0],el=document.getElementById('accst');if(!a||!a[0]){if(el)el.remove();return}
+ if(!el){el=document.createElement('style');el.id='accst';document.head.append(el)}
+ el.textContent='html,html[data-skin]{--ac:'+a[2]+'!important}html[data-theme=dark],html[data-skin][data-theme=dark]{--ac:'+a[3]+'!important}'+
+  '#dk button.on,.fi.on{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#bf5af2))!important}.fab,.nfab.fab{background:var(--ac)!important}'}
+try{applyAcc(localStorage.getItem('wp_acc')||'')}catch(e){}
+window.accRow=function(){var cur='';try{cur=localStorage.getItem('wp_acc')||''}catch(e){}
+ var bs=ACCS.map(function(a){var b=h('button',{type:'button',class:'acb'+(a[0]==cur?' on':''),'aria-label':a[1],'aria-pressed':String(a[0]==cur),title:a[1]});
+  b.style.background=a[0]?a[2]:'conic-gradient(#0a84ff,#bf5af2,#ff2d78,#ff9f0a,#30d158,#0a84ff)';
+  b.onclick=function(){try{localStorage.setItem('wp_acc',a[0])}catch(e){}applyAcc(a[0]);bs.forEach(function(x){x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',String(x==b))});nm.textContent=a[0]?a[1]:'From theme'};return b});
+ var nm=h('small',{class:'mu'},cur?(ACCS.filter(function(x){return x[0]==cur})[0]||[0,''])[1]:'From theme');
+ return h('div',{class:'acr'},h('div',{class:'acn'},h('span',null,'Accent colour'),nm),h('div',{class:'acg'},bs))};
 window.themeRow=function(){var cb=h('input',{type:'checkbox',class:'tgl',role:'switch','aria-label':'Dark mode'});cb.checked=TH=='dark';
  cb.onchange=function(){TH=cb.checked?'dark':'light';try{localStorage.setItem('th',TH)}catch(e){}applyTh()};return h('label',{class:'thr'},h('span',null,'Dark mode'),cb)};
 google.script.run.withSuccessHandler(function(d){D=d;render()}).withFailureHandler(function(e){$('#m').textContent='Could not load: '+e.message}).getData();
