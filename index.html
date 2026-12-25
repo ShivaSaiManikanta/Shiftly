@@ -759,7 +759,7 @@ function wBody(k){var mo=TODAY.slice(0,7),b=[];
  else if(k=='save'){var sv=(D.savings||[]).slice().sort(function(a,b){return a.date<b.date?1:-1});b=[big(money(sum(sv,'amount'))),sub(sv[0]?'Last added '+fd(sv[0].date):'No savings yet')]}
  else if(k=='payday'){var ps=D.jobs.map(payInfo).filter(Boolean).sort(function(a,b){return a.days-b.days});
   b=ps.length?ps.map(function(i){return h('div',{class:'pdr'},h('div',{class:'pdt'},h('b',null,i.j.name+' · '+dt(i.next).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})),h('span',{class:'pdw'+(i.days==0?' now':'')},i.when)),
-   h('div',{class:'pdb'},h('i',{style:'width:'+i.pct+'%'})),h('div',{class:'pds'},h('span',null,money(i.earn)+' logged since last payday'),h('span',null,hrs(i.hours))))}):[h('div',{class:'wgs'},'Tap to set when each job pays you, and see the days left and what you\'ve earned since.')]}
+   h('div',{class:'pdb'},h('i',{style:'width:'+i.pct+'%'})),h('div',{class:'pds'},h('span',null,i.range+' · '+i.shifts+(i.shifts==1?' shift':' shifts')+' · '+hrs(i.hours)),h('span',null,money(i.earn))))}):[h('div',{class:'wgs'},'Tap to add your pay dates, and see the days left and the hours counted towards each payday.')]}
  else if(k=='next'){var n=nextPlan();if(!n)b=[sub('No shifts planned. Tap to plan one in the rota.')];else{var dd=Math.round((dt(n.date)-dt(TODAY))/864e5);
   b=[h('div',{class:'wgn'},h('div',null,h('div',{class:'wgb'},n.job),sub(fd(n.date,1)+' · '+n.start+' – '+n.end+(n.note?' · '+n.note:''))),h('div',{class:'wgpill'},dd==0?'Today':dd==1?'Tomorrow':'In '+dd+' days'))]}}
  else if(k=='recent'){var rx=D.expenses.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,3);
@@ -985,70 +985,32 @@ var PFREQ=[['weekly','Every week'],['fortnightly','Every 2 weeks'],['4weekly','E
 function pdAdj(d,c){if(c.wk&&c.f=='monthly-date'){var g=d.getDay();if(g==6)d.setDate(d.getDate()-1);else if(g==0)d.setDate(d.getDate()-2)}return d}
 function pdMonth(c,y,m){var last=new Date(y,m+1,0);if(c.f=='monthly-date'){var dd=dt(c.a).getDate();return pdAdj(new Date(y,m,Math.min(dd,last.getDate())),c)}
  var d=new Date(last);if(c.f=='monthly-lastfri'){while(d.getDay()!=5)d.setDate(d.getDate()-1)}else{while(d.getDay()==0||d.getDay()==6)d.setDate(d.getDate()-1)}return d}
-function payInfo(j){var c=PAYD[j.sheet],r=payNext(c);if(!r)return null;var days=Math.round((r.n-dt(TODAY))/864e5),pd=ds(r.p),
- e=j.entries.filter(function(x){return x.date>pd&&x.date<=TODAY}),span=Math.max(1,Math.round((r.n-r.p)/864e5));
- return{j:j,next:ds(r.n),prev:pd,days:days,earn:sum(e,'earn'),hours:sum(e,'hours'),pct:Math.max(0,Math.min(100,(span-days)/span*100)),when:days==0?'Today':days==1?'Tomorrow':'In '+days+' days'}}
-/* next payday on or after today, and the one before it */
-function payNext(c){var t=dt(TODAY);if(!c)return null;
- if(c.f=='list'){var ds=(c.dates||[]).slice().sort(),n=ds.filter(function(d){return d>=TODAY})[0];if(!n)return null;var p=ds.filter(function(d){return d<n}).pop();
-  var nn=dt(n),pp=p?dt(p):new Date(nn.getFullYear(),nn.getMonth()-1,nn.getDate());return{n:nn,p:pp}}
- if(c.f.indexOf('monthly')==0){var y=t.getFullYear(),m=t.getMonth(),n2=pdMonth(c,y,m);if(n2<t)n2=pdMonth(c,y,m+1);var p2=pdMonth(c,n2.getFullYear(),n2.getMonth()-1);return{n:n2,p:p2}}
- var step=c.f=='weekly'?7:c.f=='fortnightly'?14:28,a=dt(c.a),k=Math.ceil((t-a)/864e5/step),n3=new Date(a);n3.setDate(a.getDate()+k*step);if(n3<t)n3.setDate(n3.getDate()+step);
- var p3=new Date(n3);p3.setDate(n3.getDate()-step);return{n:n3,p:p3}}
-/* Dates out of text: 24/01/2027, 24-01-27, 24 January 2027, 24 Jan 2027, January 24, 2027, 2027-01-24 */
-var MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,sept:8,oct:9,nov:10,dec:11};
-function datesIn(t){var out=[],ok=function(y,m,d){if(y<100)y+=2000;var x=new Date(y,m,d);if(x.getMonth()!=m||y<2020||y>2035)return;out.push(ds(x))};var r;
- var a=/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})\b/g;while((r=a.exec(t)))ok(+r[3],+r[2]-1,+r[1]);
- var b=/\b(20\d{2})-(\d{2})-(\d{2})\b/g;while((r=b.exec(t)))ok(+r[1],+r[2]-1,+r[3]);
- var c=/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?,?\s+(\d{2,4})\b/gi;while((r=c.exec(t)))ok(+r[3],MON[r[2].toLowerCase()],+r[1]);
- var e=/\b(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/gi;while((r=e.exec(t)))ok(+r[3],MON[r[1].toLowerCase()],+r[2]);
- return out.filter(function(d,i){return out.indexOf(d)==i}).sort()}
-/* Work out the pay pattern from the dates of a job's payslips */
-function payFromSlips(j){var L=(D.payslips||[]).filter(function(p){return p.job==j.name&&p.date}).map(function(p){return p.date}).sort();L=L.filter(function(d,i){return L.indexOf(d)==i});
- if(L.length<2)return null;var g=[];for(var i=1;i<L.length;i++)g.push(Math.round((dt(L[i])-dt(L[i-1]))/864e5));g.sort(function(a,b){return a-b});var md=g[Math.floor(g.length/2)],last=L[L.length-1];
- if(md>=6&&md<=8)return{f:'weekly',a:last,n:L.length};if(md>=13&&md<=15)return{f:'fortnightly',a:last,n:L.length};
- var allFri=L.every(function(d){var x=dt(d),l=new Date(x.getFullYear(),x.getMonth()+1,0);while(l.getDay()!=5)l.setDate(l.getDate()-1);return ds(l)==d});
- if(md>=27&&md<=32){var sameDay=g.every(function(x){return x==28})?'4weekly':allFri?'monthly-lastfri':'monthly-date';return{f:sameDay,a:last,wk:true,n:L.length}}
- return null}
-function paydayForm(j){var c=PAYD[j.sheet]||{f:'monthly-date',a:'',wk:true},mode=c.f=='list'?'list':'rep',dates=(c.dates||[]).slice(),src=c.src||'',o=h('div',{class:'ov'}),md=h('div',{class:'md pdm'});
- function sel(opts,v){var s=h('select',null,opts.map(function(x){var e=h('option',{value:x[0]},x[1]);if(x[0]==v)e.selected=true;return e}));return s}
- var seg=h('div',{class:'seg',role:'tablist'}),sA=h('button',{type:'button',role:'tab'},'Repeats'),sB=h('button',{type:'button',role:'tab'},'Exact dates');seg.append(sA,sB);
- var fq=sel(PFREQ.filter(function(x){return x[0]!='list'}),c.f=='list'?'monthly-date':c.f),an=h('input',{type:'date',value:c.a||TODAY}),wk=sel([['1','Paid the Friday before'],['0','Paid on the day']],c.wk===false?'0':'1'),
-  la=h('label',null,'One of your paydays (a recent or upcoming one)',an),lw=h('label',null,'If a monthly payday falls on a weekend',wk);
- var rep=h('div',{class:'pdg'},h('label',null,'How often are you paid?',fq),la,lw),
-  chips=h('div',{class:'pdc'}),nd=h('input',{type:'date','aria-label':'Add a payday'}),add=h('button',{type:'button',class:'btn g'},'Add'),info=h('div',{class:'mu pdi'});
- add.onclick=function(){if(!nd.value)return;if(dates.indexOf(nd.value)<0)dates.push(nd.value);nd.value='';src=src||'Typed in';draw()};
- var bF=h('button',{type:'button',class:'pdx'},h('b',null,'Find online'),h('small',null,'Search for '+j.name+'\'s published pay dates')),
-  bS=h('button',{type:'button',class:'pdx'},h('b',null,'From my payslips'),h('small',null,'Work out the pattern from your uploaded payslips')),
-  fi=h('input',{type:'file',accept:'application/pdf',style:'display:none'}),bP=h('button',{type:'button',class:'pdx'},h('b',null,'From a pay calendar PDF'),h('small',null,'Pick the pay dates PDF from your staff website'));
- var list=h('div',{class:'pdg'},h('div',{class:'row',style:'gap:8px'},nd,add),chips,info);
- function draw(){sA.classList.toggle('on',mode=='rep');sB.classList.toggle('on',mode=='list');sA.setAttribute('aria-selected',String(mode=='rep'));sB.setAttribute('aria-selected',String(mode=='list'));
-  rep.style.display=mode=='rep'?'':'none';list.style.display=mode=='list'?'':'none';var mo=fq.value.indexOf('monthly-last')==0;la.style.display=mo?'none':'';lw.style.display=fq.value=='monthly-date'?'':'none';
-  dates.sort();chips.innerHTML='';var fut=dates.filter(function(d){return d>=TODAY});
+/* Paydays: you type the pay dates. Hours and shifts for a payday count from the 28th (or the 1st, your choice)
+   before that payday, up to the payday itself. */
+function pdStart(n,from){var s=new Date(n.getFullYear(),n.getMonth(),from);if(s>n)s=new Date(n.getFullYear(),n.getMonth()-1,from);return s}
+function payNext(c){if(!c)return null;var t=dt(TODAY);
+ if(c.f=='list'){var L=(c.dates||[]).slice().sort(),n=L.filter(function(d){return d>=TODAY})[0];if(!n)return null;return{n:dt(n)}}
+ if(c.f.indexOf('monthly')==0){var y=t.getFullYear(),m=t.getMonth(),n2=pdMonth(c,y,m);if(n2<t)n2=pdMonth(c,y,m+1);return{n:n2}}
+ var step=c.f=='weekly'?7:c.f=='fortnightly'?14:28,a=dt(c.a),k=Math.ceil((t-a)/864e5/step),n3=new Date(a);n3.setDate(a.getDate()+k*step);if(n3<t)n3.setDate(n3.getDate()+step);return{n:n3}}
+function payInfo(j){var c=PAYD[j.sheet],r=payNext(c);if(!r)return null;var from=c.from==1?1:28,st=pdStart(r.n,from),a=ds(st),b=ds(r.n),
+ e=j.entries.filter(function(x){return x.date>=a&&x.date<=b}),days=Math.round((r.n-dt(TODAY))/864e5),span=Math.max(1,Math.round((r.n-st)/864e5)),gone=Math.round((dt(TODAY)-st)/864e5);
+ return{j:j,next:b,start:a,from:from,days:days,earn:sum(e,'earn'),hours:sum(e,'hours'),shifts:e.length,pct:Math.max(0,Math.min(100,gone/span*100)),
+  when:days==0?'Today':days==1?'Tomorrow':'In '+days+' days',range:dt(a).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' – '+dt(b).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}}
+function paydayForm(j){var c=PAYD[j.sheet]||{},o=h('div',{class:'ov'}),md=h('div',{class:'md pdm'}),
+ dates=c.f=='list'?(c.dates||[]).slice():(function(){var r=payNext(c);return r?[ds(r.n)]:[]})(),
+ fr=h('select',{'aria-label':'Count hours from'},h('option',{value:'28'},'The 28th of the month'),h('option',{value:'1'},'The 1st of the month'));fr.value=c.from==1?'1':'28';
+ var chips=h('div',{class:'pdc'}),nd=h('input',{type:'date','aria-label':'Add a pay date'}),add=h('button',{type:'button',class:'btn g'},'Add'),info=h('div',{class:'mu pdi'});
+ function draw(){dates.sort();chips.innerHTML='';var fut=dates.filter(function(d){return d>=TODAY});
   dates.forEach(function(d){var x=h('button',{type:'button',class:'pdk'+(d<TODAY?' old':''),'aria-label':'Remove '+fd(d)},dt(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'}),h('span',{'aria-hidden':'true'},'×'));x.onclick=function(){dates.splice(dates.indexOf(d),1);draw()};chips.append(x)});
-  info.textContent=dates.length?fut.length+' upcoming'+(dates.length>fut.length?' · '+(dates.length-fut.length)+' past (used for "since last payday")':'')+(src?' · from '+src:''):'No dates yet. Type them in, or fill them using the options below.'}
- sA.onclick=function(){mode='rep';draw()};sB.onclick=function(){mode='list';draw()};fq.onchange=draw;
- bS.onclick=function(){var r=payFromSlips(j);if(!r){toast('Upload at least 2 '+j.name+' payslips with dates first',1);return}
-  mode='rep';fq.value=r.f;an.value=r.a;if(r.wk)wk.value='1';draw();toast('Pattern from '+r.n+' payslips: '+(PFREQ.filter(function(x){return x[0]==r.f})[0]||[0,''])[1])};
- bP.onclick=function(){fi.click()};
- fi.onchange=function(){var f=fi.files[0];if(!f)return;busy('Reading the pay calendar');f.arrayBuffer().then(function(b){return slipLines(new Uint8Array(b))}).then(function(L){busyOff();
-  var got=datesIn(L.join('\n')),keep=got.filter(function(d){return d>=ds(new Date(Date.now()-400*864e5))});
-  if(!keep.length){toast('No dates found in that PDF',1);return}dates=keep.slice();src=f.name.slice(0,60);mode='list';draw();
-  toast(keep.length+' dates found. Remove any that aren\'t paydays')}).catch(function(){busyOff();toast('Could not read that PDF',1)});fi.value=''};
- bF.onclick=function(){busy('Searching for '+j.name+' pay dates');google.script.run.withSuccessHandler(function(r){busyOff();
-   if(!r||!r.dates||!r.dates.length){var m=h('div',{class:'pdf'},h('b',null,'Nothing published found'),h('p',{class:'mu'},(r&&r.note?r.note+' ':'')+'Many employers (Co-op included) keep pay dates on their staff website. Try "From a pay calendar PDF", or type the dates in.'));
-    list.insertBefore(m,chips);setTimeout(function(){m.remove()},9000);mode='list';draw();return}
-   dates=r.dates.slice();src=(r.sources[0]&&r.sources[0].t)||'the web';mode='list';draw();
-   var sv=h('div',{class:'pdf'},h('b',null,r.dates.length+' dates found online'),h('p',{class:'mu'},'Check them against your staff website or payslips before saving.'),
-    r.sources.map(function(x){return h('a',{href:x.u,target:'_blank',rel:'noopener',class:'nlink',style:'display:block;margin:2px 0'},x.t+' ↗')}));list.insertBefore(sv,chips)})
-  .withFailureHandler(function(e){busyOff();toast(e.message||'Search failed',1)}).findPaydays(j.name,j.site||'')};
- var save=h('button',{type:'button',class:'btn'},'Save');save.onclick=function(){var cfg;
-  if(mode=='list'){if(!dates.length){toast('Add at least one payday date',1);return}cfg={f:'list',dates:dates,src:src}}
-  else{cfg={f:fq.value,a:an.value,wk:wk.value=='1'};if(fq.value.indexOf('monthly-last')<0&&!an.value){toast('Enter one of your paydays',1);return}}
-  google.script.run.withSuccessHandler(function(p){PAYD=p||{};try{localStorage.setItem('wp_payd',JSON.stringify(PAYD))}catch(e){}o.remove();render();var i=payInfo(j);toast(i?'Next payday '+fd(i.next,1):'Saved. Add an upcoming date to see the countdown')}).withFailureHandler(function(e){toast(e.message,1)}).setPayday(j.sheet,cfg)};
+  var nx=fut[0],tx=dates.length?fut.length+' upcoming':'No pay dates yet. Add your next payday, and more if you know them.';
+  if(nx){var st=pdStart(dt(nx),+fr.value);tx+=' · next payday counts shifts from '+fd(ds(st))+' to '+fd(nx)}info.textContent=tx}
+ add.onclick=function(){if(!nd.value)return;if(dates.indexOf(nd.value)<0)dates.push(nd.value);nd.value='';draw()};fr.onchange=draw;
+ var save=h('button',{type:'button',class:'btn'},'Save');save.onclick=function(){if(nd.value&&dates.indexOf(nd.value)<0)dates.push(nd.value);if(!dates.length){toast('Add at least one pay date',1);return}
+  google.script.run.withSuccessHandler(function(p){PAYD=p||{};try{localStorage.setItem('wp_payd',JSON.stringify(PAYD))}catch(e){}o.remove();render();var i=payInfo(j);toast(i?'Next payday '+fd(i.next,1):'Saved. Add an upcoming date to see the countdown')}).withFailureHandler(function(e){toast(e.message,1)}).setPayday(j.sheet,{f:'list',dates:dates,from:+fr.value})};
  var rm=PAYD[j.sheet]?h('button',{type:'button',class:'nlink',style:'color:#ff3b30;margin:0 auto 0 0'},'Remove'):null;
  if(rm)rm.onclick=function(){google.script.run.withSuccessHandler(function(p){PAYD=p||{};try{localStorage.setItem('wp_payd',JSON.stringify(PAYD))}catch(e){}o.remove();render()}).setPayday(j.sheet,null)};
- md.append(h('h3',null,'Payday · '+j.name),seg,rep,list,h('div',{class:'gh',style:'margin-top:4px'},'Fill in for me'),h('div',{class:'pdxs'},bF,bS,bP,fi),
+ md.append(h('h3',null,'Payday · '+j.name),h('div',{class:'pdg'},h('label',null,'Pay dates'),h('div',{class:'row',style:'gap:8px'},nd,add),chips),
+  h('label',null,'Count hours and shifts from',fr),info,
   h('div',{class:'row',style:'gap:8px;align-items:center'},rm,h('button',{type:'button',class:'btn g',onclick:function(){o.remove()}},'Cancel'),save));
  o.append(md);o.onclick=function(e){if(e.target==o)o.remove()};document.body.append(o);draw()}
 
@@ -1575,7 +1537,7 @@ function jobPage(sh){var j=D.jobs.filter(function(x){return x.sheet==sh})[0],m=$
  m.append(head(h('h1',{class:'jt','data-logo':okLogo(j.logo)?j.logo:null},jl(j,'big'),j.name),money(j.rate)+' per hour · '+label(),function(){return[[CLK&&CLK.sheet==j.sheet?{t:'Cancel Clock-in',ic:'cal',d:'Discard the running timer',fn:function(){if(confirm('Stop the timer without saving a shift?')){CLK=null;clkSave();render()}}}:null,{t:'Plan Shift',ic:'cal',fn:function(){planForm({sheet:j.sheet})}},{t:'Add Shift',ic:'plus',fn:function(){entryForm(j)}},{t:'Add Salary',ic:'plus',fn:function(){salForm(j)}},{t:'Edit Job',ic:'pen',fn:function(){jobForm(j)}},{t:'Payslips',ic:'doc',fn:function(){PJ=j.name;PY='all';go('pay')}},{t:'Notes for this Job',ic:'list',fn:function(){NF=j.sheet;go('notes')}},{t:'Download Data',ic:'dl',fn:function(){exportForm(j,es)}}],periodItems(),viewItems('shifts','list'),sortItems('shifts',SHF)]}),
   clockCard(j),
   h('div',{class:'kpis'},[['Hours',sum(es,'hours'),'h'],['Earnings',sum(es,'earn'),'m'],['Shifts',es.length,'i']].map(function(k){return h('div',{class:'card kpi'},h('span',{class:'mu'},k[0]),h('b',{'data-n':k[1],'data-f':k[2]},fmtN(k[1],k[2])))})),
-  links([(function(){var pi=payInfo(j);return{i:'£',c:'#30d158',t:'Payday',s:pi?fd(pi.next,1)+' · '+money(pi.earn)+' since last payday':'Set when '+j.name+' pays you',v:pi?pi.when:'',fn:function(){paydayForm(j)}}})(),{i:'▥',c:'#5e5ce6',t:'Summary report',s:j.name+' for a month, a week or your own dates',fn:function(){openReport({job:j.sheet})}},{i:'£',c:'#34c759',t:'Salaries',s:'Monthly pay for '+j.name,v:jsl?String(jsl):'',fn:function(){SLJ=j.sheet;go('sal')}},{i:'▤',c:'#5856d6',t:'Payslips',s:j.name+' payslips',v:jp?String(jp):'',fn:function(){PJ=j.name;PY='all';go('pay')}}]),
+  links([(function(){var pi=payInfo(j);return{i:'£',c:'#30d158',t:'Payday',s:pi?fd(pi.next,1)+' · '+hrs(pi.hours)+' · '+money(pi.earn)+' ('+pi.range+')':'Set when '+j.name+' pays you',v:pi?pi.when:'',fn:function(){paydayForm(j)}}})(),{i:'▥',c:'#5e5ce6',t:'Summary report',s:j.name+' for a month, a week or your own dates',fn:function(){openReport({job:j.sheet})}},{i:'£',c:'#34c759',t:'Salaries',s:'Monthly pay for '+j.name,v:jsl?String(jsl):'',fn:function(){SLJ=j.sheet;go('sal')}},{i:'▤',c:'#5856d6',t:'Payslips',s:j.name+' payslips',v:jp?String(jp):'',fn:function(){PJ=j.name;PY='all';go('pay')}}]),
   h('h2',null,'Shifts'),
   !es.length?h('div',{class:'card'},h('p',{class:'empty'},'No shifts in this period.')):v=='icons'
    ?h('div',{class:'tiles'},es.map(function(e){return swp(ck(h('div',{class:'card tile'+wmc(j.logo),style:wms(j.logo),'data-wmk':wmd(j.logo),'aria-label':'Edit shift on '+fd(e.date)},h('span',{class:'mu'},fd(e.date,1)),h('b',{class:'tb'},e.start+' – '+e.end),h('span',null,hrs(e.hours)+' · '+money(e.earn))),function(){entryForm(j,e)}),eAct(e),{menu:1})}))
