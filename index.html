@@ -992,12 +992,14 @@ function pdMonth(c,y,m){var last=new Date(y,m+1,0);if(c.f=='monthly-date'){var d
  var d=new Date(last);if(c.f=='monthly-lastfri'){while(d.getDay()!=5)d.setDate(d.getDate()-1)}else{while(d.getDay()==0||d.getDay()==6)d.setDate(d.getDate()-1)}return d}
 /* Paydays: you type the pay dates. Hours and shifts for a payday count from the 28th (or the 1st, your choice)
    before that payday, up to the payday itself. */
-function pdStart(n,from){var s=new Date(n.getFullYear(),n.getMonth(),from);if(s>n)s=new Date(n.getFullYear(),n.getMonth()-1,from);return s}
+function pdDay(y,m,d){return new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate()))}   // e.g. the 31st becomes the 30th in a 30-day month
+function ordN(d){return d+(d%10==1&&d!=11?'st':d%10==2&&d!=12?'nd':d%10==3&&d!=13?'rd':'th')}
+function pdStart(n,from){var s=pdDay(n.getFullYear(),n.getMonth(),from);if(s>n)s=pdDay(n.getFullYear(),n.getMonth()-1,from);return s}
 function payNext(c){if(!c||!c.f)return null;var t=dt(TODAY);
  if(c.f=='list'){var L=(c.dates||[]).slice().sort(),n=L.filter(function(d){return d>=TODAY})[0];if(!n)return null;return{n:dt(n)}}
  if(c.f.indexOf('monthly')==0){var y=t.getFullYear(),m=t.getMonth(),n2=pdMonth(c,y,m);if(n2<t)n2=pdMonth(c,y,m+1);return{n:n2}}
  var step=c.f=='weekly'?7:c.f=='fortnightly'?14:28,a=dt(c.a),k=Math.ceil((t-a)/864e5/step),n3=new Date(a);n3.setDate(a.getDate()+k*step);if(n3<t)n3.setDate(n3.getDate()+step);return{n:n3}}
-function payInfo(j){var c=PAYD[j.sheet],r=payNext(c);if(!r)return null;var from=c.from==1?1:28,st=pdStart(r.n,from),a=ds(st),b=ds(r.n),
+function payInfo(j){var c=PAYD[j.sheet],r=payNext(c);if(!r)return null;var from=(+c.from>=1&&+c.from<=31)?+c.from:28,st=pdStart(r.n,from),a=ds(st),b=ds(r.n),
  e=j.entries.filter(function(x){return x.date>=a&&x.date<=b}),days=Math.round((r.n-dt(TODAY))/864e5),span=Math.max(1,Math.round((r.n-st)/864e5)),gone=Math.round((dt(TODAY)-st)/864e5);
  return{j:j,next:b,start:a,from:from,days:days,earn:sum(e,'earn'),hours:sum(e,'hours'),shifts:e.length,pct:Math.max(0,Math.min(100,gone/span*100)),
   when:days==0?'Today':days==1?'Tomorrow':'In '+days+' days',range:dt(a).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' – '+dt(b).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}}
@@ -1033,7 +1035,7 @@ function readCalendar(file,done){var mime=file.type||(/\.pdf$/i.test(file.name)?
 
 function paydayForm(j){var c=PAYD[j.sheet]||{},o=h('div',{class:'ov'}),md=h('div',{class:'md pdm'}),
  dates=c.f=='list'?(c.dates||[]).slice():(function(){var r=payNext(c);return r?[ds(r.n)]:[]})(),
- fr=h('select',{'aria-label':'Count hours from'},h('option',{value:'28'},'The 28th of the month'),h('option',{value:'1'},'The 1st of the month'));fr.value=c.from==1?'1':'28';
+ fr=h('select',{'aria-label':'Count hours from'},Array.from({length:31},function(_,i){return h('option',{value:String(i+1)},'The '+ordN(i+1)+' of the month')}));fr.value=String((+c.from>=1&&+c.from<=31)?+c.from:28);
  var chips=h('div',{class:'pdc'}),nd=h('input',{type:'date','aria-label':'Add a pay date'}),add=h('button',{type:'button',class:'btn g'},'Add'),info=h('div',{class:'mu pdi'});
  function draw(){dates.sort();chips.innerHTML='';var fut=dates.filter(function(d){return d>=TODAY});
   dates.forEach(function(d){var x=h('button',{type:'button',class:'pdk'+(d<TODAY?' old':''),'aria-label':'Remove '+fd(d)},dt(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'}),h('span',{'aria-hidden':'true'},'×'));x.onclick=function(){dates.splice(dates.indexOf(d),1);draw()};chips.append(x)});
@@ -1054,7 +1056,7 @@ function paydayForm(j){var c=PAYD[j.sheet]||{},o=h('div',{class:'ov'}),md=h('div
  var rm=PAYD[j.sheet]?h('button',{type:'button',class:'nlink',style:'color:#ff3b30;margin:0 auto 0 0'},'Remove'):null;
  if(rm)rm.onclick=function(){google.script.run.withSuccessHandler(function(p){PAYD=p||{};try{localStorage.setItem('wp_payd',JSON.stringify(PAYD))}catch(e){}o.remove();render()}).setPayday(j.sheet,null)};
  md.append(h('h3',null,'Payday · '+j.name),up,fi,pick,h('div',{class:'pdg'},h('label',null,'Pay dates'),h('div',{class:'row',style:'gap:8px'},nd,add),chips),
-  h('label',null,'Count hours and shifts from',fr),info,
+  h('label',null,'Count hours and shifts from (day of the month)',fr),info,
   h('div',{class:'row',style:'gap:8px;align-items:center'},rm,h('button',{type:'button',class:'btn g',onclick:function(){o.remove()}},'Cancel'),save));
  o.append(md);o.onclick=function(e){if(e.target==o)o.remove()};document.body.append(o);draw()}
 
