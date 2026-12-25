@@ -458,6 +458,29 @@ body.aifull #m{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .wrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;padding:12px 16px;cursor:pointer}
 .wrt{flex:1;display:flex;flex-direction:column}.wrt small{color:var(--mu);font-size:.78rem}
 body.aifull .aifab{display:none}
+
+/* ---------- iOS 26 glass and scroll edge ---------- */
+.gls,.dots{background:rgba(255,255,255,.56)!important;-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:0!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.95),inset 0 1px 1px rgba(255,255,255,.8),0 6px 18px rgba(0,0,0,.08)!important;color:var(--tx)}
+html[data-theme=dark] .gls,html[data-theme=dark] .dots{background:rgba(58,58,64,.5)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),inset 0 1px 1px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.35)!important}
+nav::before{display:none!important}
+#sedge{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 66px);z-index:4;pointer-events:none;opacity:0;transition:opacity .25s}#sedge.on{opacity:1}
+#sedge i,#sedge b{position:absolute;inset:0}
+#sedge i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+#sedge i:nth-child(2){-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 25%,transparent 75%);mask-image:linear-gradient(#000 25%,transparent 75%)}
+#sedge i:nth-child(3){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(#000 15%,transparent 55%);mask-image:linear-gradient(#000 15%,transparent 55%)}
+#sedge b{background:linear-gradient(color-mix(in srgb,var(--bgc) 82%,transparent),color-mix(in srgb,var(--bgc) 40%,transparent) 55%,transparent)}
+body.noted #sedge,body.aifull #sedge{display:none}
+#cbar{position:fixed;left:0;right:0;top:0;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;height:calc(env(safe-area-inset-top) + 56px);padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));opacity:0;pointer-events:none;transition:opacity .2s}
+#cbar.on{opacity:1;pointer-events:auto}
+#cbar .cbl{justify-self:start}#cbar .cbr{justify-self:end}
+.cbt{font-weight:600;font-size:1.02rem;max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transform:translateY(4px);transition:transform .25s}
+#cbar.on .cbt{transform:none}
+.cbb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}
+.cbb svg{width:22px;height:22px;fill:currentColor}.cbl .cbb svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cbb:active{transform:scale(.92)}
+.navcap{margin-left:auto;display:flex;align-items:center;border-radius:99px;padding:0 4px;height:44px}
+nav .navcap #cq,nav .navcap #sq{margin:0!important;width:42px;height:42px;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.dots{width:44px;height:44px}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
@@ -1857,12 +1880,30 @@ function logoColor(src,cb){function fit(v){if(!v)return null;var l=TH=='dark'?Ma
   LCC[src]=top?[Math.round(top.h/top.w),Math.round(top.s/top.w*100),Math.round(top.l/top.w*100)]:null}catch(e){LCC[src]=null}cb(fit(LCC[src]))};im.onerror=function(){LCC[src]=null};im.src=src}
 function fixl(){var f=$('#fixl');if(!f){f=h('div',{id:'fixl'});document.body.append(f)}return f}
 function tabOf(v){return v.indexOf('job:')==0||v=='sal'||v=='pay'||v=='rota'?'jobs':v=='fx'?'sav':v=='rec'||v=='cats'?'exp':v=='note'||v=='nfold'?'notes':v}
+
+/* ---------- iOS 26 top edge ----------
+   Content scrolls under a soft blur that gets stronger towards the top (three blur layers faded into each other).
+   Once a page's big title scrolls away, a small title shows in the bar with glass back and ⋯ buttons. */
+(function(){var se=h('div',{id:'sedge','aria-hidden':'true'},h('i'),h('i'),h('i'),h('b'));document.body.append(se);
+ var cb=h('div',{id:'cbar'}),L=h('div',{class:'cbl'}),T=h('div',{class:'cbt'}),R=h('div',{class:'cbr'});cb.append(L,T,R);document.body.append(cb);
+ var src=null;
+ window.cbarSync=function(){var m=$('#m');se.classList.toggle('on',scrollY>4);src=null;L.innerHTML='';R.innerHTML='';T.textContent='';
+  if(V=='home'||document.querySelector('#m .nbar')){cb.classList.remove('on');return}
+  var t=m.querySelector('h1');if(!t){cb.classList.remove('on');return}src=t;
+  var bt=t.querySelector('.bt'),tn=[].filter.call(t.childNodes,function(n){return n.nodeType==3&&n.textContent.trim()}),txt=bt?bt.textContent.trim():tn.length?tn[tn.length-1].textContent.trim():t.textContent.trim();T.textContent=txt;
+  var bk=m.querySelector('.bkl,.ntop .nlink')||(ROOTS.indexOf(V)<0?{click:function(){if(hs()&&hs().d)history.back();else go(tabOf(V))}}:null);if(bk){var b=h('button',{type:'button',class:'cbb gls','aria-label':'Back'});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';b.onclick=function(){bk.click()};L.append(b)}
+  var dt0=t.closest('.hd,header,div')&&m.querySelector('.dots');if(dt0){var d=h('button',{type:'button',class:'cbb gls','aria-label':'More options'});d.innerHTML=dt0.innerHTML;d.onclick=function(e){e.stopPropagation();dt0.click()};R.append(d)}
+  chk()};
+ function chk(){se.classList.toggle('on',scrollY>4);if(!src||!src.isConnected){cb.classList.remove('on');return}var r=src.getBoundingClientRect();cb.classList.toggle('on',r.bottom<(parseFloat(getComputedStyle(cb).height)||60)-6)}
+ addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk)})();
+/* Home: calendar and search share one glass capsule, like iOS 26 */
+(function(){var a=$('#cq'),b=$('#sq');if(a&&b&&!a.parentNode.classList.contains('navcap')){var c=h('span',{class:'navcap gls'});a.before(c);c.append(a,b)}})();
 addEventListener('scroll',function(){var b=document.querySelector('.nbar');if(b)b.classList.toggle('nsc',scrollY>40)},{passive:true});
 function render(){if(!D)return;closeFan();if(CAL)try{CAL.refresh()}catch(e){}if(V=='dash'){V='home';HV='month'}SWO=null;document.body.classList.toggle('nh',V!='home');document.body.classList.toggle('noted',V=='note');document.body.classList.toggle('nfull',V=='notes');document.body.classList.toggle('aifull',V=='ai');
  if(!NDR){NDR=1;try{var dr=JSON.parse(localStorage.getItem('wp_nd')||'null');if(dr&&V!='note'){NE=dr;noteFlush()}}catch(e){}}if(!D.savings)D.savings=[];if(!D.payslips)D.payslips=[];var m=$('#m');m.textContent='';fixl().textContent='';document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.className=b.dataset.v==tabOf(V)?'on':''});tabSel();
  if(V=='home')home();else if(V=='exp')expPage();else if(V=='pay')payPage();else if(V=='sav')savPage();else if(V=='fx')fxPage();else if(V=='jobs')jobsPage();else if(V=='sal')salPage();else if(V=='notes')notesPage();else if(V=='rec')recPage();else if(V=='nfold')nfoldPage();else if(V=='ai')aiPage();else if(V=='cats')catsPage();else if(V=='rota')rotaPage();else if(V=='note')notePage();else jobPage(V.slice(4));brandTitles(m);
  var nav=PG||FIRSTR;FIRSTR=0;
- if(PG){PG=false;m.classList.remove('pg','pgf','pgb');if(PGD!='none'){void m.offsetWidth;var pc=PGD=='fwd'?'pgf':PGD=='back'?'pgb':'pg';m.classList.add(pc);setTimeout(function(){m.classList.remove(pc)},1100)}}[].slice.call($('#m').childNodes).forEach(function(n){if(n.nodeType==3&&n.textContent=='null')n.remove()});   // empty sections are passed as null
+ if(PG){PG=false;m.classList.remove('pg','pgf','pgb');if(PGD!='none'){void m.offsetWidth;var pc=PGD=='fwd'?'pgf':PGD=='back'?'pgb':'pg';m.classList.add(pc);setTimeout(function(){m.classList.remove(pc)},1100)}}[].slice.call($('#m').childNodes).forEach(function(n){if(n.nodeType==3&&n.textContent=='null')n.remove()});if(window.cbarSync)setTimeout(cbarSync,0);   // empty sections are passed as null
  anim(!!nav);recAuto()}
 document.querySelectorAll('#dk button[data-v]').forEach(function(b){b.onclick=function(){NFROM=0;go(b.dataset.v)}});
 /* Tab bar in the iOS 26 "Liquid Glass" style (like the App Store / Apple Store apps).
