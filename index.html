@@ -999,9 +999,8 @@ function pdMonth(c,y,m){var last=new Date(y,m+1,0);if(c.f=='monthly-date'){var d
 function pdDay(y,m,d){return new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate()))}   // e.g. the 31st becomes the 30th in a 30-day month
 function ordN(d){return d+(d%10==1&&d!=11?'st':d%10==2&&d!=12?'nd':d%10==3&&d!=13?'rd':'th')}
 function pdStart(n,from){var s=pdDay(n.getFullYear(),n.getMonth(),from);if(s>n)s=pdDay(n.getFullYear(),n.getMonth()-1,from);return s}
-/* the shifts a payday pays for: from the start date, for one month, but never past the payday itself */
-function pdPeriod(n,R){var st=R.k==null?pdStart(n,R.d):pdDay(n.getFullYear(),n.getMonth()-R.k,R.d);if(st>n)st=pdStart(n,R.d);
- var en=pdDay(st.getFullYear(),st.getMonth()+1,R.d);en.setDate(en.getDate()-1);if(en>n||R.k==null)en=new Date(n);return{s:st,e:en}}
+/* the shifts a payday counts: from the start date up to and including the payday */
+function pdPeriod(n,R){var st=R.k==null?pdStart(n,R.d):pdDay(n.getFullYear(),n.getMonth()-R.k,R.d);if(st>n)st=pdStart(n,R.d);return{s:st,e:new Date(n)}}
 function payNext(c){if(!c||!c.f)return null;var t=dt(TODAY);
  if(c.f=='list'){var L=(c.dates||[]).slice().sort(),n=L.filter(function(d){return d>=TODAY})[0];if(!n)return null;return{n:dt(n)}}
  if(c.f.indexOf('monthly')==0){var y=t.getFullYear(),m=t.getMonth(),n2=pdMonth(c,y,m);if(n2<t)n2=pdMonth(c,y,m+1);return{n:n2}}
@@ -1054,7 +1053,7 @@ function paydayForm(j){var c=PAYD[j.sheet]||{},o=h('div',{class:'ov'}),md=h('div
   var nx=fut[0],tx=dates.length?fut.length+' upcoming':'No pay dates yet. Add your next payday, and more if you know them.';
   if(nx){var R=rule();if(R.bad){info.textContent=R.bad=='after'?'Pick a start date on or before the next payday ('+fd(nx)+').':'Pick a start date within 3 months before the next payday.';return}
    var P=pdPeriod(dt(nx),R),m=R.k==0?'the same month as the payday':R.k==1?'the month before the payday':R.k+' months before the payday';
-   tx+=' · the '+fd(nx)+' payday counts shifts from '+fd(ds(P.s))+' to '+fd(ds(P.e))+'.'+(R.k==null?'':' Later paydays do the same: from the '+ordN(R.d)+' of '+m+', for one month.')}info.textContent=tx}
+   tx+=' · the '+fd(nx)+' payday counts shifts from '+fd(ds(P.s))+' to '+fd(ds(P.e))+'.'+(R.k==null?'':' Later paydays do the same: from the '+ordN(R.d)+' of '+m+', up to the payday.')}info.textContent=tx}
  add.onclick=function(){if(!nd.value)return;if(dates.indexOf(nd.value)<0)dates.push(nd.value);nd.value='';draw()};fr.onchange=draw;fr.oninput=draw;
  var fi=h('input',{type:'file',accept:'application/pdf,image/*',style:'display:none'}),up=h('button',{type:'button',class:'pdup'},h('span',{class:'gi',style:'background:linear-gradient(135deg,#0a84ff,#5e5ce6)','aria-hidden':'true'},'▦'),
   h('span',{class:'wrt'},'Upload payroll calendar',h('small',null,'PDF or photo · every pay date is filled in for you')),h('span',{class:'mu'},'›')),pick=h('div',{class:'pdpick'});
