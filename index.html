@@ -612,6 +612,22 @@ html[data-skin=glass] .wgpill{color:#fff;background:rgba(255,159,10,.85)}
 #sedge b,.aiedge b{display:none!important}
 .pdup{display:flex;align-items:center;gap:12px;width:100%;border:0;font:inherit;color:var(--tx);text-align:left;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--ac) 9%,transparent);cursor:pointer}
 .pdpick{display:grid;gap:8px}.pdpick:empty{display:none}
+.wgwk{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.wgwk>div:first-child{min-width:0}.wgwb{flex:0 0 46%;max-width:180px}.wgwb .wgbar{height:44px;margin-top:0}
+
+#ub{white-space:nowrap;position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:99px;background:rgba(30,30,34,.92);color:#fff;font-size:.92rem;font-weight:500;
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.9,.25,1),opacity .25s;overflow:hidden}
+#ub.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#ub button{border:0;font:inherit;font-weight:700;color:#0a84ff;background:rgba(255,255,255,.12);padding:7px 14px;border-radius:99px;cursor:pointer}
+#ub i{position:absolute;left:0;bottom:0;height:3px;background:#0a84ff;width:100%;transform-origin:left}
+#ub.on i{animation:ubt 5s linear forwards}@keyframes ubt{to{transform:scaleX(0)}}
+
+.lgk.jdot{width:14px!important;height:14px!important;min-width:14px;border-radius:50%!important;padding:0!important;display:inline-block;vertical-align:middle;margin-right:10px;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 0%,transparent);font-size:0!important;background-image:none!important}
+.msc{background:var(--cb);border-radius:22px;padding:14px 15px;margin:14px 0 0}
+.msh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.msh b{display:block}.msh small{color:var(--mu);font-size:.78rem}
+.msr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:.5px solid var(--ln)}
+.mst{min-width:0}.mst b{display:block;font-weight:600}.mst small{color:var(--mu);font-size:.8rem}
+.msb{display:flex;gap:6px;flex:none}.msb button{border:0;font:inherit;font-size:.82rem;font-weight:600;padding:7px 11px;border-radius:99px;cursor:pointer}
+.msy{background:var(--ac);color:#fff}.msn{background:color-mix(in srgb,var(--tx) 8%,transparent);color:var(--tx)}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="skl" role="status" aria-label="Loading your workbook"><i class="s1"></i><i class="s2"></i><i class="s3"></i><div class="sg"><i></i><i></i><i class="w"></i><i></i><i></i></div></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path d="M12.6 2.5a1 1 0 0 0-1.2 0L2.9 9.1A2.3 2.3 0 0 0 2 10.9V20a2 2 0 0 0 2 2h5v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7h5a2 2 0 0 0 2-2v-9.1a2.3 2.3 0 0 0-.9-1.8z"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M10 2.5h4A2.5 2.5 0 0 1 16.5 5v1.5H20a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 19V9A2.5 2.5 0 0 1 4 6.5h3.5V5A2.5 2.5 0 0 1 10 2.5zm-.5 4h5V5a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.5z"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M5 2.5h12.5a1.5 1.5 0 0 1 1.5 1.5v2.5h1A1.5 1.5 0 0 1 21.5 8v3h-3.5a3 3 0 0 0 0 6h3.5v3a1.5 1.5 0 0 1-1.5 1.5H5A2.5 2.5 0 0 1 2.5 19V5A2.5 2.5 0 0 1 5 2.5zm0 2a1 1 0 0 0 0 2h12v-2zM18 12.5h3.5v3H18a1.5 1.5 0 0 1 0-3z"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zm-3 5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/><path class="stk" d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M7 2.5h10A3 3 0 0 1 20 5.5v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zM8 7.2h8v1.6H8zm0 4h8v1.6H8zm0 4h5v1.6H8z"/></svg></button></div><div id="tt"></div>
@@ -705,7 +721,22 @@ function recvCards(cs){var out=[],inP=function(e){return inR(e.date)},cr=(D.cred
  var oth={};cr.forEach(function(e){if(mc.indexOf(e.category)<0&&pc.indexOf(e.category)<0&&(EC=='all'||e.category==EC))(oth[e.category]=oth[e.category]||[]).push(e)});
  Object.keys(oth).forEach(function(c){out.push(recvCard(c+' · spent vs received',c+' spent',sum(D.expenses.filter(function(e){return inP(e)&&e.category==c}),'amount'),'Received',sum(oth[c],'amount')))});
  return out.length?h('div',null,out):null}
-function del(sheet,row,what){if(confirm('Delete this '+what+'? This removes the row from your sheet.'))api('delEntry',sheet,row)}
+/* Delete with Undo: the row disappears straight away and "Deleted · Undo" shows for 5 seconds.
+   Only after that is it removed from your sheet. Leaving the app, or deleting something else, sends it at once. */
+var PEND=null;
+function delLists(sheet){return sheet=='Expenses Log'?[D.expenses,D.credits||[]]:sheet=='Savings Log'?[D.savings]:[(jobBySheet(sheet)||{entries:[]}).entries]}
+function delCommit(p){if(!p||p.done)return;p.done=1;clearTimeout(p.t);if(PEND===p){PEND=null;undoBar(null)}
+ api('delEntry',p.sheet,p.row)}
+function del(sheet,row,what){if(PEND){var q=PEND;delCommit(q);if(q.sheet==sheet&&row>q.row)row--}
+ var L=null,i=-1;delLists(sheet).some(function(x){var k=x.findIndex(function(e){return e.row==row});if(k>=0){L=x;i=k;return true}});
+ if(!L){if(confirm('Delete this '+what+'? This removes the row from your sheet.'))api('delEntry',sheet,row);return}
+ var p={sheet:sheet,row:row,what:what,list:L,idx:i,item:L[i]};L.splice(i,1);PEND=p;render();
+ p.t=setTimeout(function(){delCommit(p)},5000);undoBar(p)}
+function delUndo(p){if(!p||p.done||PEND!==p)return;clearTimeout(p.t);PEND=null;p.list.splice(Math.min(p.idx,p.list.length),0,p.item);undoBar(null);render();toast('Restored')}
+function undoBar(p){var b=document.getElementById('ub');if(!b){b=h('div',{id:'ub',role:'status','aria-live':'polite'});document.body.append(b)}
+ b.innerHTML='';if(!p){b.classList.remove('on');return}var u=h('button',{type:'button'},'Undo');u.onclick=function(){delUndo(p)};
+ b.append(h('span',null,(p.what.charAt(0).toUpperCase()+p.what.slice(1))+' deleted'),u,h('i',{'aria-hidden':'true'}));b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
+addEventListener('pagehide',function(){if(PEND)delCommit(PEND)});document.addEventListener('visibilitychange',function(){if(document.hidden&&PEND)delCommit(PEND)});
 function weekHrs(j){var x=dt(TODAY);x.setDate(x.getDate()-x.getDay());var a=ds(x);x.setDate(x.getDate()+6);var z=ds(x);return sum(j.entries.filter(function(e){return e.date>=a&&e.date<=z}),'hours')}
 function mon(s){var x=dt(s);x.setDate(x.getDate()-x.getDay());return ds(x)}
 function best(o,k){var b=null;for(var x in o)if(!b||o[x][k]>b[1])b=[x,o[x][k]];return b}
@@ -729,9 +760,10 @@ function grp(t,rows){return h('section',{class:'rv'},t?h('div',{class:'gh'},t):n
 /* ---------- Widget Home, like iPhone widgets ----------
    Small widgets take half the width, wide ones the full width. Press and hold any widget to edit:
    they jiggle, drag to reorder, tap − to remove, "Add Widget" brings one back. The layout is kept on this device. */
-var WDEF=[['week','s'],['hours','s'],['next','w'],['payday','w'],['spent','s'],['save','s'],['recent','w'],['notes','w'],['ai','s'],['report','s'],['recv','s'],['slip','s'],['month','s']],
- WDEFAULT=['week','hours','next','payday','spent','save','recent','notes','ai','report'],WEDIT=false;
+var WDEF=[['week','w'],['next','w'],['payday','w'],['spent','s'],['save','s'],['recent','w'],['notes','w'],['recv','s'],['slip','s'],['month','s']],
+ WDEFAULT=['week','next','payday','spent','save','recent','notes'],WEDIT=false;
 function wids(){var a=null;try{a=JSON.parse(localStorage.getItem('wp_wid')||'null')}catch(e){}if(!Array.isArray(a))a=WDEFAULT.slice();
+ try{if(!localStorage.getItem('wp_wid_v3')){localStorage.setItem('wp_wid_v3','1');a=a.filter(function(k){return['hours','ai','report'].indexOf(k)<0});localStorage.setItem('wp_wid',JSON.stringify(a))}}catch(e){}
  try{if(!localStorage.getItem('wp_wid_pd')){localStorage.setItem('wp_wid_pd','1');if(a.indexOf('payday')<0){var ni=a.indexOf('next');a.splice(ni<0?2:ni+1,0,'payday');localStorage.setItem('wp_wid',JSON.stringify(a))}}}catch(e){}return a.filter(function(k){return WDEF.some(function(d){return d[0]==k})})}
 function widSave(a){try{localStorage.setItem('wp_wid',JSON.stringify(a))}catch(e){}}
 function wkDays(){var s=mon(TODAY),o=[];for(var i=0;i<7;i++){var d=dt(s);d.setDate(d.getDate()+i);o.push(ds(d))}return o}
@@ -753,7 +785,9 @@ function wMeta(k){var mo=TODAY.slice(0,7),W={
  report:{t:'Summary report',ic:'▥',c:'#5e5ce6',go:function(){openReport()}}};return W[k]}
 function wBody(k){var mo=TODAY.slice(0,7),b=[];
  function big(v){return h('div',{class:'wgb'},v)}function sub(v){return h('div',{class:'wgs'},v)}
- if(k=='week'){var w=wkShifts();b=[big(money(w.e)),sub(hrs(w.h)+' · '+w.n+(w.n==1?' shift':' shifts'))]}
+ if(k=='week'){var w=wkShifts(),d7=wkDays(),mx=Math.max.apply(null,d7.map(function(d){return w.day[d].h}).concat([1]));
+  b=[h('div',{class:'wgwk'},h('div',null,big(money(w.e)),sub(hrs(w.h)+' · '+w.n+(w.n==1?' shift':' shifts'))),
+   h('div',{class:'wgwb'},h('div',{class:'wgbar'},d7.map(function(d){return h('i',{class:d==TODAY?'td':'',style:'height:'+Math.max(6,w.day[d].h/mx*100)+'%',title:hrs(w.day[d].h)})})),h('div',{class:'wgd'},d7.map(function(d){return h('span',null,'SMTWTFS'[dt(d).getDay()])}))))]}
  else if(k=='hours'){var w2=wkShifts(),ds7=wkDays(),mx=Math.max.apply(null,ds7.map(function(d){return w2.day[d].h}).concat([1]));
   b=[big(hrs(w2.h)),h('div',{class:'wgbar'},ds7.map(function(d){return h('i',{class:d==TODAY?'td':'',style:'height:'+Math.max(6,w2.day[d].h/mx*100)+'%','aria-hidden':'true'})})),
    h('div',{class:'wgd'},ds7.map(function(d){return h('span',null,'SMTWTFS'[dt(d).getDay()])}))]}
@@ -991,7 +1025,6 @@ function fromOf(sheet,c){var L=PFROM[sheet],d,k=null,ed=null,ek=null;if(L&&typeo
  else{d=+L||+(c&&c.from);if(c&&!L){if(c.back!=null)k=+c.back;if(c.till!=null)ed=+c.till;if(c.tillBack!=null)ek=+c.tillBack}}
  if(!(d>=1&&d<=31))d=28;if(!(k>=0&&k<=3))k=null;if(!(ed>=1&&ed<=31)||!(ek>=-1&&ek<=3)){ed=null;ek=null}return{d:d,k:k,ed:ed,ek:ek}}
 function paydLoad(){google.script.run.withSuccessHandler(function(p){PAYD=p||{};try{localStorage.setItem('wp_payd',JSON.stringify(PAYD))}catch(e){}if(V=='home'||V.indexOf('job:')==0)render()}).withFailureHandler(function(){}).getPaydays()}
-var PFREQ=[['weekly','Every week'],['fortnightly','Every 2 weeks'],['4weekly','Every 4 weeks'],['monthly-date','Monthly, same date'],['monthly-lastfri','Monthly, last Friday'],['monthly-lastwork','Monthly, last working day']];
 function pdAdj(d,c){if(c.wk&&c.f=='monthly-date'){var g=d.getDay();if(g==6)d.setDate(d.getDate()-1);else if(g==0)d.setDate(d.getDate()-2)}return d}
 function pdMonth(c,y,m){var last=new Date(y,m+1,0);if(c.f=='monthly-date'){var dd=dt(c.a).getDate();return pdAdj(new Date(y,m,Math.min(dd,last.getDate())),c)}
  var d=new Date(last);if(c.f=='monthly-lastfri'){while(d.getDay()!=5)d.setDate(d.getDate()-1)}else{while(d.getDay()==0||d.getDay()==6)d.setDate(d.getDate()-1)}return d}
@@ -1107,10 +1140,20 @@ window.meshRow=function(){var cb=h('input',{type:'checkbox',class:'tgl',role:'sw
  cb.onchange=function(){document.body.classList.toggle('nomesh',!cb.checked);try{localStorage.setItem('wp_mesh',cb.checked?'on':'off')}catch(e){}};
  return h('label',{class:'thr'},h('span',null,'Moving background'),cb)};
 
+/* Missed shifts: a rota shift from the last 14 days that has passed but has no shift logged for that job on that day */
+function missedPlans(){var lo=ds(new Date(dt(TODAY).getTime()-14*864e5));return(D.rota||[]).filter(function(p){if(!(p.date<TODAY&&p.date>=lo))return false;var j=jobBySheet(p.sheet);
+ return j&&!j.entries.some(function(e){return e.date==p.date})}).sort(function(a,b){return a.date<b.date?-1:1})}
+function missedCard(){var L=missedPlans();if(!L.length)return null;
+ return h('div',{class:'msc rv'},h('div',{class:'msh'},h('span',{class:'gi',style:'background:linear-gradient(135deg,#ff9f0a,#ff6a3d)','aria-hidden':'true'},'◷'),h('div',null,h('b',null,L.length==1?'Did you work this shift?':'Did you work these shifts?'),h('small',null,'Planned on your rota, but not logged yet'))),
+  L.slice(0,3).map(function(p){var lg=h('button',{type:'button',class:'msy'},'Log it'),no=h('button',{type:'button',class:'msn'},'Not worked');
+   lg.onclick=function(){api('logRota',p.row,p.id)};no.onclick=function(){api('delRota',p.row,p.id)};
+   return h('div',{class:'msr'},h('div',{class:'mst'},h('b',null,(jobBySheet(p.sheet)||{}).name||p.job),h('small',null,dt(p.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' · '+p.start+' – '+p.end)),h('div',{class:'msb'},no,lg))}),
+  L.length>3?h('small',{class:'mu',style:'display:block;margin-top:6px'},'and '+(L.length-3)+' more in your rota'):null)}
 function home(){var m=$('#m'),A=salAgg(),SV=sum(D.savings||[],'amount'),now=TODAY.slice(0,7),R=h('div',{class:'ios'});
  R.append(h('h1',{class:'lt'},h('span',{id:'gr'},greet())),h('p',{class:'ld'},dt(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})));
  R.append(walletStack(A,SV,HM&&HM<=now?HM:now));
  var cb0=clockBanner();if(cb0)R.append(cb0);
+ var ms0=missedCard();if(ms0)R.append(ms0);
  R.append(widgetGrid());
  if(HV=='month')homeMonth(R,A,HM&&HM<=now?HM:now);else if(HV=='ongoing')homeOngoing(R,A);else homeAll(R,A,SV);
  m.append(R);fab('Add',quickAdd,1)}
@@ -1142,8 +1185,9 @@ function salAgg(){var A={m:{},e:0,h:0,x:0,n:0,eh:0,hol:0};(D.salaries||[]).forEa
  o.e+=s.amount;o.h+=s.hours||0;A.e+=s.amount;A.h+=s.hours||0;A.n++;if(s.hours)A.eh+=s.amount});return A}
 function homeAll(R,A,SV){var net=A.e-A.x,rate=A.e>0?Math.max(0,Math.min(100,net/A.e*100)):0,now=TODAY.slice(0,7),Y=+now.slice(0,4),M=+now.slice(5);
  var src=A.n?'From your salaries log':'Add salaries to see this';
- R.append(grp('All time',[row('£','#34c759','Total earned',A.n?(A.hol?'Sum of your regular salaries':'Sum of all your salaries'):src,N(A.e,'m')),A.hol?row('☀','#ff9f0a','Holiday pay','Not included in Total earned',N(A.hol,'m')):null,row('◷','#007aff','Hours worked',src,N(A.h,'h')),row('↑','#ff9500','Spent',src,N(A.x,'m')),row('◆','#af52de','Total saved',(D.savings||[]).length?'All entries in your Savings tab':'No savings added yet',N(SV,'m'))].filter(Boolean)));
+ R.append(grp('All time',[row('£','#34c759','Total earned',A.n?(A.hol?'Sum of your regular salaries':'Sum of all your salaries'):src,N(A.e,'m')),A.hol?row('☀','#ff9f0a','Holiday pay','Not included in Total earned',N(A.hol,'m')):null,row('◷','#007aff','Hours worked',src,N(A.h,'h')),row('↑','#ff9500','Spent',D.expenses.length?'All entries in your Expenses tab':'No expenses added yet',N(sum(D.expenses,'amount'),'m')),A.x>0?row('−','#8e8e93','Salary deductions','Expenses noted on your salaries',N(A.x,'m')):null,row('◆','#af52de','Total saved',(D.savings||[]).length?'All entries in your Savings tab':'No savings added yet',N(SV,'m'))].filter(Boolean)));
  if(A.n){var ks=[];for(var i=5;i>=0;i--)ks.push(ds(new Date(Y,M-1-i,1)).slice(0,7));
+  var XM={};D.expenses.forEach(function(x){var k=x.date.slice(0,7);XM[k]=(XM[k]||0)+x.amount});ks.forEach(function(k){if(A.m[k])A.m[k]=Object.assign({},A.m[k],{x:XM[k]||0});else A.m[k]={e:0,x:XM[k]||0}});   // spent per month from Expenses
   var mx=Math.max.apply(null,ks.map(function(k){var o=A.m[k]||{e:0,x:0};return Math.max(o.e,o.x)}).concat([1]));
   R.append(h('section',{class:'rv'},h('div',{class:'gh'},'Last six months'),h('div',{class:'gl cp'},h('div',{class:'bars'},ks.map(function(k){var o=A.m[k]||{e:0,x:0};return h('div',{class:'bc','data-tip':ml(k,1)+' · Earned '+money(o.e)+' · Spent '+money(o.x),'data-tc':tc([[ml(k,1)+' · ',null],['Earned '+money(o.e),TC.e],[' · ',null],['Spent '+money(o.x),TC.x]])},h('div',{class:'bp'},h('i',{class:'b b1',style:'height:'+o.e/mx*100+'%'}),h('i',{class:'b b2',style:'height:'+o.x/mx*100+'%'})),h('span',{class:'mu'},ml(k)))})),
    h('div',{class:'row mu',style:'margin-top:14px'},h('span',null,h('i',{class:'dot',style:'background:var(--ac)'}),'Earned'),h('span',null,h('i',{class:'dot',style:'background:#ff375f'}),'Spent')))))}
@@ -1175,7 +1219,7 @@ function dualBars(title,items,note){var me=Math.max.apply(null,items.map(functio
 /* Month tab: purely from the salaries log for the chosen month (all jobs added together) */
 function homeMonth(R,A,mo){var lm=ds(new Date(+mo.slice(0,4),+mo.slice(5)-2,1)).slice(0,7),o=A.m[mo]||{e:0,h:0,x:0,hol:0,list:[]},reg=o.list.filter(function(s){return s.type!='holiday'}),po=A.m[lm]||{e:0},ch=po.e>0?(o.e-po.e)/po.e*100:null;
  R.append(monthGrp(mo,[row('£','#34c759','Earned',reg.length?'Regular salaries this month'+(ch==null?'':' · '+(ch>=0?'↑ ':'↓ ')+Math.abs(Math.round(ch))+'% vs '+ml(lm)):'No salary added for this month',N(o.e,'m')),
-  o.hol?row('☀','#ff9f0a','Holiday pay','Not included in Earned',N(o.hol,'m')):null,row('◷','#007aff','Hours',reg.length?'From your salaries log':null,N(o.h,'h')),row('↑','#ff9500','Spent','Expenses in your salaries log',N(o.x,'m')),(function(){var sv=(D.savings||[]).filter(function(x){return x.date.slice(0,7)==mo});return row('◆','#af52de','Saved',sv.length?sv.length+(sv.length==1?' entry':' entries')+' in your Savings tab':'No savings this month',N(sum(sv,'amount'),'m'))})()].filter(Boolean)));
+  o.hol?row('☀','#ff9f0a','Holiday pay','Not included in Earned',N(o.hol,'m')):null,row('◷','#007aff','Hours',reg.length?'From your salaries log':null,N(o.h,'h')),(function(){var xs=D.expenses.filter(function(x){return x.date.slice(0,7)==mo});return row('↑','#ff9500','Spent',xs.length?xs.length+(xs.length==1?' expense':' expenses')+' in your Expenses tab':'No expenses this month',N(sum(xs,'amount'),'m'))})(),o.x>0?row('−','#8e8e93','Salary deductions','Expenses noted on this month\'s salaries',N(o.x,'m')):null,(function(){var sv=(D.savings||[]).filter(function(x){return x.date.slice(0,7)==mo});return row('◆','#af52de','Saved',sv.length?sv.length+(sv.length==1?' entry':' entries')+' in your Savings tab':'No savings this month',N(sum(sv,'amount'),'m'))})()].filter(Boolean)));
  if(reg.length)R.append(dualBars('By job',reg.map(function(s){return{l:(jobBySheet(s.sheet)||{}).name||s.job,e:s.amount,h:s.hours||0}}),'Salary and hours you entered for each job this month.'));
  else R.append(grp('By job',[h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No salaries for '+ml(mo,1)+'. Add one from a job\'s page or View salaries.'))]));
  var rr=[mo+'-01',mo+'-'+p2(new Date(+mo.slice(0,4),+mo.slice(5),0).getDate())],hp=D.jobs.map(function(j){var e=salFold(j,rr);return{j:j,e:e,h:sum(e,'hours')}}).filter(function(x){return x.h>0});
@@ -1230,7 +1274,7 @@ function salPage(){SLF[0].lab=ON;var m=$('#m'),cy=+TODAY.slice(0,4),y0=Math.min(
    [{t:'Add',ic:'plus',c:'e',fn:function(){salForm(js,null,mo)}},{t:'Payslip',ic:'doc',c:'o',fn:function(){slip(mo,js&&js.name)}}],{tap:function(){salForm(js,null,mo)}}));
   else es.forEach(function(s){var nm=(jobBySheet(s.sheet)||{}).name||s.job;rows.push(swp(h('tr',{'aria-label':'Edit '+nm+' salary for '+ml1},h('td',null,ml1),h('td',null,nm,s.type=='holiday'?h('span',{class:'chip'},'Holiday'):null),h('td',{class:'n'},s.hours==null?'—':h('b',{class:'hl'},hrs(s.hours))),h('td',{class:'n'},s.expenses==null?'—':h('b',{class:'hl'},money(s.expenses))),h('td',{class:'n'},h('b',{class:'hl'},money(s.amount)))),
    [{t:'Payslip',ic:'doc',c:'o',fn:function(){slip(mo,nm)}},EDIT(function(){salForm(null,s)}),DEL(function(){if(confirm('Delete the '+nm+(s.type=='holiday'?' holiday pay':' salary')+' for '+ml1+'?'))api('delSalary',s.row,s.sheet,s.month)})],{tap:function(){salForm(null,s)}}))})});
- m.append(backL('Jobs','jobs'),head(h('h1',null,'Salaries'),(js?js.name:'All jobs')+' · '+SLY,function(){return[[{t:'Add Salary',ic:'plus',fn:function(){salForm(js)}},{t:'Download Data',ic:'dl',fn:function(){var L=mine.slice().sort(function(a,b){return a.month<b.month?-1:a.month>b.month?1:0}),sb=(js?js.name:'All jobs')+' '+SLY;
+ m.append(backL('Jobs','jobs'),head(h('h1',null,'Salaries'),(js?js.name:'All jobs')+' · '+SLY,function(){return[[{t:'Download Data',ic:'dl',fn:function(){var L=mine.slice().sort(function(a,b){return a.month<b.month?-1:a.month>b.month?1:0}),sb=(js?js.name:'All jobs')+' '+SLY;
    dlTable({name:'Salaries',title:'Salaries',sub:sb,file:'Salaries '+sb,empty:'No salaries in this view to download',cols:[{t:'Month',w:16,f:function(v){return ml(v,1)}},{t:'Job',w:16},{t:'Type',w:10},{t:'Hours',w:10,num:1,z:'0.00',f:hrs},{t:'Expenses (GBP)',w:15,num:1,z:'£#,##0.00',f:money},{t:'Pay (GBP)',w:14,num:1,z:'£#,##0.00',f:money}],
    rows:L.map(function(s){return[s.month,(jobBySheet(s.sheet)||{}).name||s.job,s.type=='holiday'?'Holiday':'Regular',s.hours==null?'':s.hours,s.expenses==null?'':s.expenses,s.amount]}),
    total:['Total (regular pay)','','',sum(L.filter(function(s){return s.type!='holiday'}),'hours'),sum(L,'expenses'),sum(L.filter(function(s){return s.type!='holiday'}),'amount')]})}}],
@@ -1514,7 +1558,7 @@ function fab(lbl,act,menu){var b=h('button',{type:'button',class:'nfab fab','ari
  var ai=h('button',{type:'button',class:'aifab','aria-label':'Ask Shiftly',title:'Ask Shiftly'});ai.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>';ai.onclick=function(){go('ai')};fixl().append(ai);$('#m').append(h('div',{class:'fabsp','aria-hidden':'true'}));return b}
 function backL(t,v){var b=h('button',{type:'button',class:'nlink bkl'},nic('back','nbk'),t);b.onclick=function(){var st=hs();if(st&&st.d)history.back();else go(v)};return b}
 function links(items){return h('div',{class:'gl lks'},items.map(function(it){return ck(h('div',{class:'gr'},h('span',{class:'gi',style:'background:'+it.c},it.i),h('div',{class:'gt2'},it.t,it.s?h('small',null,it.s):null),h('div',{class:'gv lkc'},it.v||'','›')),it.fn)}))}
-function quickAdd(){return[[{t:'Add Shift',ic:'plus',kids:[D.jobs.map(function(j){return{t:j.name,fn:function(){entryForm(j)}}})]},{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Add Money Received',ic:'plus',fn:function(){expForm(null,1)}},{t:'Add Saving',ic:'plus',fn:function(){savForm()}},{t:'Add Payslip',ic:'plus',fn:payForm},{t:'New Note',ic:'list',fn:function(){noteOpen(null)}}]]}
+function quickAdd(){return[[{t:'Add Shift',ic:'plus',kids:[D.jobs.map(function(j){return{t:j.name,fn:function(){entryForm(j)}}})]},{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Add Money Received',ic:'plus',fn:function(){expForm(null,1)}},{t:'Add Saving',ic:'plus',fn:function(){savForm()}}]]}
 function head(title,sub,menuFn){var b=h('button',{type:'button',class:'dots','aria-label':'More options','aria-haspopup':'menu',title:'More options'});
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>';
  b.addEventListener('click',function(){openMenu(b,menuFn())});var f=document.createDocumentFragment();f.append(h('div',{class:'ph'},title,b));if(sub!=null)f.append(h('p',{class:'sub'},sub));return f}
@@ -1576,7 +1620,8 @@ function logoView(o){var big=logo(o.src,o.name,'xl'),pick=h('input',{type:'file'
  ov.addEventListener('click',function(e){if(e.target==ov)close()});document.body.append(ov)}
 function jobLogo(j,d){api('saveJob',j.sheet,{name:j.name,rate:j.rate,target:j.target,site:j.site||'',logo:d})}
 function jl(j,cls){var b=logo(j.logo,j.name,cls);b.classList.add('lgk');b.setAttribute('role','button');b.setAttribute('aria-label',j.name+' logo');b.tabIndex=0;
- b.addEventListener('click',function(e){e.stopPropagation();logoView({src:okLogo(j.logo)?j.logo:'',name:j.name,note:okLogo(j.logo)?'':'No logo yet. Tap the pencil to add one.',onFile:function(d){jobLogo(j,d)},onDel:okLogo(j.logo)?function(){jobLogo(j,'')}:null})});return b}
+ b.addEventListener('click',function(e){e.stopPropagation();logoView({src:okLogo(j.logo)?j.logo:'',name:j.name,note:okLogo(j.logo)?'':'No logo yet. Tap the pencil to add one.',onFile:function(d){jobLogo(j,d)},onDel:okLogo(j.logo)?function(){jobLogo(j,'')}:null})});
+ if(cls=='big'&&!okLogo(j.logo)){b.textContent='';b.classList.add('jdot');b.style.background=jobCol(j.sheet);b.setAttribute('aria-label','Add a logo for '+j.name)}return b}
 function pl(p,cls){var src=payLogo(p),b=logo(src,p.job||p.title,cls);b.classList.add('lgk');b.setAttribute('role','button');b.setAttribute('aria-label',p.title+' logo');b.tabIndex=0;
  b.addEventListener('click',function(e){e.stopPropagation();logoView({src:okLogo(src)?src:'',name:p.title,note:p.logo?'':'Showing the '+(p.job||'job')+' logo. Tap the pencil to give this payslip its own.',
   onFile:function(d){api('savePayslipInfo',p.row,p.id,{title:p.title,job:p.job,date:p.date,logo:d})},onDel:p.logo?function(){api('savePayslipInfo',p.row,p.id,{title:p.title,job:p.job,date:p.date,logo:''})}:null})});return b}
@@ -1589,7 +1634,7 @@ function jobRow(j){var w=weekHrs(j);
  return swp(ck(h('tr',{'aria-label':'Open '+j.name},h('td',{class:'pt'},jl(j,'sm'),h('b',null,j.name)),h('td',{class:'mu'},money(j.rate)+'/h'),h('td',{class:'mu'},hrs(w)+(j.target?' of '+hrs(j.target):'')+' this week')),function(){go('job:'+j.sheet)}),[EDIT(function(){jobForm(j)}),DEL(function(){jobDel(j)})])}
 function jobsPage(){var m=$('#m'),js=sorted(D.jobs.slice(),'jobs',JOBF),v=view('jobs','icons');
  var np=(D.payslips||[]).length,ns=(D.salaries||[]).filter(function(s){return jobBySheet(s.sheet)}).length;
- m.append(head(h('h1',null,'Jobs'),'Tap a job to log shifts. Press and hold'+(v=='icons'?'':' or swipe')+' to edit or delete.',function(){return[[{t:'New Job',ic:'plus',fn:function(){jobForm()}},{t:'View Salaries',ic:'cal',fn:function(){SLJ='all';go('sal')}},{t:'Payslips',ic:'doc',fn:function(){PJ='all';go('pay')}}],viewItems('jobs','icons'),D.jobs.length>1?sortItems('jobs',JOBF):null]}),
+ m.append(head(h('h1',null,'Jobs'),'Tap a job to log shifts. Press and hold'+(v=='icons'?'':' or swipe')+' to edit or delete.',function(){return[[{t:'New Job',ic:'plus',fn:function(){jobForm()}}],[subm('Display','grid',view('jobs','icons')=='icons'?'Icons':'List',[viewItems('jobs','icons')]),D.jobs.length>1?(function(){var so=sortGet('jobs',JOBF),sf=JOBF.filter(function(f){return f.k==so.f})[0];return subm('Sort By','list',sf?sf.t:'',[sortItems('jobs',JOBF)])})():null].filter(Boolean)]}),
   links([{i:'▥',c:'#5e5ce6',t:'Summary report',s:'PDF for a job, a month, a week or your own dates',fn:function(){openReport()}},{i:'▦',c:'#ff9f0a',t:'Rota',s:(function(){var x=nextPlan();return x?'Next: '+x.job+' · '+fd(x.date,1)+' '+x.start:'Plan your shifts on a calendar'})(),fn:function(){RD=TODAY;RM=TODAY.slice(0,7);go('rota')}},{i:'£',c:'#34c759',t:'Salaries',s:'Monthly pay for all jobs',v:ns?String(ns):'',fn:function(){SLJ='all';go('sal')}},{i:'▤',c:'#5856d6',t:'Payslips',s:'Your payslip PDFs',v:np?String(np):'',fn:function(){PJ='all';PY='all';go('pay')}}]),
   !js.length?h('p',{class:'empty'},'No jobs yet. Tap + to create your first one.'):v=='icons'?h('div',{class:'grid'},js.map(jobCard)):h('div',{class:'card tw'},tbl(Object.assign(['Job','Rate','This week'],{n:3}),js.map(jobRow))));
  fab('New job',function(){jobForm()})}
@@ -1650,7 +1695,7 @@ function payPage(){var m=$('#m'),all=(D.payslips||[]).slice(),ys=[],js=[];
  var ps=sorted(all.filter(function(p){return(PY=='all'||p.year==PY)&&(PJ=='all'||p.job==PJ)}),'pay',PAF),v=view('pay','list');
  function pAct(p){return[{t:'Check',ic:'check',c:'o',fn:function(){checkView(p)}},EDIT(function(){payEdit(p)}),DEL(function(){if(confirm('Delete this payslip? The PDF is moved to your Drive bin. Its salary entry stays in your salaries log.'))api('delPayslip',p.row,p.id)})]}
  var cols=['Payslip','Job','Pay date','Salary'];cols.n=3;
- m.append(backL('Jobs','jobs'),head(h('h1',null,'Payslips'),ps.length+(ps.length==1?' payslip':' payslips')+(PY=='all'?' across all years':' in '+PY)+(PJ=='all'?'':' · '+PJ),function(){return[[{t:'Add Payslip',ic:'plus',fn:payForm},{t:'Download as ZIP',ic:'dl',fn:function(){dlZip(ps,(PY=='all'?'all years':PY)+(PJ=='all'?'':' '+PJ))}}],
+ m.append(backL('Jobs','jobs'),head(h('h1',null,'Payslips'),ps.length+(ps.length==1?' payslip':' payslips')+(PY=='all'?' across all years':' in '+PY)+(PJ=='all'?'':' · '+PJ),function(){return[[{t:'Download as ZIP',ic:'dl',fn:function(){dlZip(ps,(PY=='all'?'all years':PY)+(PJ=='all'?'':' '+PJ))}}],
    [pick('Year','cal','All years',ys.map(function(y){return[y,y]}),PY,function(x){PY=x}),pick('Job','brief','All jobs',js.map(function(x){return[x,x]}),PJ,function(x){PJ=x})],viewItems('pay','list'),sortItems('pay',PAF)]}),
   !ps.length?h('div',{class:'card'},h('p',{class:'empty'},all.length?'No payslips match these filters.':'No payslips yet. Tap + to upload your first PDF.')):v=='icons'
    ?h('div',{class:'tiles'},ps.map(function(p){return swp(ck(h('div',{class:'card tile'+wmc(payLogo(p)),style:wms(payLogo(p)),'data-wmk':wmd(payLogo(p)),'aria-label':'Open '+p.title},pl(p,'big'),h('b',{class:'el2'},p.title),h('span',{class:'mu el'},p.job||''),h('b',{class:'hl'},fd(p.date)),paySal(p)!=null?h('b',{class:'hl'},money(paySal(p))):null,slipBadge(p)),function(){viewPay(p)}),pAct(p),{menu:1})}))
@@ -1664,7 +1709,7 @@ function savPage(){var m=$('#m'),all=D.savings.slice(),ys=[];
  function sAct(e){return[EDIT(function(){savForm(e)}),DEL(function(){del('Savings Log',e.row,'saving')})]}
  var cols=['Date','Amount (£)','Amount (₹)','Rate'];cols.n=1;var flt=SY!='all'||SM!='all';var rt=function(e){return e.rate?'1 £ = ₹'+(+e.rate).toFixed(2):'—'};
  var sub=(SM=='all'?'All months':MN[SM-1])+' '+(SY=='all'?'all years':SY);
- m.append(head(h('h1',null,'Savings'),(SM=='all'?'All months':MN[SM-1])+' · '+(SY=='all'?'all years':SY),function(){return[[{t:'Add Saving',ic:'plus',fn:function(){savForm()}},{t:'Download Data',ic:'dl',fn:function(){var L=ls.slice().sort(function(a,b){return a.date<b.date?-1:1});
+ m.append(head(h('h1',null,'Savings'),(SM=='all'?'All months':MN[SM-1])+' · '+(SY=='all'?'all years':SY),function(){return[[{t:'Download Data',ic:'dl',fn:function(){var L=ls.slice().sort(function(a,b){return a.date<b.date?-1:1});
    dlTable({name:'Savings',title:'Savings',sub:sub,file:'Savings '+sub,empty:'No savings in this view to download',cols:[{t:'Date',w:16,f:fd},{t:'Amount (GBP)',w:16,num:1,z:'£#,##0.00',f:money},{t:'Amount (INR)',w:18,num:1,z:'#,##0.00',f:function(v){return 'Rs '+(+v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}},{t:'GBP to INR rate',w:16,num:1,z:'0.0000',f:function(v){return(+v).toFixed(4)}}],
    rows:L.map(function(e){return[e.date,e.amount,e.inr==null?'':e.inr,e.rate||'']}),total:['Total',sum(L,'amount'),sum(L,'inr'),'']})}}],
    [pick('Year','cal','All years',ys.map(function(y){return[y,y]}),SY,function(x){SY=x}),pick('Month','cal','All months',MN.map(function(n,i){return[i+1,n]}),SM,function(x){SM=x})],viewItems('sav','list'),sortItems('sav',SVF)]}),
@@ -1789,7 +1834,7 @@ function rotaPage(){var m=$('#m');RD=RD||TODAY;RM=RM||RD.slice(0,7);var y=+RM.sl
  var w0=mon(RD),w1=(function(){var x=dt(w0);x.setDate(x.getDate()+6);return ds(x)})(),wk=D.jobs.map(function(j){var lg=sum(j.entries.filter(function(e){return e.date>=w0&&e.date<=w1}),'hours'),
    pl=(D.rota||[]).filter(function(p){return p.sheet==j.sheet&&p.date>=w0&&p.date<=w1}).reduce(function(s,p){return s+planHrs(p)},0);return{j:j,lg:lg,pl:pl}}).filter(function(x){return x.lg||x.pl||x.j.target});
  var up=(D.rota||[]).filter(function(p){return p.date>=TODAY}).sort(function(a,b){return(a.date+a.start)<(b.date+b.start)?-1:1}).slice(0,8);
- m.append(backL('Jobs','jobs'),head(h('h1',null,'Rota'),'Your planned and logged shifts',function(){return[[{t:'Plan Shift',ic:'plus',fn:function(){planForm(null,RD>=TODAY?RD:TODAY)}},{t:'Full Calendar',ic:'cal',d:'Day view with your shifts by time',fn:function(){openCal(RD,1)}},{t:'Add to iPhone Calendar',ic:'cal',d:'Upcoming planned shifts, once',fn:icsExport},{t:'Subscribe in Calendar',ic:'cal',d:'Keeps your Calendar app up to date',fn:calSubscribe}],[{t:'Go to Today',ic:'cal',fn:function(){RD=TODAY;RM=TODAY.slice(0,7);render()}}]]}),
+ m.append(backL('Jobs','jobs'),head(h('h1',null,'Rota'),'Your planned and logged shifts',function(){return[[{t:'Plan Shift',ic:'plus',fn:function(){planForm(null,RD>=TODAY?RD:TODAY)}},{t:'Add to iPhone Calendar',ic:'cal',d:'Upcoming planned shifts, once',fn:icsExport},{t:'Subscribe in Calendar',ic:'cal',d:'Keeps your Calendar app up to date',fn:calSubscribe}],[{t:'Go to Today',ic:'cal',fn:function(){RD=TODAY;RM=TODAY.slice(0,7);render()}}]]}),
   h('div',{class:'card rcc'},h('div',{class:'rnav'},nb('‹','Previous month',function(){shift(-1)}),h('b',null,ml(RM,1)),nb('›','Next month',function(){shift(1)})),grid,
    h('div',{class:'rleg mu'},h('span',null,h('i',{class:'lg'}),'Logged'),h('span',null,h('i',{class:'pl'}),'Planned'))),
   h('div',{class:'gh'},RD==TODAY?'Today · '+fd(RD,1):fd(RD,1)),
