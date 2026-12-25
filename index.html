@@ -987,8 +987,9 @@ window.bakRow=function(){var b=h('button',{type:'button',class:'wrow'},h('span',
 var PAYD={},PFROM={};try{PAYD=JSON.parse(localStorage.getItem('wp_payd')||'{}')||{}}catch(e){}try{PFROM=JSON.parse(localStorage.getItem('wp_pfrom')||'{}')||{}}catch(e){}
 /* The counting rule for a job: a day of the month (d) and how many months before the payday's month it is (k).
    e.g. a 22 Jan payday that counts from 6 Dec 2026 is d=6, k=1, so a 19 Feb payday counts from 6 Jan. k=null means "the d-th just before the payday". */
-function fromOf(sheet,c){var L=PFROM[sheet],d,k=null;if(L&&typeof L=='object'){d=+L.d;k=L.k==null?null:+L.k}else{d=+L||+(c&&c.from);if(c&&c.back!=null&&!L)k=+c.back}
- if(!(d>=1&&d<=31))d=28;if(!(k>=0&&k<=3))k=null;return{d:d,k:k}}
+function fromOf(sheet,c){var L=PFROM[sheet],d,k=null,ed=null,ek=null;if(L&&typeof L=='object'){d=+L.d;k=L.k==null?null:+L.k;ed=L.ed==null?null:+L.ed;ek=L.ek==null?null:+L.ek}
+ else{d=+L||+(c&&c.from);if(c&&!L){if(c.back!=null)k=+c.back;if(c.till!=null)ed=+c.till;if(c.tillBack!=null)ek=+c.tillBack}}
+ if(!(d>=1&&d<=31))d=28;if(!(k>=0&&k<=3))k=null;if(!(ed>=1&&ed<=31)||!(ek>=-1&&ek<=3)){ed=null;ek=null}return{d:d,k:k,ed:ed,ek:ek}}
 function paydLoad(){google.script.run.withSuccessHandler(function(p){PAYD=p||{};try{localStorage.setItem('wp_payd',JSON.stringify(PAYD))}catch(e){}if(V=='home'||V.indexOf('job:')==0)render()}).withFailureHandler(function(){}).getPaydays()}
 var PFREQ=[['weekly','Every week'],['fortnightly','Every 2 weeks'],['4weekly','Every 4 weeks'],['monthly-date','Monthly, same date'],['monthly-lastfri','Monthly, last Friday'],['monthly-lastwork','Monthly, last working day']];
 function pdAdj(d,c){if(c.wk&&c.f=='monthly-date'){var g=d.getDay();if(g==6)d.setDate(d.getDate()-1);else if(g==0)d.setDate(d.getDate()-2)}return d}
@@ -999,8 +1000,9 @@ function pdMonth(c,y,m){var last=new Date(y,m+1,0);if(c.f=='monthly-date'){var d
 function pdDay(y,m,d){return new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate()))}   // e.g. the 31st becomes the 30th in a 30-day month
 function ordN(d){return d+(d%10==1&&d!=11?'st':d%10==2&&d!=12?'nd':d%10==3&&d!=13?'rd':'th')}
 function pdStart(n,from){var s=pdDay(n.getFullYear(),n.getMonth(),from);if(s>n)s=pdDay(n.getFullYear(),n.getMonth()-1,from);return s}
-/* the shifts a payday counts: from the start date up to and including the payday */
-function pdPeriod(n,R){var st=R.k==null?pdStart(n,R.d):pdDay(n.getFullYear(),n.getMonth()-R.k,R.d);if(st>n)st=pdStart(n,R.d);return{s:st,e:new Date(n)}}
+/* the shifts a payday counts: from the start date up to the end date (the payday itself unless you picked another) */
+function pdPeriod(n,R){var st=R.k==null?pdStart(n,R.d):pdDay(n.getFullYear(),n.getMonth()-R.k,R.d);if(st>n)st=pdStart(n,R.d);
+ var en=R.ed==null?new Date(n):pdDay(n.getFullYear(),n.getMonth()-R.ek,R.ed);if(en<st)en=new Date(n);return{s:st,e:en}}
 function payNext(c){if(!c||!c.f)return null;var t=dt(TODAY);
  if(c.f=='list'){var L=(c.dates||[]).slice().sort(),n=L.filter(function(d){return d>=TODAY})[0];if(!n)return null;return{n:dt(n)}}
  if(c.f.indexOf('monthly')==0){var y=t.getFullYear(),m=t.getMonth(),n2=pdMonth(c,y,m);if(n2<t)n2=pdMonth(c,y,m+1);return{n:n2}}
@@ -1042,19 +1044,21 @@ function readCalendar(file,done){var mime=file.type||(/\.pdf$/i.test(file.name)?
 function paydayForm(j){var c=PAYD[j.sheet]||{},o=h('div',{class:'ov'}),md=h('div',{class:'md pdm'}),
  dates=c.f=='list'?(c.dates||[]).slice():(function(){var r=payNext(c);return r?[ds(r.n)]:[]})(),
  R0=fromOf(j.sheet,c),nx0=dates.filter(function(d){return d>=TODAY}).sort()[0],
-  fr=h('input',{type:'date','aria-label':'Count hours and shifts from'});fr.value=ds(pdPeriod(nx0?dt(nx0):dt(TODAY),R0).s);
+  fr=h('input',{type:'date','aria-label':'Count hours and shifts from'}),to=h('input',{type:'date','aria-label':'Count hours and shifts till'});
+ (function(){var P0=pdPeriod(nx0?dt(nx0):dt(TODAY),R0);fr.value=ds(P0.s);to.value=ds(P0.e)})();
  /* the date you picked becomes the rule: its day of the month, and how many months it is before the next payday's month */
  function rule(){var nx=dates.filter(function(d){return d>=TODAY}).sort()[0];if(!fr.value)return R0;var p=dt(fr.value);if(!nx)return{d:p.getDate(),k:null};
-  var n=dt(nx),k=(n.getFullYear()*12+n.getMonth())-(p.getFullYear()*12+p.getMonth());return{d:p.getDate(),k:k>=0&&k<=3?k:null,bad:p>n?'after':k>3?'far':''}}
+  var n=dt(nx),mi=function(x){return x.getFullYear()*12+x.getMonth()},k=mi(n)-mi(p),R={d:p.getDate(),k:k>=0&&k<=3?k:null,ed:null,ek:null,bad:p>n?'after':k>3?'far':''};
+  if(to.value&&!R.bad){var q=dt(to.value),ek=mi(n)-mi(q);if(q<p)R.bad='endfirst';else if(ek<-1||ek>3)R.bad='endfar';else if(ds(q)!=nx){R.ed=q.getDate();R.ek=ek}}return R}
  function fromDay(){return rule().d}
  var chips=h('div',{class:'pdc'}),nd=h('input',{type:'date','aria-label':'Add a pay date'}),add=h('button',{type:'button',class:'btn g'},'Add'),info=h('div',{class:'mu pdi'});
  function draw(){dates.sort();chips.innerHTML='';var fut=dates.filter(function(d){return d>=TODAY});
   dates.forEach(function(d){var x=h('button',{type:'button',class:'pdk'+(d<TODAY?' old':''),'aria-label':'Remove '+fd(d)},dt(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'}),h('span',{'aria-hidden':'true'},'×'));x.onclick=function(){dates.splice(dates.indexOf(d),1);draw()};chips.append(x)});
   var nx=fut[0],tx=dates.length?fut.length+' upcoming':'No pay dates yet. Add your next payday, and more if you know them.';
-  if(nx){var R=rule();if(R.bad){info.textContent=R.bad=='after'?'Pick a start date on or before the next payday ('+fd(nx)+').':'Pick a start date within 3 months before the next payday.';return}
+  if(nx){var R=rule();if(R.bad){info.textContent=R.bad=='after'?'Pick a start date on or before the next payday ('+fd(nx)+').':R.bad=='endfirst'?'The "till" date must be on or after the start date.':R.bad=='endfar'?'Pick a "till" date near the next payday.':'Pick a start date within 3 months before the next payday.';return}
    var P=pdPeriod(dt(nx),R),m=R.k==0?'the same month as the payday':R.k==1?'the month before the payday':R.k+' months before the payday';
-   tx+=' · the '+fd(nx)+' payday counts shifts from '+fd(ds(P.s))+' to '+fd(ds(P.e))+'.'+(R.k==null?'':' Later paydays do the same: from the '+ordN(R.d)+' of '+m+', up to the payday.')}info.textContent=tx}
- add.onclick=function(){if(!nd.value)return;if(dates.indexOf(nd.value)<0)dates.push(nd.value);nd.value='';draw()};fr.onchange=draw;fr.oninput=draw;
+   tx+=' · the '+fd(nx)+' payday counts shifts from '+fd(ds(P.s))+' to '+fd(ds(P.e))+'.'+(R.k==null?'':' Later paydays do the same: from the '+ordN(R.d)+' of '+m+', till '+(R.ed==null?'the payday':'the '+ordN(R.ed)+(R.ek==0?' of the payday month':R.ek==1?' of the month before':R.ek==-1?' of the month after':' '+R.ek+' months before'))+'.')}info.textContent=tx}
+ add.onclick=function(){if(!nd.value)return;if(dates.indexOf(nd.value)<0)dates.push(nd.value);nd.value='';draw()};fr.onchange=draw;fr.oninput=draw;to.onchange=draw;to.oninput=draw;
  var fi=h('input',{type:'file',accept:'application/pdf,image/*',style:'display:none'}),up=h('button',{type:'button',class:'pdup'},h('span',{class:'gi',style:'background:linear-gradient(135deg,#0a84ff,#5e5ce6)','aria-hidden':'true'},'▦'),
   h('span',{class:'wrt'},'Upload payroll calendar',h('small',null,'PDF or photo · every pay date is filled in for you')),h('span',{class:'mu'},'›')),pick=h('div',{class:'pdpick'});
  up.onclick=function(){fi.click()};
@@ -1065,14 +1069,14 @@ function paydayForm(j){var c=PAYD[j.sheet]||{},o=h('div',{class:'ov'}),md=h('div
  fi.onchange=function(){var f=fi.files[0];fi.value='';if(!f)return;readCalendar(f,function(G,how){if(G.length==1)return use(G[0],how);
   pick.innerHTML='';pick.append(h('b',null,'This calendar has '+G.length+' pay groups. Which is yours?'),h('div',{class:'pdc'},G.map(function(g){var b=h('button',{type:'button',class:'pdk'},g.name+' · '+g.dates.length);b.onclick=function(){use(g,how)};return b})))})};
  var save=h('button',{type:'button',class:'btn'},'Save');save.onclick=function(){if(nd.value&&dates.indexOf(nd.value)<0)dates.push(nd.value);if(!dates.length){toast('Add at least one pay date',1);return}
-  var Rw=rule();if(Rw.bad){toast(Rw.bad=='after'?'The start date must be on or before the next payday':'Pick a start date within 3 months before the next payday',1);return}var want=Rw.d;PFROM[j.sheet]={d:Rw.d,k:Rw.k};try{localStorage.setItem('wp_pfrom',JSON.stringify(PFROM))}catch(e){}
+  var Rw=rule();if(Rw.bad){toast(info.textContent,1);return}var want=Rw.d;PFROM[j.sheet]={d:Rw.d,k:Rw.k,ed:Rw.ed,ek:Rw.ek};try{localStorage.setItem('wp_pfrom',JSON.stringify(PFROM))}catch(e){}
   google.script.run.withSuccessHandler(function(p){PAYD=p||{};try{localStorage.setItem('wp_payd',JSON.stringify(PAYD))}catch(e){}o.remove();render();var i=payInfo(j),got=PAYD[j.sheet]&&+PAYD[j.sheet].from;
    if(got&&got!=want)toast('Saved here. To keep it on other devices too, paste the latest Code.gs into Apps Script and deploy a new version',1);
-   else toast(i?'Counting '+i.range+' · next payday '+fd(i.next,1):'Saved. Add an upcoming date to see the countdown')}).withFailureHandler(function(e){toast(e.message,1)}).setPayday(j.sheet,{f:'list',dates:dates,from:want,back:Rw.k})};
+   else toast(i?'Counting '+i.range+' · next payday '+fd(i.next,1):'Saved. Add an upcoming date to see the countdown')}).withFailureHandler(function(e){toast(e.message,1)}).setPayday(j.sheet,{f:'list',dates:dates,from:want,back:Rw.k,till:Rw.ed,tillBack:Rw.ek})};
  var rm=PAYD[j.sheet]?h('button',{type:'button',class:'nlink',style:'color:#ff3b30;margin:0 auto 0 0'},'Remove'):null;
  if(rm)rm.onclick=function(){google.script.run.withSuccessHandler(function(p){PAYD=p||{};try{localStorage.setItem('wp_payd',JSON.stringify(PAYD))}catch(e){}o.remove();render()}).setPayday(j.sheet,null)};
  md.append(h('h3',null,'Payday · '+j.name),up,fi,pick,h('div',{class:'pdg'},h('label',null,'Pay dates'),h('div',{class:'row',style:'gap:8px'},nd,add),chips),
-  h('label',null,'Count hours and shifts from',fr),info,
+  h('div',{class:'row pdft',style:'gap:10px'},h('label',{style:'flex:1;min-width:0'},'Count from',fr),h('label',{style:'flex:1;min-width:0'},'Count till',to)),info,
   h('div',{class:'row',style:'gap:8px;align-items:center'},rm,h('button',{type:'button',class:'btn g',onclick:function(){o.remove()}},'Cancel'),save));
  o.append(md);o.onclick=function(e){if(e.target==o)o.remove()};document.body.append(o);draw()}
 
