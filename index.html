@@ -517,9 +517,33 @@ html[data-theme=dark] #aiw .aiin textarea{background:rgba(58,58,64,.55);box-shad
 .nbar.nsc::before{opacity:1}
 .nbar{isolation:isolate}
 .aibk svg{fill:none!important;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* shrinking tab bar */
+#dk button .dkl,#dk button>svg{transition:opacity .25s,transform .38s cubic-bezier(.2,.9,.25,1)}
+#dk{transform-origin:50% 100%;transition:scale .38s cubic-bezier(.2,.9,.25,1),translate .38s cubic-bezier(.2,.9,.25,1)}
+body.tbmin #dk{scale:.8;translate:0 10px}
+body.tbmin #dk button .dkl{opacity:0}
+body.tbmin #dk button>svg{transform:translateY(7px) scale(1.1)}
+.nfab.fab,.aifab{transition:bottom .38s cubic-bezier(.2,.9,.25,1),transform .2s}
+body.tbmin .nfab.fab{bottom:calc(72px + env(safe-area-inset-bottom))}
+body.tbmin .aifab{bottom:calc(140px + env(safe-area-inset-bottom))!important}
+/* loading placeholders */
+.skl{padding:6px 0}
+.skl i{display:block;border-radius:22px;background:color-mix(in srgb,var(--tx) 7%,transparent);position:relative;overflow:hidden}
+.skl i::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--bgc) 55%,transparent),transparent);animation:skl 1.4s ease-in-out infinite}
+@keyframes skl{to{transform:translateX(100%)}}
+.skl .s1{height:26px;width:62%;border-radius:9px;margin:10px 0 8px}.skl .s2{height:16px;width:38%;border-radius:7px;margin-bottom:18px}
+.skl .s3{height:246px;margin-bottom:14px}.skl .sg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.skl .sg i{height:148px}.skl .sg .w{grid-column:1/-1;height:110px}
+@media (prefers-reduced-motion:reduce){.skl i::after{animation:none}}
+/* bottom sheets */
+.ov.sheet{place-items:end center;padding:0 0 var(--kb,0px);transition:padding .25s}
+.ov.sheet>.md{width:100%;max-width:560px;border-radius:30px 30px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));max-height:calc(92vh - var(--kb,0px));animation:shup .42s cubic-bezier(.2,.9,.25,1);box-shadow:0 -10px 40px rgba(0,0,0,.18)}
+.shh{width:38px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--tx) 22%,transparent);margin:0 auto 6px;touch-action:none}
+@keyframes shup{from{transform:translateY(100%)}to{transform:none}}
+@media (min-width:700px){.ov.sheet{place-items:center;padding:16px}.ov.sheet>.md{border-radius:30px;padding-bottom:22px}.shh{display:none}}
+.bakm .gl{margin:4px 0}.bakm .thr{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.bakm .thr .tgl{flex:none;width:51px!important;min-width:51px}.bakm .gr .nlink{margin:0;flex:none}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
-<main id="m"><div class="ldr" role="status" aria-live="polite"><div class="ldc" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading your workbook…</p></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
+<main id="m"><div class="skl" role="status" aria-label="Loading your workbook"><i class="s1"></i><i class="s2"></i><i class="s3"></i><div class="sg"><i></i><i></i><i class="w"></i><i></i><i></i></div></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button></div><div id="tt"></div>
 <script src="shim.js"></script>
 <script>
 ['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
@@ -840,6 +864,49 @@ function aiSetup(){var inp=h('input',{type:'password',placeholder:'Paste your ke
   h('p',{class:'mu',style:'font-size:.78rem'},'Each question sends a text summary of your Shiftly data (shifts, pay, expenses, savings, rota and notes from the last 18 months) to Google. On Gemini\'s free tier Google may use what\'s sent to improve its products.'))}
 function aiKeyForm(){AIR=false;render()}
 
+/* ---------- Shrinking tab bar, like iOS 26 ----------
+   Scrolling down shrinks the bar to a smaller pill (labels tucked away); scrolling up, reaching the top, or tapping it brings it back. */
+(function(){var y0=scrollY,acc=0;function set(on){document.body.classList.toggle('tbmin',on)}
+ addEventListener('scroll',function(){var y=scrollY,d=y-y0;y0=y;if(y<40){acc=0;set(false);return}
+  if((d>0&&acc<0)||(d<0&&acc>0))acc=0;acc+=d;if(acc>24)set(true);else if(acc<-18)set(false)},{passive:true});
+ document.addEventListener('click',function(e){if(document.body.classList.contains('tbmin')&&e.target.closest&&e.target.closest('#dk')){set(false)}},true);
+ window.tbReset=function(){acc=0;y0=scrollY;set(false)}})();
+/* ---------- Bottom sheets ----------
+   Every form popup slides up from the bottom with a handle. Drag it down (or tap outside) to close.
+   It lifts above the iPhone keyboard so the field you're typing in stays visible. */
+(function(){function skip(o){return o.classList.contains('busy')||o.classList.contains('wgo')||o.classList.contains('srch')||o.classList.contains('ical')}
+ function make(o){var md=[].filter.call(o.children,function(c){return c.classList&&c.classList.contains('md')})[0];if(!md||skip(o)||o.classList.contains('sheet'))return;
+  o.classList.add('sheet');md.prepend(h('div',{class:'shh','aria-hidden':'true'}));
+  var y0=0,dy=0,on=0,t0=0;
+  md.addEventListener('touchstart',function(e){if(e.touches.length!=1)return;var inField=e.target.closest('input,select,textarea');if(inField)return;
+   if(md.scrollTop>0&&!e.target.closest('.shh'))return;y0=e.touches[0].clientY;dy=0;on=1;t0=Date.now();md.style.transition='none'},{passive:true});
+  md.addEventListener('touchmove',function(e){if(!on)return;dy=e.touches[0].clientY-y0;if(dy<=0){md.style.transform='';return}
+   e.preventDefault();md.style.transform='translateY('+dy+'px)';o.style.backgroundColor='rgba(10,12,30,'+Math.max(.05,.35-dy/900)+')'},{passive:false});
+  function end(){if(!on)return;on=0;var v=dy/Math.max(1,Date.now()-t0);md.style.transition='transform .28s cubic-bezier(.2,.9,.25,1)';
+   if(dy>110||v>.6){md.style.transform='translateY(110%)';setTimeout(function(){o.remove()},240)}else{md.style.transform='';o.style.backgroundColor=''}}
+  md.addEventListener('touchend',end);md.addEventListener('touchcancel',end)}
+ new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType==1&&n.classList.contains('ov'))make(n)})})}).observe(document.body,{childList:true});
+ function kb(){var vv=window.visualViewport;if(!vv)return;var k=Math.max(0,innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--kb',k+'px')}
+ if(window.visualViewport){visualViewport.addEventListener('resize',kb);visualViewport.addEventListener('scroll',kb)}})();
+/* ---------- Backups, from the profile panel ---------- */
+function bakSheet(){document.querySelectorAll('.gp').forEach(function(x){x.remove()});var o=h('div',{class:'ov'}),md=h('div',{class:'md bakm'}),body=h('div',null,loader('Checking your backups'));
+ md.append(h('h3',null,'Backups'),body,h('div',{class:'row',style:'justify-content:flex-end'},h('button',{class:'btn g',type:'button',onclick:function(){o.remove()}},'Done')));o.append(md);
+ o.onclick=function(e){if(e.target==o)o.remove()};document.body.append(o);
+ function fail(e){busyOff();body.innerHTML='';body.append(h('p',{class:'mu'},e&&e.message||'Could not reach your backups.'))}
+ function draw(B){busyOff();body.innerHTML='';var sw=h('input',{type:'checkbox',class:'tgl',role:'switch','aria-label':'Weekly backup'});sw.checked=!!B.auto;
+  sw.onchange=function(){busy(sw.checked?'Turning on weekly backups':'Turning off weekly backups');google.script.run.withSuccessHandler(draw).withFailureHandler(fail).setAutoBackup(sw.checked)};
+  var now=h('button',{class:'btn',type:'button',style:'width:100%'},'Back up now');now.onclick=function(){busy('Copying your workbook to Drive');google.script.run.withSuccessHandler(function(b){draw(b);toast('Backup saved to Drive')}).withFailureHandler(fail).backupNow()};
+  body.append(h('div',{class:'gl'},h('label',{class:'thr'},h('span',null,'Weekly backup',h('small',{class:'mu',style:'display:block;font-size:.78rem'},'Every Sunday morning · newest 10 kept')),sw)),now,
+   h('div',{class:'gh'},'Saved backups ('+B.list.length+')'),
+   B.list.length?h('div',{class:'gl'},B.list.map(function(x){var d=new Date(x.date),rb=h('button',{type:'button',class:'nlink'},'Restore');
+    rb.onclick=function(){if(!confirm('Restore the backup from '+d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'?\n\nEverything in your sheet goes back to how it was then. A "before restore" copy of how it is now is saved first, so you can undo this.'))return;
+     busy('Restoring your workbook');google.script.run.withSuccessHandler(function(dd){busyOff();o.remove();D=dd;render();toast('Restored. A copy from before is in Backups')}).withFailureHandler(fail).restoreBackup(x.id)};
+    return h('div',{class:'gr ni'},h('div',{class:'gt2'},d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),
+     h('small',null,x.kind=='weekly'?'Weekly':x.kind=='restore'?'Saved before a restore':'Backed up by you')),rb)})):h('p',{class:'mu'},'No backups yet. Tap Back up now to make the first one.'),
+   h('a',{href:B.folder,target:'_blank',rel:'noopener',class:'nlink',style:'display:inline-flex;margin-top:4px'},'Open the backups folder in Drive ↗'))}
+ google.script.run.withSuccessHandler(draw).withFailureHandler(fail).listBackups()}
+window.bakRow=function(){var b=h('button',{type:'button',class:'wrow'},h('span',{class:'gi',style:'background:linear-gradient(135deg,#30d158,#00c7be)','aria-hidden':'true'},'⟲'),h('span',{class:'wrt'},'Backups',h('small',null,'Weekly copy to your Drive · restore any time')),h('span',{class:'mu'},'›'));b.onclick=bakSheet;return b};
+
 function home(){var m=$('#m'),A=salAgg(),SV=sum(D.savings||[],'amount'),now=TODAY.slice(0,7),R=h('div',{class:'ios'});
  R.append(h('h1',{class:'lt'},h('span',{id:'gr'},greet())),h('p',{class:'ld'},dt(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})));
  R.append(walletStack(A,SV,HM&&HM<=now?HM:now));
@@ -874,9 +941,6 @@ function salAgg(){var A={m:{},e:0,h:0,x:0,n:0,eh:0,hol:0};(D.salaries||[]).forEa
  if(s.type=='holiday'){o.hol+=s.amount;A.hol+=s.amount;return}
  o.e+=s.amount;o.h+=s.hours||0;A.e+=s.amount;A.h+=s.hours||0;A.n++;if(s.hours)A.eh+=s.amount});return A}
 function homeAll(R,A,SV){var net=A.e-A.x,rate=A.e>0?Math.max(0,Math.min(100,net/A.e*100)):0,now=TODAY.slice(0,7),Y=+now.slice(0,4),M=+now.slice(5);
- R.append(h('div',{class:'bigc rv'},h('span',{class:'mu'},'Net left after all expenses'),h('b',null,N(net,'m')),h('span',{class:'mu'},'All your salaries, minus the expenses in your salaries log'),
-  h('div',{class:'bar',style:'margin-top:18px'},h('i',{style:'width:'+rate+'%;background:var(--gr);box-shadow:none'})),
-  h('div',{class:'mu',style:'display:flex;justify-content:space-between'},h('span',null,'Share left over'),h('span',null,A.e>0?Math.round(rate)+'%':'-'))));
  var src=A.n?'From your salaries log':'Add salaries to see this';
  R.append(grp('All time',[row('£','#34c759','Total earned',A.n?(A.hol?'Sum of your regular salaries':'Sum of all your salaries'):src,N(A.e,'m')),A.hol?row('☀','#ff9f0a','Holiday pay','Not included in Total earned',N(A.hol,'m')):null,row('◷','#007aff','Hours worked',src,N(A.h,'h')),row('↑','#ff9500','Spent',src,N(A.x,'m')),row('◆','#af52de','Total saved',(D.savings||[]).length?'All entries in your Savings tab':'No savings added yet',N(SV,'m'))].filter(Boolean)));
  if(A.n){var ks=[];for(var i=5;i>=0;i--)ks.push(ds(new Date(Y,M-1-i,1)).slice(0,7));
@@ -1900,7 +1964,7 @@ function hs(){return history.state&&history.state.sh?history.state:null}
 function go(v,pop,y){if(V=='note'&&v!='note')noteFlush();if(!pop&&v!==V){try{history.replaceState({sh:1,v:V,d:(hs()||{d:0}).d,y:scrollY},'');history.pushState({sh:1,v:v,d:(hs()||{d:0}).d+1,y:0},'')}catch(e){}}
  if(SWB){var mm=$('#m');mm.style.transition='none';mm.style.transform='';mm.style.opacity='';mm.classList.remove('swd')}
  PGD=SWB?'none':pop?'back':(ROOTS.indexOf(v)>=0&&tabOf(v)!=tabOf(V))||v==V?'tab':(ROOTS.indexOf(v)>=0?'back':'fwd');SWB=0;
- V=v;PG=true;closeMenu();render();scrollTo(0,y||0)}
+ V=v;PG=true;closeMenu();render();scrollTo(0,y||0);if(window.tbReset)tbReset()}
 try{if(!hs())history.replaceState({sh:1,v:V,d:0,y:0},'')}catch(e){}
 addEventListener('popstate',function(e){var st=e.state&&e.state.sh?e.state:{v:'home',y:0};
  document.querySelectorAll('.ov,.gp,.pv').forEach(function(o){o.remove()});go(st.v,1,st.y)});
