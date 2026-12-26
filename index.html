@@ -766,11 +766,11 @@ var RATEH={};try{RATEH=JSON.parse(localStorage.getItem('wp_rateh')||'{}')||{}}ca
 function rateLoad(){google.script.run.withSuccessHandler(function(h){RATEH=h||{};try{localStorage.setItem('wp_rateh',JSON.stringify(RATEH))}catch(e){}if(V.indexOf('job:')==0)render()}).withFailureHandler(function(){}).getRateHist()}
 function rateHistText(j){var L=(RATEH[j.sheet]||[]).slice().sort(function(a,b){return a.from<b.from?-1:1});if(!L.length)return'';
  return L.map(function(c){return money(c.prev)+' → '+money(c.rate)+' from '+fd(c.from)}).join(' · ')}
-function jobForm(j){var flds=[{k:'name',label:'Job name',type:'text',val:j&&j.name,dis:j&&j.core},{k:'rate',label:'Hourly rate (£)',type:'number',val:j&&j.rate}];
+function jobForm(j){var flds=(j?[]:[{k:'name',label:'Job name',type:'text'}]).concat([{k:'rate',label:'Hourly rate (£)',type:'number',val:j&&j.rate}]);
  if(j)flds.push({k:'rateFrom',label:'New rate applies from',type:'date',val:TODAY},{k:'rateOld',label:'Shifts before that date',opts:['Keep the old rate','Use the new rate too (fixing a mistake)']});
  flds=flds.concat([{k:'target',label:'Weekly target (hours)',type:'number',val:j?j.target:''},{k:'site',label:'Company website (optional, finds the logo for you)',type:'text',val:j&&j.site,ph:'e.g. coop.co.uk'}]).concat(logoFields(j&&j.logo));
  var hist=j?rateHistText(j):'';
- var v=form(j?'Edit job':'New job',flds,function(r){if(j){if(Math.abs((+r.rate||0)-(+j.rate||0))<1e-9||r.rateOld!='Keep the old rate')r.rateFrom='';delete r.rateOld}
+ var v=form(j?'Edit job':'New job',flds,function(r){if(j){r.name=j.name;if(Math.abs((+r.rate||0)-(+j.rate||0))<1e-9||r.rateOld!='Keep the old rate')r.rateFrom='';delete r.rateOld}
    withLogo(r,function(r){api('saveJob',j?j.sheet:null,r);if(j&&r.rateFrom)setTimeout(rateLoad,2500)})},
   h('div',{class:'mu'},j?(hist?'Pay rises: '+hist:''):'A new tab called "<name> Log" is created in your sheet.'));
  /* the "applies from" questions only show once you change the rate */
@@ -1841,6 +1841,9 @@ function logoView(o){var big=logo(o.src,o.name,'xl'),pick=h('input',{type:'file'
  var bar=h('div',{class:'lvb'},ib('edit',o.src?'Change logo':'Add logo',function(){pick.click()}),o.onDel?ib('del','Remove logo',function(){if(confirm('Remove this logo?')){close();o.onDel()}}):null);
  ov.append(h('div',{class:'lvc'},h('button',{type:'button',class:'btn g lvx',onclick:close},'Done'),big,h('h3',null,o.name),h('p',{class:'mu'},o.note||''),bar,pick));
  ov.addEventListener('click',function(e){if(e.target==ov)close()});document.body.append(ov)}
+function renameJob(j){form('Rename job',[{k:'name',label:'Job name',type:'text',val:j.name}],function(r){var n=String(r.name||'').replace(/\s+/g,' ').trim();
+ if(!n)return toast('Enter a name',1);if(n==j.name)return;if(D.jobs.some(function(x){return x!==j&&x.name.toLowerCase()==n.toLowerCase()}))return toast('You already have a job called '+n,1);
+ api('renameJob',j.sheet,n)},h('div',{class:'mu'},'Changes the name everywhere in the app: shifts, rota, salaries and payslips stay linked.'))}
 function jobLogo(j,d){api('saveJob',j.sheet,{name:j.name,rate:j.rate,target:j.target,site:j.site||'',logo:d})}
 function jl(j,cls){var b=logo(j.logo,j.name,cls);b.classList.add('lgk');b.setAttribute('role','button');b.setAttribute('aria-label',j.name+' logo');b.tabIndex=0;
  b.addEventListener('click',function(e){e.stopPropagation();logoView({src:okLogo(j.logo)?j.logo:'',name:j.name,note:okLogo(j.logo)?'':'No logo yet. Tap the pencil to add one.',onFile:function(d){jobLogo(j,d)},onDel:okLogo(j.logo)?function(){jobLogo(j,'')}:null})});
@@ -1866,19 +1869,19 @@ function jobsPage(){var m=$('#m'),js=sorted(D.jobs.slice(),'jobs',JOBF),v=view('
 function jobPage(sh){var j=D.jobs.filter(function(x){return x.sheet==sh})[0],m=$('#m');if(!j)return go('home');
  var es=sorted(j.entries.filter(function(e){return inR(e.date)}),'shifts',SHF),v=view('shifts','list');
  function eAct(e){return[EDIT(function(){entryForm(j,e)}),DEL(function(){del(j.sheet,e.row,'shift')})]}
- var cols=['Date','Start','End','Hours','Earnings'];cols.n=3;var jp=(D.payslips||[]).filter(function(p){return p.job==j.name}).length,jsl=(D.salaries||[]).filter(function(s){return s.sheet==j.sheet}).length;
+ var cols=['Date','Start','End','Hours','Earnings'];cols.n=3;
  if(okLogo(j.logo))fixl().append(h('div',{class:'pwm',style:wms(j.logo),'data-wmk':wmd(j.logo),'aria-hidden':'true'}));
- m.append(head(h('h1',{class:'jt','data-logo':okLogo(j.logo)?j.logo:null},jl(j,'big'),j.name),money(j.rate)+' per hour'+(function(){var L=(RATEH[j.sheet]||[]).slice().sort(function(x,y){return x.from<y.from?-1:1}),c=L[L.length-1];return c?' since '+fd(c.from)+' (was '+money(c.prev)+')':''})()+' · '+label(),function(){var so=sortGet('shifts',SHF),sf=SHF.filter(function(f){return f.k==so.f})[0];return[[{t:'Edit Job',ic:'pen',fn:function(){jobForm(j)}},CLK&&CLK.sheet==j.sheet?{t:'Cancel Clock-in',ic:'cal',red:1,d:'Discard the running timer',fn:function(){if(confirm('Stop the timer without saving a shift?')){CLK=null;clkSave();render()}}}:null],
+ m.append(head(h('h1',{class:'jt','data-logo':okLogo(j.logo)?j.logo:null},jl(j,'big'),j.name),money(j.rate)+' per hour'+(function(){var L=(RATEH[j.sheet]||[]).slice().sort(function(x,y){return x.from<y.from?-1:1}),c=L[L.length-1];return c?' since '+fd(c.from)+' (was '+money(c.prev)+')':''})()+' · '+label(),function(){var so=sortGet('shifts',SHF),sf=SHF.filter(function(f){return f.k==so.f})[0];return[[{t:'Edit Job',ic:'pen',fn:function(){jobForm(j)}},{t:'Rename Job',ic:'pen',fn:function(){renameJob(j)}},CLK&&CLK.sheet==j.sheet?{t:'Cancel Clock-in',ic:'cal',red:1,d:'Discard the running timer',fn:function(){if(confirm('Stop the timer without saving a shift?')){CLK=null;clkSave();render()}}}:null],
   periodItems().concat([subm('Display','grid',view('shifts','list')=='icons'?'Icons':'List',[viewItems('shifts','list')]),subm('Sort By','list',sf?sf.t:'',[sortItems('shifts',SHF)])]),
   [{t:'Notes for this Job',ic:'list',fn:function(){NF=j.sheet;go('notes')}},{t:'Download Data',ic:'dl',fn:function(){exportForm(j,es)}}]]}),
   clockCard(j),
   h('div',{class:'kpis'},[['Hours',sum(es,'hours'),'h'],['Earnings',sum(es,'earn'),'m'],['Shifts',es.length,'i']].map(function(k){return h('div',{class:'card kpi'},h('span',{class:'mu'},k[0]),h('b',{'data-n':k[1],'data-f':k[2]},fmtN(k[1],k[2])))})),
-  links([(function(){var pi=payInfo(j);return{i:'£',c:'#30d158',t:'Payday',s:pi?fd(pi.next,1)+' · '+hrs(pi.hours)+' · '+money(pi.earn)+' ('+pi.range+')':'Set when '+j.name+' pays you',v:pi?pi.when:'',fn:function(){paydayForm(j)}}})(),{i:'▥',c:'#5e5ce6',t:'Summary report',s:j.name+' for a month, a week or your own dates',fn:function(){openReport({job:j.sheet})}},{i:'£',c:'#34c759',t:'Salaries',s:'Monthly pay for '+j.name,v:jsl?String(jsl):'',fn:function(){SLJ=j.sheet;go('sal')}},{i:'▤',c:'#5856d6',t:'Payslips',s:j.name+' payslips',v:jp?String(jp):'',fn:function(){PJ=j.name;PY='all';go('pay')}}]),
+  links([(function(){var pi=payInfo(j);return{i:'£',c:'#30d158',t:'Payday',s:pi?fd(pi.next,1)+' · '+hrs(pi.hours)+' · '+money(pi.earn)+' ('+pi.range+')':'Set when '+j.name+' pays you',v:pi?pi.when:'',fn:function(){paydayForm(j)}}})(),{i:'▥',c:'#5e5ce6',t:'Summary report',s:j.name+' for a month, a week or your own dates',fn:function(){openReport({job:j.sheet})}}]),
   h('h2',null,'Shifts'),
   !es.length?h('div',{class:'card'},h('p',{class:'empty'},'No shifts in this period.')):v=='icons'
    ?h('div',{class:'tiles'},es.map(function(e){return swp(ck(h('div',{class:'card tile'+wmc(j.logo),style:wms(j.logo),'data-wmk':wmd(j.logo),'aria-label':'Edit shift on '+fd(e.date)},h('span',{class:'mu'},fd(e.date,1)),h('b',{class:'tb'},e.start+' – '+e.end),h('span',null,hrs(e.hours)+' · '+money(e.earn))),function(){entryForm(j,e)}),eAct(e),{menu:1})}))
    :h('div',{class:'card tw'},tbl(cols,es.map(function(e){return swp(h('tr',{'aria-label':'Edit shift on '+fd(e.date)},h('td',null,fd(e.date,1)),h('td',null,e.start),h('td',null,e.end),h('td',{class:'n'},hrs(e.hours)),h('td',{class:'n'},money(e.earn))),eAct(e),{tap:function(){entryForm(j,e)}})}))));
- fab('Add',function(){return[[{t:'Add Shift',ic:'plus',fn:function(){entryForm(j)}},{t:'Plan Shift',ic:'cal',d:'Put it on the rota',fn:function(){planForm({sheet:j.sheet})}},{t:'Import Rota',ic:'cal',d:'Screenshot, PDF or Excel',fn:function(){rotaImport(j.sheet)}},{t:'Add Salary',ic:'plus',fn:function(){salForm(j)}}]]},1)}
+ fab('Add shift',function(){entryForm(j)})}
 
 /* ---------- Expenses ---------- */
 function chartItems(){var v=VW.expc=='bar'||VW.expc=='both'?VW.expc:'pie',set=function(x){return function(){VW.expc=x;store('wp_view',VW);render()}};
@@ -2031,19 +2034,6 @@ function planForm(p,date){if(!D.jobs.length)return toast('Add a job first',1);va
   h('div',{class:'mu'},'Planned shifts show on the rota calendar. Once you\'ve worked one, swipe it and tap "Log it" to add it to your shifts.'))}
 function logPlan(p){if(p.date>TODAY&&!confirm('This shift is in the future. Log it as worked anyway?'))return;api('logRota',p.row,p.id)}
 function icsEsc(t){return String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
-function icsExport(){var ps=(D.rota||[]).filter(function(p){return p.date>=TODAY&&p.start&&p.end});if(!ps.length)return toast('No upcoming planned shifts to add',1);
- var f=function(d,t){return d.replace(/-/g,'')+'T'+t.replace(':','')+'00'},st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shiftly//Rota//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
- ps.forEach(function(p){var e=p.date;if(p.end<=p.start){var x=dt(p.date);x.setDate(x.getDate()+1);e=ds(x)}
-  L.push('BEGIN:VEVENT','UID:'+p.id+'@shiftly','DTSTAMP:'+st,'DTSTART:'+f(p.date,p.start),'DTEND:'+f(e,p.end),'SUMMARY:'+icsEsc(p.job+' shift'));if(p.note)L.push('DESCRIPTION:'+icsEsc(p.note));
-  L.push('BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(p.job+' shift in 1 hour'),'END:VALARM','END:VEVENT')});
- L.push('END:VCALENDAR');calFile(L.join('\r\n')+'\r\n','Shiftly rota.ics')}
-function isIOS(){return/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))}
-/* iPhone: open the .ics so iOS shows its "Add All to Calendar" sheet (sharing the file only offers Files and Messages). Elsewhere: download it. */
-function calFile(txt,name){var b=new Blob([txt],{type:'text/calendar;charset=utf-8'});
- if(isIOS()){var u=URL.createObjectURL(b),a=h('a',{href:u,target:'_blank',rel:'noopener'});document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},120000);
-  toast('Tap "Add All" to put the shifts in your Calendar');return}
- saveFile(b,name)}
-/* A private calendar link that updates by itself. iPhone: opens Calendar's "Subscribe" prompt. Computer: copies the link for Google or Outlook Calendar. */
 function calSubscribe(){if(typeof APPS_SCRIPT_URL=='undefined')return toast('Not available here',1);toast('Getting your calendar link...');
  google.script.run.withSuccessHandler(function(t){var https=APPS_SCRIPT_URL+'?cal='+t,web=https.replace(/^https:/,'webcal:');
   if(isIOS()){location.href=web;setTimeout(function(){toast('Tap Subscribe, then Save. Your shifts appear in a "Shiftly" calendar.')},400);return}
@@ -2070,7 +2060,7 @@ function rotaPage(){var m=$('#m');RD=RD||TODAY;RM=RM||RD.slice(0,7);var y=+RM.sl
  var w0=mon(RD),w1=(function(){var x=dt(w0);x.setDate(x.getDate()+6);return ds(x)})(),wk=D.jobs.map(function(j){var lg=sum(j.entries.filter(function(e){return e.date>=w0&&e.date<=w1}),'hours'),
    pl=(D.rota||[]).filter(function(p){return p.sheet==j.sheet&&p.date>=w0&&p.date<=w1}).reduce(function(s,p){return s+planHrs(p)},0);return{j:j,lg:lg,pl:pl}}).filter(function(x){return x.lg||x.pl||x.j.target});
  var up=(D.rota||[]).filter(function(p){return p.date>=TODAY}).sort(function(a,b){return(a.date+a.start)<(b.date+b.start)?-1:1}).slice(0,8);
- m.append(backL('Jobs','jobs'),head(h('h1',null,'Rota'),'Your planned and logged shifts',function(){return[[{t:'Plan Shift',ic:'plus',fn:function(){planForm(null,RD>=TODAY?RD:TODAY)}},{t:'Import Rota',ic:'cal',d:'Screenshot, PDF or Excel',fn:function(){rotaImport()}},{t:'Add to iPhone Calendar',ic:'cal',d:'Upcoming planned shifts, once',fn:icsExport},{t:'Subscribe in Calendar',ic:'cal',d:'Keeps your Calendar app up to date',fn:calSubscribe}],[{t:'Go to Today',ic:'cal',fn:function(){RD=TODAY;RM=TODAY.slice(0,7);render()}}]]}),
+ m.append(backL('Jobs','jobs'),head(h('h1',null,'Rota'),'Your planned and logged shifts',function(){return[[{t:'Go to Today',ic:'cal',fn:function(){RD=TODAY;RM=TODAY.slice(0,7);render()}}],[{t:'Sync to iPhone Calendar',ic:'cal',d:'Planned shifts appear in your Calendar app',fn:calSubscribe}]]}),
   h('div',{class:'card rcc'},h('div',{class:'rnav'},nb('‹','Previous month',function(){shift(-1)}),h('b',null,ml(RM,1)),nb('›','Next month',function(){shift(1)})),grid,
    h('div',{class:'rleg mu'},h('span',null,h('i',{class:'lg'}),'Logged'),h('span',null,h('i',{class:'pl'}),'Planned'))),
   h('div',{class:'gh'},RD==TODAY?'Today · '+fd(RD,1):fd(RD,1)),
