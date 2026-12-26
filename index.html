@@ -693,6 +693,25 @@ body.nfull #tsb,body.aifull #tsb,body.noted #tsb{display:none}
 .rip{flex:none;font-size:.72rem;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap;align-self:center}
 .rip.new{background:rgba(48,209,88,.16);color:#1f9d45}.rip.chg{background:rgba(255,159,10,.18);color:#c77700}.rip.same,.rip.old{background:color-mix(in srgb,var(--tx) 8%,transparent);color:var(--mu)}
 .rip.chk{background:rgba(255,59,48,.14);color:#e0332a}.rip.gone{background:rgba(255,59,48,.14);color:#e0332a}
+
+/* clock buttons */
+.clwrap{display:flex;flex-direction:column;align-items:center;margin:6px 0 18px}
+.clrow{display:flex;align-items:center;justify-content:center;gap:18px}
+.clwrap .clrb{width:128px;height:128px}
+.clcap{margin-top:8px;font-size:.8rem;min-height:1em;text-align:center}
+.clsm{width:64px;height:64px;border-radius:50%;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:#fff;font-weight:700;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.clsm span{font-size:18px;line-height:1;letter-spacing:-1px}.clsm small{font-size:.62rem;font-weight:600;opacity:.95}
+.clsm:active{transform:scale(.92)}.clsm.pz{background:#ff9f0a}.clsm.pz.on{background:#30d158}.clsm.out{background:#ff3b30}
+.clrb.brk .clr-a{stroke:#ff9f0a}.clrb.brk .clr-pay{fill:#ff9f0a}.clrb.brk{animation:none}
+/* totals in one line */
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kpis.k3 .kpi{padding:12px 12px 12px 14px;min-width:0}
+.kpis.k3 .kpi b{font-size:clamp(1rem,4.7vw,1.7rem)}.kpis.k3 .kpi .mu{font-size:.78rem}
+/* active / inactive */
+.jact{flex:none;align-self:center;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;margin-right:8px;border-radius:99px;border:1px solid var(--edge);background:var(--glass2);color:var(--mu);font:600 .8rem/1 inherit;font-family:inherit;cursor:pointer}
+.jact i{width:22px;height:13px;border-radius:99px;background:color-mix(in srgb,var(--tx) 22%,transparent);position:relative;transition:background .2s}
+.jact i:after{content:'';position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:50%;background:#fff;transition:transform .2s}
+.jact.on{color:#1f9d45}.jact.on i{background:#30d158}.jact.on i:after{transform:translateX(9px)}
+.joff{opacity:.55}.jin{margin-top:14px;font-weight:600;color:var(--mu)}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="skl" role="status" aria-label="Loading your workbook"><i class="s1"></i><i class="s2"></i><i class="s3"></i><div class="sg"><i></i><i></i><i class="w"></i><i></i><i></i></div></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path d="M12.6 2.5a1 1 0 0 0-1.2 0L2.9 9.1A2.3 2.3 0 0 0 2 10.9V20a2 2 0 0 0 2 2h5v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7h5a2 2 0 0 0 2-2v-9.1a2.3 2.3 0 0 0-.9-1.8z"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M10 2.5h4A2.5 2.5 0 0 1 16.5 5v1.5H20a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 19V9A2.5 2.5 0 0 1 4 6.5h3.5V5A2.5 2.5 0 0 1 10 2.5zm-.5 4h5V5a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.5z"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M5 2.5h12.5a1.5 1.5 0 0 1 1.5 1.5v2.5h1A1.5 1.5 0 0 1 21.5 8v3h-3.5a3 3 0 0 0 0 6h3.5v3a1.5 1.5 0 0 1-1.5 1.5H5A2.5 2.5 0 0 1 2.5 19V5A2.5 2.5 0 0 1 5 2.5zm0 2a1 1 0 0 0 0 2h12v-2zM18 12.5h3.5v3H18a1.5 1.5 0 0 1 0-3z"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zm-3 5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/><path class="stk" d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M7 2.5h10A3 3 0 0 1 20 5.5v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zM8 7.2h8v1.6H8zm0 4h8v1.6H8zm0 4h5v1.6H8z"/></svg></button></div><div id="tt"></div>
@@ -822,12 +841,12 @@ function ml(k,L){return dt(k+'-01').toLocaleDateString('en-GB',L?{month:'long',y
 function N(v,f){return h('span',{'data-n':v,'data-f':f,'data-s':1},fmtN(0,f))}
 function stats(){var S={w:{},m:{},jE:{},h:0,e:0,n:0,tx:0,lg:null,se:0,ms:{}};
  (D.salaries||[]).forEach(function(s){S.se+=s.amount;S.ms[s.month]=1});
- D.jobs.forEach(function(j){S.jE[j.name]=0;j.entries.forEach(function(e){var w=mon(e.date),k=e.date.slice(0,7);
+ D.jobs.forEach(function(j){if(isOn(j))S.jE[j.name]=0;j.entries.forEach(function(e){var w=mon(e.date),k=e.date.slice(0,7);
   S.w[w]=S.w[w]||{e:0,h:0};S.w[w].e+=e.earn;S.w[w].h+=e.hours;S.m[k]=S.m[k]||{e:0,h:0,x:0};S.m[k].e+=e.earn;S.m[k].h+=e.hours;
-  S.jE[j.name]+=e.earn;S.h+=e.hours;S.e+=e.earn;S.n++;if(!S.lg||e.hours>S.lg.h)S.lg={h:e.hours,d:e.date,j:j.name}})});
+  S.jE[j.name]=(S.jE[j.name]||0)+e.earn;S.h+=e.hours;S.e+=e.earn;S.n++;if(!S.lg||e.hours>S.lg.h)S.lg={h:e.hours,d:e.date,j:j.name}})});
  var jm={},jh={},jw={};D.jobs.forEach(function(j){j.entries.forEach(function(e){var q=j.sheet+'|'+e.date.slice(0,7),w=mon(e.date);jm[q]=(jm[q]||0)+e.earn;jh[q]=(jh[q]||0)+e.hours;jw[q]=jw[q]||{};jw[q][w]=jw[q][w]||{e:0,h:0};jw[q][w].e+=e.earn;jw[q][w].h+=e.hours})});
  (D.salaries||[]).forEach(function(s){var j=D.jobs.filter(function(x){return x.sheet==s.sheet})[0];if(!j)return;var k=s.month,d=s.amount-(jm[s.sheet+'|'+k]||0);
-  S.m[k]=S.m[k]||{e:0,h:0,x:0};S.m[k].e+=d;S.jE[j.name]+=d;S.e+=d;S.sal=(S.sal||0)+1;
+  S.m[k]=S.m[k]||{e:0,h:0,x:0};S.m[k].e+=d;S.jE[j.name]=(S.jE[j.name]||0)+d;S.e+=d;S.sal=(S.sal||0)+1;
   if(s.hours!=null){var dh=s.hours-(jh[s.sheet+'|'+k]||0);S.m[k].h+=dh;S.h+=dh}if(s.expenses){S.m[k].x+=s.expenses;S.tx+=s.expenses}
   var W=jw[s.sheet+'|'+k]||{};for(var w in W){S.w[w].e-=W[w].e;if(s.hours!=null)S.w[w].h-=W[w].h}
   var last=new Date(+k.slice(0,4),+k.slice(5),0).getDate();for(var dd=1;dd<=last;dd++){var wk=mon(k+'-'+p2(dd));S.w[wk]=S.w[wk]||{e:0,h:0};S.w[wk].e+=s.amount/last;if(s.hours!=null)S.w[wk].h+=s.hours/last}});
@@ -873,7 +892,7 @@ function wBody(k){var mo=TODAY.slice(0,7),b=[];
   var top=Object.keys(c).sort(function(a,b){return c[b]-c[a]})[0];b=[big(money(sum(ex,'amount'))),sub(top?'Most on '+top:'Nothing spent yet')]}
  else if(k=='recv'){var cr=(D.credits||[]).filter(function(x){return x.date.slice(0,7)==mo});b=[big(money(sum(cr,'amount'))),sub(cr.length?cr.length+(cr.length==1?' payment':' payments'):'Nothing received yet')]}
  else if(k=='save'){var sv=(D.savings||[]).slice().sort(function(a,b){return a.date<b.date?1:-1});b=[big(money(sum(sv,'amount'))),sub(sv[0]?'Last added '+fd(sv[0].date):'No savings yet')]}
- else if(k=='payday'){var ps=D.jobs.map(payInfo).filter(Boolean).sort(function(a,b){return a.days-b.days});
+ else if(k=='payday'){var ps=liveJobs().map(payInfo).filter(Boolean).sort(function(a,b){return a.days-b.days});
   b=ps.length?ps.map(function(i){return h('div',{class:'pdr'},h('div',{class:'pdt'},h('b',null,i.j.name+' · '+dt(i.next).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})),h('span',{class:'pdw'+(i.days==0?' now':'')},i.when)),
    h('div',{class:'pdb'},h('i',{style:'width:'+i.pct+'%'})),h('div',{class:'pds'},h('span',null,i.range+' · '+i.shifts+(i.shifts==1?' shift':' shifts')+' · '+hrs(i.hours)),h('span',null,money(i.earn))))}):[h('div',{class:'wgs'},'Tap to add your pay dates, and see the days left and the hours counted towards each payday.')]}
  else if(k=='next'){var n=nextPlan();if(!n)b=[sub('No shifts planned. Tap to plan one in the rota.')];else{var dd=Math.round((dt(n.date)-dt(TODAY))/864e5);
@@ -1242,9 +1261,9 @@ function rtVerify(P){P.forEach(function(p){p.shifts.forEach(function(x){
  var gap=(dt(x.date)-dt(TODAY))/864e5;if(gap<-60||gap>200){x.sure=false;x.why='the date looks far from today'}})});return P}
 
 function rotaImport(sheet){if(!D.jobs.length)return toast('Add a job first',1);
- var J=sheet?jobBySheet(sheet):null;if(!J){var last=localStorage.getItem('wp_rjob');J=jobBySheet(last)||D.jobs.filter(function(j){return/co-?op/i.test(j.name)})[0]||D.jobs[0]}
+ var J=sheet?jobBySheet(sheet):null;if(!J){var last=localStorage.getItem('wp_rjob');J=jobBySheet(last)||liveJobs().filter(function(j){return/co-?op/i.test(j.name)})[0]||liveJobs()[0]||D.jobs[0]}
  var o=h('div',{class:'ov'}),md=h('div',{class:'md rim'}),jobs=h('div',{class:'pdc'}),body=h('div');
- function drawJobs(){jobs.innerHTML='';if(D.jobs.length<2)return;D.jobs.forEach(function(j){var b=h('button',{type:'button',class:'pdk'+(j.sheet==J.sheet?' on':'')},j.name);b.onclick=function(){J=j;drawJobs()};jobs.append(b)})}
+ function drawJobs(){jobs.innerHTML='';var L=liveJobs(J.sheet);if(L.length<2)return;L.forEach(function(j){var b=h('button',{type:'button',class:'pdk'+(j.sheet==J.sheet?' on':'')},j.name);b.onclick=function(){J=j;drawJobs()};jobs.append(b)})}
  var fi=h('input',{type:'file',accept:'image/*,application/pdf,.pdf,.xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel',style:'display:none'});
  function big(ic,col,t,s,fn){var b=h('button',{type:'button',class:'pdup'},h('span',{class:'gi',style:'background:'+col,'aria-hidden':'true'},ic),h('span',{class:'wrt'},t,h('small',null,s)),h('span',{class:'mu'},'›'));b.onclick=fn;return b}
  var bf=big('▦','linear-gradient(135deg,#0a84ff,#5e5ce6)','Choose rota file','Screenshot, PDF or Excel',function(){fi.click()}),
@@ -1349,7 +1368,7 @@ function todayBits(){var B=[],td=TODAY;
  if(pl&&!CLK)B.push({i:'▦',t:((jobBySheet(pl.sheet)||{}).name||pl.job)+' '+pl.start+'–'+pl.end,go:function(){RD=td;RM=td.slice(0,7);go('rota')}});
  else if(wk&&!CLK)B.push({i:'✓',t:hrs(wk)+' worked today'});
  else if(!CLK){var nx=nextPlan();if(nx){var dd=Math.round((dt(nx.date)-dt(td))/864e5);B.push({i:'▦',t:'Next shift '+(dd==1?'tomorrow':dt(nx.date).toLocaleDateString('en-GB',{weekday:'short'}))+' '+nx.start,go:function(){RD=nx.date;RM=nx.date.slice(0,7);go('rota')}})}else B.push({i:'☀',t:'No shift today'})}
- var ps=D.jobs.map(payInfo).filter(Boolean).sort(function(a,b){return a.days-b.days})[0];
+ var ps=liveJobs().map(payInfo).filter(Boolean).sort(function(a,b){return a.days-b.days})[0];
  if(ps&&ps.days<=10)B.push({i:'£',t:ps.days==0?'Payday today':ps.days==1?'Payday tomorrow':'Payday in '+ps.days+' days',go:function(){go('job:'+ps.j.sheet)}});
  var sp=sum(D.expenses.filter(function(x){return x.date==td}),'amount');B.push({i:'↑',t:sp?money(sp)+' spent today':'Nothing spent today',go:function(){go('exp')}});
  return B}
@@ -1362,7 +1381,7 @@ var NDG={};try{NDG=JSON.parse(localStorage.getItem('wp_nudge')||'{}')||{}}catch(
 function nudges(){var N=[],td=dt(TODAY);
  var lastX=D.expenses.map(function(x){return x.date}).sort().pop();
  if(lastX){var dx=Math.round((td-dt(lastX))/864e5);if(dx>=6)N.push({k:'exp-'+lastX,t:'No expenses logged for '+dx+' days',s:'Anything to add since '+fd(lastX)+'?',b:'Add expense',fn:function(){expForm()}})}
- D.jobs.forEach(function(j){var c=PAYD[j.sheet];if(!c||c.f!='list')return;(c.dates||[]).forEach(function(d){var ago=Math.round((td-dt(d))/864e5);if(ago<0||ago>10)return;
+ liveJobs().forEach(function(j){var c=PAYD[j.sheet];if(!c||c.f!='list')return;(c.dates||[]).forEach(function(d){var ago=Math.round((td-dt(d))/864e5);if(ago<0||ago>10)return;
   var got=(D.payslips||[]).some(function(p){return p.job==j.name&&p.date&&Math.abs((dt(p.date)-dt(d))/864e5)<=5});
   if(!got)N.push({k:'slip-'+j.sheet+'-'+d,t:j.name+' payslip for '+dt(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' not uploaded yet',s:'Upload it and Shiftly checks it against your shifts',b:'Upload',fn:function(){payForm()}})})});
  if(CLK&&Date.now()-CLK.t>14*36e5){var cj=jobBySheet(CLK.sheet);if(cj)N.push({k:'clk-'+CLK.t,t:'Still clocked in at '+cj.name+'?',s:'The timer has been running for '+dur(Date.now()-CLK.t),b:'Open',fn:function(){go('job:'+cj.sheet)}})}
@@ -1474,6 +1493,9 @@ function monthGrp(mo,rows){var cur=TODAY.slice(0,7),sel=h('select',{class:'msel'
  return h('section',{class:'rv'},h('div',{class:'gh ghs'},h('span',null,mo==cur?'This month':ml(mo,1)),sel),h('div',{class:'gl'},rows))}
 
 /* ---------- Salaries: pay received per job per month ---------- */
+function isOn(j){return!j||j.active!==false}
+function liveJobs(keep){return D.jobs.filter(function(j){return isOn(j)||j.sheet==keep})}
+function setActive(j,on){j.active=on;render();toast(on?j.name+' is active again':j.name+' is now inactive · it\'s left out of this week and this month');google.script.run.withSuccessHandler(function(d){D=d;render()}).withFailureHandler(function(e){j.active=!on;render();toast(e.message||'Couldn\'t save',1)}).setJobActive(j.sheet,on)}
 function jobBySheet(sh){return D.jobs.filter(function(j){return j.sheet==sh})[0]}
 function salForm(j,s,mo){var js=D.jobs.map(function(x){return x.name});if(!js.length)return toast('Add a job first',1);
  var cur=s?((jobBySheet(s.sheet)||{}).name||s.job):j?j.name:js[0];
@@ -1781,7 +1803,7 @@ function fab(lbl,act,menu){var b=h('button',{type:'button',class:'nfab fab','ari
  var ai=h('button',{type:'button',class:'aifab','aria-label':'Ask Shiftly',title:'Ask Shiftly'});ai.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>';ai.onclick=function(){go('ai')};fixl().append(ai);$('#m').append(h('div',{class:'fabsp','aria-hidden':'true'}));return b}
 function backL(t,v){var b=h('button',{type:'button',class:'nlink bkl'},nic('back','nbk'),t);b.onclick=function(){var st=hs();if(st&&st.d)history.back();else go(v)};return b}
 function links(items){return h('div',{class:'gl lks'},items.map(function(it){return ck(h('div',{class:'gr'},h('span',{class:'gi',style:'background:'+it.c},it.i),h('div',{class:'gt2'},it.t,it.s?h('small',null,it.s):null),h('div',{class:'gv lkc'},it.v||'','›')),it.fn)}))}
-function quickAdd(){return[[{t:'Add Shift',ic:'plus',kids:[D.jobs.map(function(j){return{t:j.name,fn:function(){entryForm(j)}}})]},{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Add Money Received',ic:'plus',fn:function(){expForm(null,1)}},{t:'Add Saving',ic:'plus',fn:function(){savForm()}}]]}
+function quickAdd(){return[[{t:'Add Shift',ic:'plus',kids:[liveJobs().map(function(j){return{t:j.name,fn:function(){entryForm(j)}}})]},{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Add Money Received',ic:'plus',fn:function(){expForm(null,1)}},{t:'Add Saving',ic:'plus',fn:function(){savForm()}}]]}
 function head(title,sub,menuFn){var b=h('button',{type:'button',class:'dots','aria-label':'More options','aria-haspopup':'menu',title:'More options'});
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>';
  b.addEventListener('click',function(){openMenu(b,menuFn())});var f=document.createDocumentFragment();f.append(h('div',{class:'ph'},title,b));if(sub!=null)f.append(h('p',{class:'sub'},sub));return f}
@@ -1853,12 +1875,12 @@ function pl(p,cls){var src=payLogo(p),b=logo(src,p.job||p.title,cls);b.classList
   onFile:function(d){api('savePayslipInfo',p.row,p.id,{title:p.title,job:p.job,date:p.date,logo:d})},onDel:p.logo?function(){api('savePayslipInfo',p.row,p.id,{title:p.title,job:p.job,date:p.date,logo:''})}:null})});return b}
 function jobDel(j){if(confirm('Delete "'+j.name+'" and its entire sheet tab?'+(j.core?' Your Dashboard formulas use this tab and will show errors.':'')))api('delJob',j.sheet)}
 function jobCard(j){var w=weekHrs(j),pc=j.target?Math.min(100,w/j.target*100):0;
- return swp(ck(h('div',{class:'card'+wmc(j.logo),style:wms(j.logo),'data-wmk':wmd(j.logo),'aria-label':'Open '+j.name},h('div',{class:'jh'},jl(j),h('h3',null,j.name)),h('div',{class:'mu'},money(j.rate)+' per hour'),
-  h('div',{style:'margin-top:14px'},h('b',{'data-n':w,'data-f':'h'},hrs(w)),h('span',{class:'mu'},j.target?' of '+hrs(j.target)+' this week':' this week')),j.target?h('div',{class:'bar'},h('i',{style:'width:'+pc+'%'})):null,
-  h('div',{class:'mu'},money(monthEarn(j))+' earned this month')),function(){go('job:'+j.sheet)}),[EDIT(function(){jobForm(j)}),DEL(function(){jobDel(j)})],{menu:1})}
+ return swp(ck(h('div',{class:'card'+(isOn(j)?'':' joff')+wmc(j.logo),style:wms(j.logo),'data-wmk':wmd(j.logo),'aria-label':'Open '+j.name},h('div',{class:'jh'},jl(j),h('h3',null,j.name)),h('div',{class:'mu'},money(j.rate)+' per hour'),
+  isOn(j)?h('div',{style:'margin-top:14px'},h('b',{'data-n':w,'data-f':'h'},hrs(w)),h('span',{class:'mu'},j.target?' of '+hrs(j.target)+' this week':' this week')):h('div',{class:'jin'},'Inactive'),isOn(j)&&j.target?h('div',{class:'bar'},h('i',{style:'width:'+pc+'%'})):null,
+  isOn(j)?h('div',{class:'mu'},money(monthEarn(j))+' earned this month'):null),function(){go('job:'+j.sheet)}),[EDIT(function(){jobForm(j)}),DEL(function(){jobDel(j)})],{menu:1})}
 function jobRow(j){var w=weekHrs(j);
- return swp(ck(h('tr',{'aria-label':'Open '+j.name},h('td',{class:'pt'},jl(j,'sm'),h('b',null,j.name)),h('td',{class:'mu'},money(j.rate)+'/h'),h('td',{class:'mu'},hrs(w)+(j.target?' of '+hrs(j.target):'')+' this week')),function(){go('job:'+j.sheet)}),[EDIT(function(){jobForm(j)}),DEL(function(){jobDel(j)})])}
-function jobsPage(){var m=$('#m'),js=sorted(D.jobs.slice(),'jobs',JOBF),v=view('jobs','icons');
+ return swp(ck(h('tr',{'aria-label':'Open '+j.name,class:isOn(j)?'':'joff'},h('td',{class:'pt'},jl(j,'sm'),h('b',null,j.name)),h('td',{class:'mu'},money(j.rate)+'/h'),h('td',{class:'mu'},isOn(j)?hrs(w)+(j.target?' of '+hrs(j.target):'')+' this week':'Inactive')),function(){go('job:'+j.sheet)}),[EDIT(function(){jobForm(j)}),DEL(function(){jobDel(j)})])}
+function jobsPage(){var m=$('#m'),js=sorted(D.jobs.slice(),'jobs',JOBF).sort(function(a,b){return isOn(b)-isOn(a)}),v=view('jobs','icons');
  var np=(D.payslips||[]).length,ns=(D.salaries||[]).filter(function(s){return jobBySheet(s.sheet)}).length;
  m.append(head(h('h1',null,'Jobs'),'Tap a job to log shifts. Press and hold'+(v=='icons'?'':' or swipe')+' to edit or delete.',function(){return[[{t:'New Job',ic:'plus',fn:function(){jobForm()}}],[subm('Display','grid',view('jobs','icons')=='icons'?'Icons':'List',[viewItems('jobs','icons')]),D.jobs.length>1?(function(){var so=sortGet('jobs',JOBF),sf=JOBF.filter(function(f){return f.k==so.f})[0];return subm('Sort By','list',sf?sf.t:'',[sortItems('jobs',JOBF)])})():null].filter(Boolean)]}),
   links([{i:'▥',c:'#5e5ce6',t:'Summary report',s:'PDF for a job, a month, a week or your own dates',fn:function(){openReport()}},{i:'▦',c:'#ff9f0a',t:'Rota',s:(function(){var x=nextPlan();return x?'Next: '+x.job+' · '+fd(x.date,1)+' '+x.start:'Plan your shifts on a calendar'})(),fn:function(){RD=TODAY;RM=TODAY.slice(0,7);go('rota')}},{i:'£',c:'#34c759',t:'Salaries',s:'Monthly pay for all jobs',v:ns?String(ns):'',fn:function(){SLJ='all';go('sal')}},{i:'▤',c:'#5856d6',t:'Payslips',s:'Your payslip PDFs',v:np?String(np):'',fn:function(){PJ='all';PY='all';go('pay')}}]),
@@ -1867,6 +1889,7 @@ function jobsPage(){var m=$('#m'),js=sorted(D.jobs.slice(),'jobs',JOBF),v=view('
 
 /* ---------- One job: shifts ---------- */
 function jobPage(sh){var j=D.jobs.filter(function(x){return x.sheet==sh})[0],m=$('#m');if(!j)return go('home');
+ setTimeout(function(){var d=m.querySelector('.dots');if(!d||m.querySelector('.jact'))return;var on=isOn(j),t=h('button',{type:'button',class:'jact'+(on?' on':''),role:'switch','aria-checked':on?'true':'false','aria-label':'Working at '+j.name},h('i',{'aria-hidden':'true'}),on?'Active':'Inactive');t.onclick=function(){setActive(j,!isOn(j))};d.parentNode.insertBefore(t,d)},0);
  var es=sorted(j.entries.filter(function(e){return inR(e.date)}),'shifts',SHF),v=view('shifts','list');
  function eAct(e){return[EDIT(function(){entryForm(j,e)}),DEL(function(){del(j.sheet,e.row,'shift')})]}
  var cols=['Date','Start','End','Hours','Earnings'];cols.n=3;
@@ -1875,8 +1898,8 @@ function jobPage(sh){var j=D.jobs.filter(function(x){return x.sheet==sh})[0],m=$
   periodItems().concat([subm('Display','grid',view('shifts','list')=='icons'?'Icons':'List',[viewItems('shifts','list')]),subm('Sort By','list',sf?sf.t:'',[sortItems('shifts',SHF)])]),
   [{t:'Notes for this Job',ic:'list',fn:function(){NF=j.sheet;go('notes')}},{t:'Download Data',ic:'dl',fn:function(){exportForm(j,es)}}]]}),
   clockCard(j),
-  h('div',{class:'kpis'},[['Hours',sum(es,'hours'),'h'],['Earnings',sum(es,'earn'),'m'],['Shifts',es.length,'i']].map(function(k){return h('div',{class:'card kpi'},h('span',{class:'mu'},k[0]),h('b',{'data-n':k[1],'data-f':k[2]},fmtN(k[1],k[2])))})),
-  links([(function(){var pi=payInfo(j);return{i:'£',c:'#30d158',t:'Payday',s:pi?fd(pi.next,1)+' · '+hrs(pi.hours)+' · '+money(pi.earn)+' ('+pi.range+')':'Set when '+j.name+' pays you',v:pi?pi.when:'',fn:function(){paydayForm(j)}}})(),{i:'▥',c:'#5e5ce6',t:'Summary report',s:j.name+' for a month, a week or your own dates',fn:function(){openReport({job:j.sheet})}}]),
+  h('div',{class:'kpis k3'},[['Hours',sum(es,'hours'),'h'],['Earnings',sum(es,'earn'),'m'],['Shifts',es.length,'i']].map(function(k){return h('div',{class:'card kpi'},h('span',{class:'mu'},k[0]),h('b',{'data-n':k[1],'data-f':k[2]},fmtN(k[1],k[2])))})),
+  links([(function(){var pi=payInfo(j);return{i:'£',c:'#30d158',t:'Payday',s:pi?fd(pi.next,1)+' · '+hrs(pi.hours)+' · '+money(pi.earn)+' ('+pi.range+')':'Set when '+j.name+' pays you',v:pi?pi.when:'',fn:function(){paydayForm(j)}}})()]),
   h('h2',null,'Shifts'),
   !es.length?h('div',{class:'card'},h('p',{class:'empty'},'No shifts in this period.')):v=='icons'
    ?h('div',{class:'tiles'},es.map(function(e){return swp(ck(h('div',{class:'card tile'+wmc(j.logo),style:wms(j.logo),'data-wmk':wmd(j.logo),'aria-label':'Edit shift on '+fd(e.date)},h('span',{class:'mu'},fd(e.date,1)),h('b',{class:'tb'},e.start+' – '+e.end),h('span',null,hrs(e.hours)+' · '+money(e.earn))),function(){entryForm(j,e)}),eAct(e),{menu:1})}))
@@ -1957,35 +1980,42 @@ function fxCard(){var b=h('b',null,'…'),t=h('small',{class:'mu'},'Getting toda
 var CLK=null,CLKI=0;try{CLK=JSON.parse(localStorage.getItem('wp_clk')||'null')}catch(e){}
 function clkSave(){try{if(CLK)localStorage.setItem('wp_clk',JSON.stringify(CLK));else localStorage.removeItem('wp_clk')}catch(e){}}
 function hhmm(d){return p2(d.getHours())+':'+p2(d.getMinutes())}
+/* time worked so far: from clock-in, minus breaks (CLK.brk), frozen while on a break (CLK.ps) */
+function clkWorked(){if(!CLK)return 0;return Math.max(0,(CLK.ps||Date.now())-CLK.t-(CLK.brk||0))}
+function clkPause(){if(!CLK)return;if(CLK.ps){CLK.brk=(CLK.brk||0)+(Date.now()-CLK.ps);CLK.ps=null;toast('Back from your break')}else{CLK.ps=Date.now();toast('On a break · the timer is paused')}clkSave();render()}
 function dur(ms){var m=Math.max(0,Math.floor(ms/6e4));return Math.floor(m/60)+'h '+p2(m%60)+'m'}
-function clkTick(el){clearInterval(CLKI);CLKI=setInterval(function(){if(!document.body.contains(el)||!CLK){clearInterval(CLKI);return}el.textContent=dur(Date.now()-CLK.t)},10000)}
+function clkTick(el){clearInterval(CLKI);CLKI=setInterval(function(){if(!document.body.contains(el)||!CLK){clearInterval(CLKI);return}el.textContent=dur(clkWorked())},10000)}
 function planToday(j){return(D.rota||[]).filter(function(p){return p.sheet==j.sheet&&p.date==TODAY}).sort(function(a,b){return a.start<b.start?-1:1})[0]}
 function clockIn(j){var o=CLK&&jobBySheet(CLK.sheet);if(o&&o.sheet!=j.sheet){toast('You\'re clocked in at '+o.name+'. Clock out there first.',1);return}
  CLK={sheet:j.sheet,t:Date.now()};clkSave();toast('Clocked in at '+hhmm(new Date(CLK.t)));render()}
-function clockOut(j){if(!CLK)return;var s=new Date(CLK.t),e=new Date(),long=e-s>16*36e5;
- entryForm(j,null,{date:ds(s),start:hhmm(s),end:hhmm(e)},function(){CLK=null;clkSave();setTimeout(render,0)},'Clock out - '+j.name,
-  (long?'That\'s over 16 hours. Did you forget to clock out? Fix the end time if so. ':'')+'Check the times, then Save. Unpaid break? Move the end time back by the length of the break.')}
+function clockOut(j){if(!CLK)return;var s=new Date(CLK.t),e=new Date(),bk=(CLK.brk||0)+(CLK.ps?e-CLK.ps:0),bm=Math.round(bk/6e4),s2=new Date(CLK.t+bm*6e4),long=e-s>16*36e5;
+ entryForm(j,null,{date:ds(s),start:hhmm(bm?s2:s),end:hhmm(e)},function(){CLK=null;clkSave();setTimeout(render,0)},'Clock out - '+j.name,
+  (long?'That\'s over 16 hours. Did you forget to clock out? Fix the end time if so. ':'')+(bm?'You took '+(bm>=60?Math.floor(bm/60)+'h ':'')+(bm%60)+'m of breaks, so the start is moved from '+hhmm(s)+' to '+hhmm(s2)+' and only the time you worked is paid. ':'')+'Check the times, then Save.')}
 /* Clock in / out as a stopwatch ring: it fills towards your usual shift length (the middle length of your last shifts here),
    with the time and pay so far inside. Tap the ring to clock in or out. */
 function usualLen(j){var L=j.entries.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,12).map(function(e){return e.hours||0}).filter(function(x){return x>0}).sort(function(a,b){return a-b});
  return L.length?L[Math.floor(L.length/2)]:8}
 function hmClock(ms){var m=Math.max(0,Math.floor(ms/6e4));return Math.floor(m/60)+':'+p2(m%60)}
-function clockCard(j){var on=CLK&&CLK.sheet==j.sheet,pl=planToday(j),U=usualLen(j),R=42,C=2*Math.PI*R,NS='http://www.w3.org/2000/svg';
+function clockCard(j){var on=CLK&&CLK.sheet==j.sheet,brk=on&&!!CLK.ps,pl=planToday(j),U=usualLen(j),R=43,C=2*Math.PI*R,NS='http://www.w3.org/2000/svg';
  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
  var svg=el('svg',{viewBox:'0 0 100 100','aria-hidden':'true',class:'clr'}),track=el('circle',{cx:50,cy:50,r:R,class:'clr-t'}),arc=el('circle',{cx:50,cy:50,r:R,class:'clr-a','stroke-dasharray':C.toFixed(1),'stroke-dashoffset':C.toFixed(1),transform:'rotate(-90 50 50)'}),
-  tt=el('text',{x:50,y:on?48:47,'text-anchor':'middle',class:'clr-time'}),tp=el('text',{x:50,y:on?63:62,'text-anchor':'middle',class:'clr-pay'});
+  tt=el('text',{x:50,y:on?49:48,'text-anchor':'middle',class:'clr-time'}),tp=el('text',{x:50,y:on?65:64,'text-anchor':'middle',class:'clr-pay'});
  svg.append(track,arc,tt,tp);
- function draw(){if(on){var ms=Date.now()-CLK.t,f=Math.min(1,ms/(U*36e5));arc.setAttribute('stroke-dashoffset',(C*(1-f)).toFixed(1));tt.textContent=hmClock(ms);tp.textContent=money(ms/36e5*(+j.rate||0));
-   btn.setAttribute('aria-label','Clock out of '+j.name+', on shift for '+hmClock(ms))}else{tt.textContent='▶';tp.textContent='Clock in'}}
- var btn=h('button',{type:'button',class:'clrb'+(on?' on':''),'aria-label':on?'Clock out':'Clock in at '+j.name},svg);btn.onclick=function(){if(on)clockOut(j);else clockIn(j)};
- var info=h('div',{class:'cll'},h('span',{class:'mu'},on?h('i',{class:'cldot'}):null,on?'On shift':'Clock in / out'),
-  h('b',{class:'clt'},on?'Since '+hhmm(new Date(CLK.t)):'Off the clock'),
-  h('small',{class:'mu'},on?(ds(new Date(CLK.t))!=TODAY?'Started '+fd(ds(new Date(CLK.t)))+' · ':'')+'Ring fills at your usual '+hrs(U)+' · tap it to clock out':pl?'Planned today '+pl.start+' – '+pl.end+' · tap the ring to start':'Tap the ring when your shift begins'));
- draw();if(on){clearInterval(CLKI);CLKI=setInterval(function(){if(!document.body.contains(btn)||!CLK){clearInterval(CLKI);return}draw()},15000)}
- return h('div',{class:'card clk clkr'+(on?' on':'')},info,btn)}
-function clockBanner(){if(!CLK)return null;var j=jobBySheet(CLK.sheet);if(!j)return null;var t=h('b',{class:'clt'},dur(Date.now()-CLK.t)),b=h('button',{type:'button',class:'clb out'},'Clock out');
+ var ring=on?h('div',{class:'clrb on'+(brk?' brk':''),role:'timer','aria-live':'off'},svg):h('button',{type:'button',class:'clrb','aria-label':'Clock in at '+j.name},svg),cap=h('small',{class:'mu clcap'});
+ function draw(){if(on){var ms=clkWorked(),f=Math.min(1,ms/(U*36e5));arc.setAttribute('stroke-dashoffset',(C*(1-f)).toFixed(1));tt.textContent=hmClock(ms);tp.textContent=brk?'On break':money(ms/36e5*(+j.rate||0));
+   ring.setAttribute('aria-label',(brk?'On a break. ':'')+'Worked '+hmClock(ms)+', earned '+money(ms/36e5*(+j.rate||0)));
+   var bm=Math.round(((CLK.brk||0)+(CLK.ps?Date.now()-CLK.ps:0))/6e4);cap.textContent='Since '+hhmm(new Date(CLK.t))+(ds(new Date(CLK.t))!=TODAY?' on '+fd(ds(new Date(CLK.t))):'')+(bm?' · breaks '+(bm>=60?Math.floor(bm/60)+'h ':'')+bm%60+'m':'')}
+  else{tt.textContent='▶';tp.textContent='Clock in';cap.textContent=pl?'Planned today '+pl.start+' – '+pl.end:''}}
+ if(!on)ring.onclick=function(){clockIn(j)};
+ var row=h('div',{class:'clrow'},ring);
+ if(on){var pz=h('button',{type:'button',class:'clsm pz'+(brk?' on':''),'aria-label':brk?'End break':'Start a break'},h('span',{'aria-hidden':'true'},brk?'▶':'❚❚'),h('small',null,brk?'Resume':'Break')),
+   st=h('button',{type:'button',class:'clsm out','aria-label':'Clock out of '+j.name},h('span',{'aria-hidden':'true'},'■'),h('small',null,'Clock out'));
+  pz.onclick=clkPause;st.onclick=function(){clockOut(j)};row.append(pz,st)}
+ draw();if(on&&!brk){clearInterval(CLKI);CLKI=setInterval(function(){if(!document.body.contains(ring)||!CLK){clearInterval(CLKI);return}draw()},15000)}
+ return h('div',{class:'clwrap'},row,cap)}
+function clockBanner(){if(!CLK)return null;var j=jobBySheet(CLK.sheet);if(!j)return null;var t=h('b',{class:'clt'},dur(clkWorked())),b=h('button',{type:'button',class:'clb out'},'Clock out');
  b.onclick=function(e){e.stopPropagation();clockOut(j)};clkTick(t);
- return ck(h('div',{class:'card clk on cbn'},h('div',{class:'cll'},h('span',{class:'mu'},h('i',{class:'cldot'}),'On shift · '+j.name),t,h('small',{class:'mu'},'Since '+hhmm(new Date(CLK.t)))),b),function(){go('job:'+j.sheet)})}
+ return ck(h('div',{class:'card clk on cbn'},h('div',{class:'cll'},h('span',{class:'mu'},h('i',{class:'cldot'}),(CLK.ps?'On a break · ':'On shift · ')+j.name),t,h('small',{class:'mu'},'Since '+hhmm(new Date(CLK.t)))),b),function(){go('job:'+j.sheet)})}
 
 /* ================= Recurring payments ================= */
 var EVN=[['weekly','Every week'],['fortnightly','Every 2 weeks'],['4weekly','Every 4 weeks'],['monthly','Every month'],['quarterly','Every 3 months'],['yearly','Every year']];
@@ -2026,7 +2056,7 @@ var RD=null,RM=null;
 function jobCol(sh){var i=D.jobs.findIndex(function(j){return j.sheet==sh});return PAL[(i<0?7:i)%8]}
 function planHrs(p){if(!p.start||!p.end)return 0;var a=p.start.split(':'),b=p.end.split(':');return((+b[0]*60+ +b[1]-(+a[0]*60+ +a[1])+1440)%1440)/60}
 function nextPlan(){var n=new Date(),now=hhmm(n);return(D.rota||[]).filter(function(p){return p.date>TODAY||(p.date==TODAY&&p.end>now)}).sort(function(a,b){return(a.date+a.start)<(b.date+b.start)?-1:1})[0]}
-function planForm(p,date){if(!D.jobs.length)return toast('Add a job first',1);var js=D.jobs.map(function(j){return j.name}),cur=p&&p.sheet?jobBySheet(p.sheet):null,edit=p&&p.row;
+function planForm(p,date){if(!D.jobs.length)return toast('Add a job first',1);var js=liveJobs(p&&p.sheet).map(function(j){return j.name}),cur=p&&p.sheet?jobBySheet(p.sheet):null,edit=p&&p.row;
  form(edit?'Edit planned shift':'Plan a shift',[{k:'job',label:'Job',opts:js,val:cur?cur.name:js[0]},{k:'date',label:'Date',type:'date',val:p&&p.date||date||TODAY},{k:'start',label:'Start',type:'time',val:p&&p.start},{k:'end',label:'End',type:'time',val:p&&p.end},
   {k:'note',label:'Note (optional)',type:'text',val:p&&p.note,ph:'e.g. covering for Sam'}].concat(edit?[]:[{k:'rep',label:'Repeat',opts:['Just this once','Every week for 4 weeks','Every week for 8 weeks','Every week for 12 weeks']}]),function(r){
   if(!r.start||!r.end){toast('Enter start and end times',1);return false}var j=D.jobs.filter(function(x){return x.name==r.job})[0];
@@ -2057,7 +2087,7 @@ function rotaPage(){var m=$('#m');RD=RD||TODAY;RM=RM||RD.slice(0,7);var y=+RM.sl
   return swp(h('div',{class:'gr'},h('span',{class:'gi pln',style:'--c:'+col},'◷'),h('div',{class:'gt2'},nm,h('small',null,p.start+' – '+p.end+' · '+hrs(planHrs(p))+' · Planned'+(p.note?' · '+p.note:''))),h('div',{class:'gv'},due?h('span',{class:'chip'},'Log it'):money(planHrs(p)*(o.j?o.j.rate:0)))),
    [{t:'Log it',ic:'check',c:'o',fn:function(){logPlan(p)}},EDIT(function(){planForm(p)}),DEL(function(){if(confirm('Delete this planned shift?'))api('delRota',p.row,p.id)})],{tap:function(){if(due)logPlan(p);else planForm(p)}})}
  /* this week (Sunday to Saturday) for every job: logged + planned against the weekly target */
- var w0=mon(RD),w1=(function(){var x=dt(w0);x.setDate(x.getDate()+6);return ds(x)})(),wk=D.jobs.map(function(j){var lg=sum(j.entries.filter(function(e){return e.date>=w0&&e.date<=w1}),'hours'),
+ var w0=mon(RD),w1=(function(){var x=dt(w0);x.setDate(x.getDate()+6);return ds(x)})(),wk=liveJobs().map(function(j){var lg=sum(j.entries.filter(function(e){return e.date>=w0&&e.date<=w1}),'hours'),
    pl=(D.rota||[]).filter(function(p){return p.sheet==j.sheet&&p.date>=w0&&p.date<=w1}).reduce(function(s,p){return s+planHrs(p)},0);return{j:j,lg:lg,pl:pl}}).filter(function(x){return x.lg||x.pl||x.j.target});
  var up=(D.rota||[]).filter(function(p){return p.date>=TODAY}).sort(function(a,b){return(a.date+a.start)<(b.date+b.start)?-1:1}).slice(0,8);
  m.append(backL('Jobs','jobs'),head(h('h1',null,'Rota'),'Your planned and logged shifts',function(){return[[{t:'Go to Today',ic:'cal',fn:function(){RD=TODAY;RM=TODAY.slice(0,7);render()}}],[{t:'Sync to iPhone Calendar',ic:'cal',d:'Planned shifts appear in your Calendar app',fn:calSubscribe}]]}),
