@@ -712,6 +712,24 @@ body.nfull #tsb,body.aifull #tsb,body.noted #tsb{display:none}
 .jact i:after{content:'';position:absolute;top:2px;left:2px;width:9px;height:9px;border-radius:50%;background:#fff;transition:transform .2s}
 .jact.on{color:#1f9d45}.jact.on i{background:#30d158}.jact.on i:after{transform:translateX(9px)}
 .joff{opacity:.55}.jin{margin-top:14px;font-weight:600;color:var(--mu)}
+
+/* slide to clock in */
+.slb{position:relative;width:100%;height:72px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--cb) 82%,transparent);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 6px 22px rgba(0,0,0,.07);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.slf{position:absolute;left:0;top:0;bottom:0;width:72px;border-radius:99px;background:linear-gradient(90deg,rgba(48,209,88,.22),rgba(48,209,88,.38));pointer-events:none}
+.slt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:56px;font-size:1.05rem;font-weight:600;letter-spacing:.01em;pointer-events:none;
+ color:transparent;background:linear-gradient(100deg,var(--mu) 40%,var(--tx) 50%,var(--mu) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:slsh 2.6s linear infinite}
+@keyframes slsh{from{background-position:100% 0}to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.slt{animation:none;color:var(--mu)}}
+.slk{position:absolute;left:4px;top:4px;width:64px;height:64px;border-radius:50%;border:0;padding:0;background:#30d158;color:#fff;font-size:22px;display:grid;place-items:center;cursor:grab;touch-action:none;box-shadow:0 3px 10px rgba(48,209,88,.45);-webkit-tap-highlight-color:transparent;z-index:1}
+.slk span{transform:translateX(2px)}.slb.drag .slk{cursor:grabbing;transform-origin:center}
+/* on shift: same bar */
+.slb.on{display:flex;align-items:center;padding:0 4px 0 22px}
+.slf.on{width:0;border-radius:0;background:linear-gradient(90deg,rgba(48,209,88,.10),rgba(48,209,88,.26));transition:width .6s ease}
+.slb.brk .slf.on{background:linear-gradient(90deg,rgba(255,159,10,.10),rgba(255,159,10,.28))}
+.slw{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}
+.slw-l{font-size:.72rem;color:var(--mu);display:flex;align-items:center;gap:5px}.slb.brk .slw-l{color:#ff9f0a}.slb.brk .cldot{background:#ff9f0a;animation:none}
+.slw-t{font-size:1.5rem;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.slw-p{font-size:.8rem;font-weight:600;color:#1f9d45}.slb.brk .slw-p{color:#ff9f0a}
+.slbtn{position:relative;display:flex;gap:6px}.slb .clsm{width:64px;height:64px}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="skl" role="status" aria-label="Loading your workbook"><i class="s1"></i><i class="s2"></i><i class="s3"></i><div class="sg"><i></i><i></i><i class="w"></i><i></i><i></i></div></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path d="M12.6 2.5a1 1 0 0 0-1.2 0L2.9 9.1A2.3 2.3 0 0 0 2 10.9V20a2 2 0 0 0 2 2h5v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7h5a2 2 0 0 0 2-2v-9.1a2.3 2.3 0 0 0-.9-1.8z"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M10 2.5h4A2.5 2.5 0 0 1 16.5 5v1.5H20a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 19V9A2.5 2.5 0 0 1 4 6.5h3.5V5A2.5 2.5 0 0 1 10 2.5zm-.5 4h5V5a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.5z"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M5 2.5h12.5a1.5 1.5 0 0 1 1.5 1.5v2.5h1A1.5 1.5 0 0 1 21.5 8v3h-3.5a3 3 0 0 0 0 6h3.5v3a1.5 1.5 0 0 1-1.5 1.5H5A2.5 2.5 0 0 1 2.5 19V5A2.5 2.5 0 0 1 5 2.5zm0 2a1 1 0 0 0 0 2h12v-2zM18 12.5h3.5v3H18a1.5 1.5 0 0 1 0-3z"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zm-3 5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/><path class="stk" d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M7 2.5h10A3 3 0 0 1 20 5.5v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zM8 7.2h8v1.6H8zm0 4h8v1.6H8zm0 4h5v1.6H8z"/></svg></button></div><div id="tt"></div>
@@ -1996,23 +2014,34 @@ function clockOut(j){if(!CLK)return;var s=new Date(CLK.t),e=new Date(),bk=(CLK.b
 function usualLen(j){var L=j.entries.slice().sort(function(a,b){return a.date<b.date?1:-1}).slice(0,12).map(function(e){return e.hours||0}).filter(function(x){return x>0}).sort(function(a,b){return a-b});
  return L.length?L[Math.floor(L.length/2)]:8}
 function hmClock(ms){var m=Math.max(0,Math.floor(ms/6e4));return Math.floor(m/60)+':'+p2(m%60)}
-function clockCard(j){var on=CLK&&CLK.sheet==j.sheet,brk=on&&!!CLK.ps,pl=planToday(j),U=usualLen(j),R=43,C=2*Math.PI*R,NS='http://www.w3.org/2000/svg';
- function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
- var svg=el('svg',{viewBox:'0 0 100 100','aria-hidden':'true',class:'clr'}),track=el('circle',{cx:50,cy:50,r:R,class:'clr-t'}),arc=el('circle',{cx:50,cy:50,r:R,class:'clr-a','stroke-dasharray':C.toFixed(1),'stroke-dashoffset':C.toFixed(1),transform:'rotate(-90 50 50)'}),
-  tt=el('text',{x:50,y:on?49:48,'text-anchor':'middle',class:'clr-time'}),tp=el('text',{x:50,y:on?65:64,'text-anchor':'middle',class:'clr-pay'});
- svg.append(track,arc,tt,tp);
- var ring=on?h('div',{class:'clrb on'+(brk?' brk':''),role:'timer','aria-live':'off'},svg):h('button',{type:'button',class:'clrb','aria-label':'Clock in at '+j.name},svg),cap=h('small',{class:'mu clcap'});
- function draw(){if(on){var ms=clkWorked(),f=Math.min(1,ms/(U*36e5));arc.setAttribute('stroke-dashoffset',(C*(1-f)).toFixed(1));tt.textContent=hmClock(ms);tp.textContent=brk?'On break':money(ms/36e5*(+j.rate||0));
-   ring.setAttribute('aria-label',(brk?'On a break. ':'')+'Worked '+hmClock(ms)+', earned '+money(ms/36e5*(+j.rate||0)));
-   var bm=Math.round(((CLK.brk||0)+(CLK.ps?Date.now()-CLK.ps:0))/6e4);cap.textContent='Since '+hhmm(new Date(CLK.t))+(ds(new Date(CLK.t))!=TODAY?' on '+fd(ds(new Date(CLK.t))):'')+(bm?' · breaks '+(bm>=60?Math.floor(bm/60)+'h ':'')+bm%60+'m':'')}
-  else{tt.textContent='▶';tp.textContent='Clock in';cap.textContent=pl?'Planned today '+pl.start+' – '+pl.end:''}}
- if(!on)ring.onclick=function(){clockIn(j)};
- var row=h('div',{class:'clrow'},ring);
- if(on){var pz=h('button',{type:'button',class:'clsm pz'+(brk?' on':''),'aria-label':brk?'End break':'Start a break'},h('span',{'aria-hidden':'true'},brk?'▶':'❚❚'),h('small',null,brk?'Resume':'Break')),
-   st=h('button',{type:'button',class:'clsm out','aria-label':'Clock out of '+j.name},h('span',{'aria-hidden':'true'},'■'),h('small',null,'Clock out'));
-  pz.onclick=clkPause;st.onclick=function(){clockOut(j)};row.append(pz,st)}
- draw();if(on&&!brk){clearInterval(CLKI);CLKI=setInterval(function(){if(!document.body.contains(ring)||!CLK){clearInterval(CLKI);return}draw()},15000)}
- return h('div',{class:'clwrap'},row,cap)}
+/* Clock in / out, iPhone style: slide the green knob across to clock in. While you're on shift the same bar shows
+   the time worked and pay so far (the bar fills towards your usual shift length), with Break and Clock out buttons. */
+function clockCard(j){var on=CLK&&CLK.sheet==j.sheet,brk=on&&!!CLK.ps,pl=planToday(j),U=usualLen(j),cap=h('small',{class:'mu clcap'});
+ if(!on){var knob=h('button',{type:'button',class:'slk','aria-label':'Slide to clock in at '+j.name+'. Or press Enter'},h('span',{'aria-hidden':'true'},'▶')),
+   lab=h('span',{class:'slt','aria-hidden':'true'},'slide to clock in'),bar=h('div',{class:'slb'},h('i',{class:'slf'}),lab,knob);
+  cap.textContent=pl?'Planned today '+pl.start+' – '+pl.end:'';
+  var x0=null,dx=0,max=0,fill=bar.querySelector('.slf');
+  function set(x,anim){dx=Math.max(0,Math.min(max,x));knob.style.transition=fill.style.transition=anim?'transform .3s cubic-bezier(.3,1.3,.5,1),width .3s':'none';
+   knob.style.transform='translateX('+dx+'px)';fill.style.width=(dx+knob.offsetWidth+8)+'px';lab.style.opacity=max?Math.max(0,1-dx/max*1.6):1}
+  knob.addEventListener('pointerdown',function(e){e.stopPropagation();max=bar.clientWidth-knob.offsetWidth-8;x0=e.clientX-dx;knob.setPointerCapture(e.pointerId);bar.classList.add('drag')});
+  knob.addEventListener('pointermove',function(e){if(x0==null)return;e.preventDefault();set(e.clientX-x0)});
+  function end(){if(x0==null)return;x0=null;bar.classList.remove('drag');if(dx>=max*.85){set(max,1);if(navigator.vibrate)navigator.vibrate(15);setTimeout(function(){clockIn(j)},180)}else set(0,1)}
+  knob.addEventListener('pointerup',end);knob.addEventListener('pointercancel',end);
+  ['touchstart','touchmove'].forEach(function(t){knob.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});
+  knob.onclick=function(e){e.preventDefault()};knob.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();clockIn(j)}};
+  return h('div',{class:'clwrap'},bar,cap)}
+ var tm=h('b',{class:'slw-t'}),py=h('span',{class:'slw-p'}),prog=h('i',{class:'slf on'}),
+  pz=h('button',{type:'button',class:'clsm pz'+(brk?' on':''),'aria-label':brk?'End break':'Start a break'},h('span',{'aria-hidden':'true'},brk?'▶':'❚❚'),h('small',null,brk?'Resume':'Break')),
+  st=h('button',{type:'button',class:'clsm out','aria-label':'Clock out of '+j.name},h('span',{'aria-hidden':'true'},'■'),h('small',null,'Clock out')),
+  info=h('div',{class:'slw',role:'timer'},h('span',{class:'slw-l'},h('i',{class:'cldot'}),brk?'On break':'On shift'),tm,py),
+  bar=h('div',{class:'slb on'+(brk?' brk':'')},prog,info,h('div',{class:'slbtn'},pz,st));
+ pz.onclick=clkPause;st.onclick=function(){clockOut(j)};
+ function draw(){var ms=clkWorked(),f=Math.min(1,ms/(U*36e5)),bm=Math.round(((CLK.brk||0)+(CLK.ps?Date.now()-CLK.ps:0))/6e4);
+  tm.textContent=hmClock(ms);py.textContent=money(ms/36e5*(+j.rate||0));prog.style.width=(f*100).toFixed(1)+'%';
+  info.setAttribute('aria-label',(brk?'On a break. ':'')+'Worked '+hmClock(ms)+', earned '+money(ms/36e5*(+j.rate||0)));
+  cap.textContent='Since '+hhmm(new Date(CLK.t))+(ds(new Date(CLK.t))!=TODAY?' on '+fd(ds(new Date(CLK.t))):'')+(bm?' · breaks '+(bm>=60?Math.floor(bm/60)+'h ':'')+bm%60+'m':'')+' · bar fills at your usual '+hrs(U)}
+ draw();if(!brk){clearInterval(CLKI);CLKI=setInterval(function(){if(!document.body.contains(bar)||!CLK){clearInterval(CLKI);return}draw()},15000)}
+ return h('div',{class:'clwrap'},bar,cap)}
 function clockBanner(){if(!CLK)return null;var j=jobBySheet(CLK.sheet);if(!j)return null;var t=h('b',{class:'clt'},dur(clkWorked())),b=h('button',{type:'button',class:'clb out'},'Clock out');
  b.onclick=function(e){e.stopPropagation();clockOut(j)};clkTick(t);
  return ck(h('div',{class:'card clk on cbn'},h('div',{class:'cll'},h('span',{class:'mu'},h('i',{class:'cldot'}),(CLK.ps?'On a break · ':'On shift · ')+j.name),t,h('small',{class:'mu'},'Since '+hhmm(new Date(CLK.t)))),b),function(){go('job:'+j.sheet)})}
