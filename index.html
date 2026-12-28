@@ -1526,7 +1526,7 @@ html:not([data-theme=dark]) .xtg{background:#e9e9eb}
 .xcd.xwe .xcn{color:var(--x2)}
 .xcd.xsl .xcn{background:var(--xtx);color:var(--xbg)}
 .xcd.xtd .xcn{background:var(--xrd);color:#fff;font-weight:600}
-.xcd.xtd:not(.xsl) .xcn{background:transparent;color:var(--xrd)}
+
 .xcps{display:flex;flex-direction:column;gap:2px;margin-top:4px;min-width:0}
 .xcp{display:block;font-style:normal;font-size:10px;line-height:15px;font-weight:600;padding:0 3px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:clip;text-align:left;background:color-mix(in srgb,var(--c) 22%,transparent);color:color-mix(in srgb,var(--c) 75%,var(--xtx))}
 .xcp.log{background:var(--c);color:#fff}
@@ -1611,6 +1611,76 @@ body.xui .mo .mr .minp{flex:none;max-width:150px}body.xui .mo .mr .mt{white-spac
 .X .xsrw input.xsrch{padding:0 10px 0 32px!important;text-indent:0!important;background-image:none!important}
 html #xtab button.on,html[data-theme=dark] #xtab button.on{color:var(--xac)}
 body.xui .mo .mr .minp{order:2}
+
+/* ---------- round 3: Settings look ---------- */
+body.xui #tsb,body.xui .ptr{display:none!important}
+.xnb.xst .xnt{opacity:0}.xnb.xon .xnt{opacity:1}
+.xic{width:30px;height:30px;border-radius:7px}
+.xfi{width:20px;height:20px;display:block;overflow:visible}
+.xfi .w{fill:#fff}.xfi .k,.xfi .d circle,.xfi .d{fill:var(--ic)}
+.xfi .c{fill:none;stroke:var(--ic);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.xfi .c.t{stroke-width:1.5}
+.xfi .s{fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.xfi .n{stroke-width:1.7}
+.xfi .c.n{stroke-width:1.5}
+.xic.xrnd{width:30px;height:30px;border-radius:50%}
+.xtile{width:30px;height:30px;border-radius:7px}
+.xtile.xtb{width:64px;height:64px;border-radius:15px}
+.xrv{max-width:60%}.xrb{min-width:40px}
+.xrv1{overflow:hidden;text-overflow:ellipsis}
+.xrv1.xacc2{color:var(--xac)}
+.xbdg{color:var(--xac);font-size:17px}
+.xr.xoff2 .xrt{color:var(--x2)}
+/* header card at the top of a sub-page */
+.xhc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 20px 18px;gap:0}
+.X h1.xhct{font-size:24px!important;line-height:30px!important;font-weight:700!important;margin:12px 0 0!important;letter-spacing:.07px!important}
+.xhcs{margin:4px 0 0;font-size:15px;line-height:20px;color:var(--xtx)}
+.xhc .xshb{margin-top:8px}
+.xpr{min-height:78px;padding:10px 16px}
+.xpav{width:58px;height:58px}.xpav2{width:72px;height:72px;font-size:30px}
+.xpavw{position:relative}
+/* search field under the big title */
+.X .xsrb{margin:6px 16px 0}
+/* category bar under the totals */
+.xsbar{margin:10px 2px 0;height:6px;border-radius:3px}
+/* live clock values */
+.xclk-t,.xclk-p{font-variant-numeric:tabular-nums}.xclk-p{color:var(--x2)}
+/* exchange inputs inside rows */
+.xinr .xrm{gap:12px}.xinr select,.xinr input{border:0;background:none;font:inherit;font-size:17px;color:var(--x2);text-align:right;flex:1;min-width:0;outline:0;-webkit-appearance:none;appearance:none;direction:rtl;padding:0;margin:0;box-shadow:none}
+.xinr input{direction:ltr}.xfxr{color:var(--xtx)!important;font-weight:600}
+
+/* calendar: months one after another, like the iPhone Calendar */
+.xchd{position:sticky;top:0;z-index:30;background:var(--xbar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 .5px 0 var(--xsep)}
+.xchd .xnb{position:static;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding-bottom:0;min-height:0}
+.xclh{padding:0 16px 6px;display:flex;align-items:baseline}
+.X h1.xclt{font-size:34px!important;line-height:40px!important;font-weight:700!important;margin:0!important;letter-spacing:.37px!important}
+.xclt .xyr,.xyr{color:var(--x3);font-weight:700}
+.xcdw{position:static;border:0;background:none;padding:0 0 6px;font-size:13px;font-weight:600;display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.xcm{padding-top:6px}
+.xcw{display:grid;grid-template-columns:repeat(7,1fr);min-height:92px;border-top:.5px solid var(--xsep)}
+.xcw.xcwl{min-height:0;border:0;padding:6px 0 2px}
+.xcw.xcw0{border-top:0;background:linear-gradient(var(--xsep),var(--xsep)) no-repeat right top/var(--xw0,100%) .5px}
+.xcml1{font-size:20px;font-weight:600;padding-left:6px;color:var(--xtx)}.xcml1.xcur{color:var(--xrd)}
+.X .xcd{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:4px 2px 4px;min-width:0;text-align:center;background:none;border:0}
+.xcd.xce{pointer-events:none}
+.xcn{align-self:center;width:30px;height:30px;line-height:30px;border-radius:50%;font-size:19px;font-weight:500;margin-bottom:2px}
+.xcd.xwe .xcn{color:var(--x2)}
+.xcd.xtd .xcn{background:var(--xrd);color:#fff!important;font-weight:600}
+.xcd:active .xcn{background:var(--xfill)}
+.xcp{display:block;font-style:normal;font-size:11px;line-height:17px;font-weight:600;padding:0 4px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;background:color-mix(in srgb,var(--c) 20%,transparent);color:color-mix(in srgb,var(--c) 80%,var(--xtx))}
+.xcp.log{background:var(--c);color:#fff}
+.xcp.off{background:var(--xfill);color:var(--x2);text-decoration:line-through}
+.xcp.more{background:none;color:var(--x2);font-weight:500;padding:0 2px}
+.X .xctd{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom) + 66px);z-index:35;width:58px;height:58px;border-radius:50%;background:var(--xbar);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 2px 12px rgba(0,0,0,.14),0 0 0 .5px var(--xsep);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.xctd small{font-size:10px;font-weight:700;color:var(--xrd)}.xctd b{font-size:22px;font-weight:500}
+/* page change: quick and light */
+body.xui #m.pgf{animation:xpush .32s cubic-bezier(.32,.72,0,1) both!important}
+body.xui #m.pgb{animation:xpop .28s cubic-bezier(.32,.72,0,1) both!important}
+body.xui #m.pg{animation:none!important}
+@keyframes xpush{from{transform:translateX(18%);opacity:.4}to{transform:none;opacity:1}}
+@keyframes xpop{from{transform:translateX(-10%);opacity:.5}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){body.xui #m.pgf,body.xui #m.pgb{animation:none!important}}
+body.xui .sti{animation:none!important}
+.xchd{background:var(--xbg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.xr .xclk-t,.xr .xclk-p{font-size:17px!important;line-height:22px!important;font-weight:400!important;color:var(--x2)!important;letter-spacing:0!important}
 
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
@@ -3868,8 +3938,8 @@ function xNav(o){var L=h('div',{class:'xnl'}),bk=o.noBack?null:xBack();if(bk)L.a
  var bar=h('div',{class:'xnb'+(o.small?' xst':'')},L,h('div',{class:'xnt'},o.title),h('div',{class:'xnr'},(o.right||[]).filter(Boolean)));
  var f=document.createDocumentFragment();f.append(bar);
  if(!o.small)f.append(h('div',{class:'xlh'},o.cap?h('p',{class:'xcap'},o.cap):null,o.tnode||h('h1',{class:'xlt'},o.title),o.sub?h('p',{class:'xsub'},o.sub):null));return f}
-function xSync(){var b=document.querySelector('#m .xnb');if(!b)return;var lt=document.querySelector('#m .xlt'),bb=b.getBoundingClientRect().bottom;
- b.classList.toggle('xsc',scrollY>2);if(!b.classList.contains('xst'))b.classList.toggle('xon',lt?lt.getBoundingClientRect().bottom<bb+2:scrollY>20)}
+function xSync(){var b=document.querySelector('#m .xnb');if(!b)return;var lt=document.querySelector('#m .xlt,#m [data-lt]'),bb=b.getBoundingClientRect().bottom;
+ b.classList.toggle('xsc',scrollY>2);if(!b.classList.contains('xcb'))b.classList.toggle('xon',lt?lt.getBoundingClientRect().bottom<bb+2:scrollY>20)}
 addEventListener('scroll',xSync,{passive:true});addEventListener('resize',xSync);
 
 /* ---------- lists ---------- */
@@ -3939,190 +4009,55 @@ function xClockCard(j,showName){var on=CLK&&CLK.sheet==j.sheet,pl=planToday(j),b
    h('div',{class:'xclk-b'},xPill(brk?'Resume':'Break',function(){clkPause()},'xg2'),xPill('Clock Out',function(){clockOut(j)},'xrd')))}
  return h('div',{class:'xl xclk'},h('div',{class:'xclk-h'},showName!==false?xTile(j):null,h('div',{class:'xrb'},h('div',{class:'xrt'},showName!==false?j.name:'Not clocked in'),h('div',{class:'xrs'},pl?'Today '+pl.start+' – '+pl.end+' · '+xh(planHrs(pl)):'No shift planned today')),xPill('Clock In',function(){clockIn(j)},'xgn')))}
 
-/* ====================== HOME ====================== */
-function home(){var m=$('#m'),mo=TODAY.slice(0,7),L=liveJobs(),R=h('div',{class:'X'});
- var av=h('button',{type:'button',class:'xnb-b xav','aria-label':'Profile'});if(window.SH)SH.face(av);av.onclick=function(){go('prof')};
- R.append(xNav({title:'Home',cap:dt(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),tnode:h('h1',{class:'xlt'},h('span',{id:'gr'},greet())),noBack:1,
-  right:[xIB('cal','Calendar',function(){openCal()}),av]}));
- var sq=h('button',{type:'button',class:'xsrw xsrb','aria-label':'Search'},xs('search'),h('span',null,'Search shifts, expenses, notes'));sq.onclick=function(){openSearch()};R.append(sq);
- /* this month at a glance */
- var ent=[];L.forEach(function(j){j.entries.forEach(function(e){if(e.date.slice(0,7)==mo)ent.push(e)})});
- var earn=sum(ent,'earn'),hr=sum(ent,'hours'),sp=sum(D.expenses.filter(function(x){return x.date.slice(0,7)==mo}),'amount'),rc=sum((D.credits||[]).filter(function(x){return x.date.slice(0,7)==mo}),'amount'),sv=sum((D.savings||[]).filter(function(x){return x.date.slice(0,7)==mo}),'amount');
- R.append(h('section',{class:'xsec'},h('div',{class:'xsh'},h('span',null,xMon(mo))),h('div',{class:'xl xsum'},
-  ck(h('div',{class:'xsum-t'},h('span',{class:'xmu'},'Earned'),h('b',{class:'xbig'},money(earn)),h('span',{class:'xmu'},ent.length+(ent.length==1?' shift · ':' shifts · ')+xh(hr))),function(){go('jobs')}),
-  h('div',{class:'xsum-g'},[['Spent',money(sp),function(){go('exp')}],['Saved',money(sv),function(){go('sav')}],['Left',money(earn+rc-sp),function(){go('exp')},earn+rc-sp<0]].map(function(k){return ck(h('div',{class:'xsum-c'},h('span',{class:'xmu'},k[0]),h('b',{class:k[3]?'xneg':''},k[1])),k[2])})))));
- /* clock */
- var cj=CLK?jobBySheet(CLK.sheet):L.filter(function(x){return planToday(x)})[0];
- if(cj)R.append(h('section',{class:'xsec'},h('div',{class:'xsh'},h('span',null,'Today')),xClockCard(cj)));
- /* missed shifts */
- var ms=missedPlans();if(ms.length)R.append(xSec('Did you work these?',ms.slice(0,4).map(function(p){var j=jobBySheet(p.sheet)||{name:p.job,sheet:p.sheet,rate:0},ph=planHrs(p);
-   return xRow({ic:xTile(j),t:j.name,s:xd(p.date)+' · '+p.start+'–'+p.end,tail:h('div',{class:'xpls'},xPill('No',function(){api('markRota',p.row,p.id,true)},'xg2','Didn\'t work it'),xPill('Log',function(){api('logRota',p.row,p.id)},'',"Log it"))})}),
-   ms.length>4?'And '+(ms.length-4)+' more in the rota.':'"No" keeps it on the rota, marked as not worked.'));
- /* up next */
- var n=nextPlan(),nj=n&&jobBySheet(n.sheet),ps=L.map(payInfo).filter(Boolean).sort(function(a,b){return a.next<b.next?-1:1})[0],g=ongoingNow();
- R.append(xSec('Up next',[
-  xRow({ic:{g:'clock',c:'#007aff'},t:'Next shift',s:n?(nj?nj.name+' · ':'')+n.start+' – '+n.end:'Nothing planned',v:n?(n.date==TODAY?'Today':xd(n.date,{weekday:'short',day:'numeric'})):null,fn:function(){openCal(n?n.date:TODAY)}}),
-  xRow({ic:{g:'pound',c:'#34c759'},t:'Payday',s:ps?ps.j.name+' · '+ps.when:'Set up your paydays',v:ps?money(ps.earn):null,v2:ps?xd(ps.next,{day:'numeric',month:'short'}):null,fn:function(){if(ps)paydayForm(ps.j);else go('jobs')}}),
-  xRow({ic:{g:'backup',c:'#ff9500'},t:'Not paid yet',s:g.n+(g.n==1?' shift':' shifts')+' · '+xh(g.h),v:money(g.e),fn:function(){go('jobs')}})]));
- /* this week per job */
- R.append(xSec('This week',L.map(function(j){var w=weekHrs(j),a=wkFrom(TODAY,jws(j)),z=wkTo(a),e=sum(j.entries.filter(function(x){return x.date>=a&&x.date<=z}),'earn');
-   return xRow({ic:xTile(j),t:j.name,s:xh(w)+(j.target?' of '+xh(j.target):''),bar:j.target?w/j.target*100:null,v:money(e),fn:function(){go('job:'+j.sheet)}})}),null));
- /* spending */
- var by={};D.expenses.forEach(function(x){if(x.date.slice(0,7)==mo)by[x.category]=(by[x.category]||0)+(+x.amount||0)});var top=Object.keys(by).sort(function(a,b){return by[b]-by[a]}).slice(0,3);
- if(top.length)R.append(xSec('Top spending',top.map(function(c){return xRow({ic:{g:xCatG(c),c:xCatCol(c),round:1},t:c,v:money(by[c]),fn:function(){EC=c;F.p='month';F.m=mo;go('exp')}})}).concat([xRow({t:'See All Expenses',acc:1,fn:function(){go('exp')}})])));
- /* all time */
- var A=salAgg();R.append(xSec('All time',[xRow({ic:{g:'pound',c:'#5856d6'},t:'Earned',s:A.n?'From your salaries':'Add salaries to see this',v:money(A.e),fn:function(){SLJ='all';go('sal')}}),xRow({ic:{g:'clock',c:'#5ac8fa'},t:'Hours worked',v:xh(A.h)}),xRow({ic:{g:'piggy',c:'#ff2d55'},t:'Saved',v:money(sum(D.savings||[],'amount')),fn:function(){go('sav')}})]));
- R.append(xSec(null,[xRow({ic:{g:'spark',c:'#af52de'},t:'Ask Shiftly',s:'Questions about your shifts, pay and spending',fn:function(){go('ai')}})]));
- m.append(R);fab('Add',quickAdd,1)}
-
-/* ====================== JOBS ====================== */
-function jobsPage(){var m=$('#m'),js=sorted(D.jobs.slice(),'jobs',JOBF),R=h('div',{class:'X'});
- R.append(xNav({title:'Jobs',noBack:1,right:[xIB('search','Search',function(){openSearch()}),D.jobs.length>1?xMenuBtn(function(){var so=sortGet('jobs',JOBF),sf=JOBF.filter(function(f){return f.k==so.f})[0];return[[{t:'New Job',ic:'plus',fn:function(){jobForm()}}],[subm('Sort By','list',sf?sf.t:'',[sortItems('jobs',JOBF)])]]}):null]}));
- var np=(D.payslips||[]).length,nr=(D.rota||[]).filter(function(p){return p.date>=TODAY}).length;
- R.append(xSec(null,[xRow({ic:{g:'week',c:'#ff9500'},t:'Rota',v:nr?nr+' planned':null,fn:function(){openCal()}}),xRow({ic:{g:'pound',c:'#34c759'},t:'Salaries',fn:function(){SLJ='all';go('sal')}}),xRow({ic:{g:'doc',c:'#ff3b30'},t:'Payslips',v:np?String(np):null,fn:function(){PJ='all';PY='all';go('pay')}}),xRow({ic:{g:'pie',c:'#5856d6'},t:'Summary Report',fn:function(){openReport()}})]));
- function jr(j){var on=isOn(j),w=weekHrs(j);return xRow({ic:xTile(j),t:j.name,s:on?money(j.rate)+'/h · '+xh(w)+(j.target?' of '+xh(j.target):''):money(j.rate)+'/h',bar:on&&j.target?w/j.target*100:null,v:on?money(monthEarn(j)):null,v2:on?'This month':null,cls:on?'':'xoff',fn:function(){go('job:'+j.sheet)},sw:[EDIT(function(){jobForm(j)}),DEL(function(){jobDel(j)})]})}
- var on=js.filter(isOn),off=js.filter(function(j){return!isOn(j)});
- if(!js.length)R.append(xEmpty('No Jobs','Tap + to add the first place you work.'));
- R.append(xSec('Working now',on.map(jr),off.length?null:'Swipe left on a job to edit or delete it.'),xSec('Not working',off.map(jr),'Inactive jobs stay out of this week and this month. Swipe left to edit or delete.'));
- m.append(R);fab('New job',function(){jobForm()})}
-
-/* ====================== ONE JOB ====================== */
-function jobPage(sh){if(V=='prof')return profPage();var j=D.jobs.filter(function(x){return x.sheet==sh})[0],m=$('#m');if(!j)return go('jobs');var R=h('div',{class:'X'}),on=isOn(j);
- var es=sorted(j.entries.filter(function(e){return inR(e.date)}),'shifts',SHF);
- R.append(xNav({title:j.name,small:1,right:[xMenuBtn(function(){var so=sortGet('shifts',SHF),sf=SHF.filter(function(f){return f.k==so.f})[0];return[[{t:'Edit Job',ic:'pen',fn:function(){jobForm(j)}},{t:'Payday',ic:'cal',fn:function(){paydayForm(j)}},{t:'Import Rota',ic:'dl',fn:function(){rotaImport(j.sheet)}}],
-  periodItems().concat([subm('Sort By','list',sf?sf.t:'',[sortItems('shifts',SHF)])]),[{t:'Notes for this Job',ic:'list',fn:function(){NF=j.sheet;go('notes')}},{t:'Summary report',ic:'pie',fn:function(){openReport({job:j.sheet,dl:function(){exportForm(j,es)}})}}],
-  CLK&&CLK.sheet==j.sheet?[{t:'Cancel Clock-in',ic:'bin',red:1,fn:function(){if(confirm('Stop the timer without saving a shift?')){CLK=null;clkSave();render()}}}]:null].filter(Boolean)})]}));
- var hist=(RATEH[j.sheet]||[]).slice().sort(function(x,y){return x.from<y.from?-1:1}),lr=hist[hist.length-1];
- R.append(h('div',{class:'xjh'},xTile(j,1),h('h1',{class:'xjn'},j.name),h('p',{class:'xmu'},money(j.rate)+' an hour'+(lr?' since '+xd(lr.from,{day:'numeric',month:'short',year:'numeric'}):''))));
- if(on)R.append(h('section',{class:'xsec'},xClockCard(j,false)));
- var pi=on&&payInfo(j),w=weekHrs(j);
- R.append(xSec(null,[xRow({ic:{g:'brief',c:on?'#34c759':'#8e8e93'},t:'Working here',tail:xToggle(on,function(v){setActive(j,v)},'Working at '+j.name)}),
-  on?xRow({ic:{g:'pound',c:'#34c759'},t:'Payday',s:pi?pi.when+' · '+pi.shifts+(pi.shifts==1?' shift':' shifts')+' so far':'Not set up yet',bar:pi?pi.pct:null,barc:'#34c759',v:pi?money(pi.earn):null,v2:pi?xd(pi.next,{day:'numeric',month:'short'}):null,fn:function(){paydayForm(j)}}):null,
-  on?xRow({ic:{g:'clock',c:'#007aff'},t:'This week',s:j.target?xh(Math.max(0,j.target-w))+' to go':null,bar:j.target?w/j.target*100:null,v:xh(w)+(j.target?' / '+xh(j.target):'')}):null]));
- var pd=label();R.append(h('section',{class:'xsec'},h('div',{class:'xsh'},h('span',null,F.p=='month'?xMon(F.m||TODAY.slice(0,7)):F.p=='week'?'This week':pd),h('button',{type:'button',class:'xshb',onclick:function(){openMenu(this,[periodItems()])}},'Change')),
-  h('div',{class:'xl xst3'},[['Hours',xh(sum(es,'hours'))],['Earned',money(sum(es,'earn'))],['Shifts',String(es.length)]].map(function(k){return h('div',null,h('span',{class:'xmu'},k[0]),h('b',null,k[1]))}))));
- if(!es.length)R.append(xEmpty('No Shifts','Nothing logged in this period. Tap + to add one.'));
- var grp=[];es.forEach(function(e){var k=wkFrom(e.date,jws(j)),g=grp[grp.length-1];if(!g||g.k!=k)grp.push(g={k:k,L:[]});g.L.push(e)});
- grp.forEach(function(g){R.append(xSec('Week of '+xd(g.k,{day:'numeric',month:'short'}),g.L.map(function(e){var pb=pbFor(j,e.hours);
-  return xRow({t:xd(e.date,{weekday:'long',day:'numeric',month:'short'}),s:e.start+' – '+e.end+(pb?' · incl. '+pb+' min paid break':''),v:money(e.earn),v2:xh(e.hours),fn:function(){entryForm(j,e)},sw:[EDIT(function(){entryForm(j,e)}),DEL(function(){del(j.sheet,e.row,'shift')})]})}),null,{hr:xh(sum(g.L,'hours'))+' · '+money(sum(g.L,'earn'))}))});
- m.append(R);fab('Add shift',function(){entryForm(j)})}
-
-/* ====================== EXPENSES ====================== */
-function expPage(){var m=$('#m'),cs=D.cats.slice();D.expenses.forEach(function(e){if(e.category&&cs.indexOf(e.category)<0)cs.push(e.category)});if(EC!='all'&&cs.indexOf(EC)<0)EC='all';
- var all=D.expenses.filter(function(e){return inR(e.date)}),es=all.filter(function(e){return EC=='all'||e.category==EC}),crs=(D.credits||[]).filter(function(e){return inR(e.date)&&(EC=='all'||e.category==EC)}),R=h('div',{class:'X'});
- var pname=F.p=='month'?xMon(F.m||TODAY.slice(0,7)):F.p=='week'?'This week':F.p=='all'?'All time':label();
- function menu(){return[periodItems().concat([pick('Category','tag','All categories',cs.map(function(c){return[c,c]}),EC,function(x){EC=x})]),[{t:'Recurring Payments',ic:'cal',fn:function(){go('rec')}},{t:'Edit Categories',ic:'tag',fn:function(){go('cats')}}],[{t:'Summary report',ic:'pie',fn:function(){openReport({kind:'exp'})}}]]}
- R.append(xNav({title:'Expenses',noBack:1,sub:null,right:[xIB('search','Search',function(){openSearch()}),xMenuBtn(menu)]}));
- var tot=sum(all,'amount'),by={};all.forEach(function(e){by[e.category]=(by[e.category]||0)+(+e.amount||0)});var cats=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
- var bar=h('div',{class:'xsbar','aria-hidden':'true'},cats.map(function(c){return h('i',{style:'flex:'+by[c]+';background:'+xCatCol(c)+(EC!='all'&&EC!=c?';opacity:.25':'')})}));
- R.append(h('section',{class:'xsec'},h('div',{class:'xsh'},h('span',null,pname),h('button',{type:'button',class:'xshb',onclick:function(){openMenu(this,[periodItems()])}},'Change')),h('div',{class:'xl xsum'},
-  h('div',{class:'xsum-t'},h('span',{class:'xmu'},EC=='all'?'Spent':EC),h('b',{class:'xbig'},money(sum(es,'amount'))),h('span',{class:'xmu'},es.length+(es.length==1?' expense':' expenses')+(crs.length?' · '+money(sum(crs,'amount'))+' received':''))),
-  tot?bar:null)));
- if(cats.length)R.append(xSec('Categories',cats.map(function(c){return xRow({ic:{g:xCatG(c),c:xCatCol(c),round:1},t:c,s:Math.round(by[c]/tot*100)+'%',v:money(by[c]),cls:EC==c?'xsel':(EC!='all'?'xdim':''),fn:function(){EC=EC==c?'all':c;render()},chev:false,tail:EC==c?xs('check','xck'):null})}),EC!='all'?'Showing '+EC+' only. Tap it again to show everything.':'Tap a category to show only its expenses.'));
- var act=(D.recurring||[]).filter(function(r){return r.active}),pm=act.reduce(function(s,r){return s+perMonth(r)},0);
- R.append(xSec(null,[xRow({ic:{g:'repeat',c:'#ff9500'},t:'Recurring Payments',s:act.length?act.length+' active · about '+money(pm)+' a month':'Rent, bills and subscriptions',fn:function(){go('rec')}})]));
- var L=es.concat(crs).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.row||0)-(a.row||0)}),grp=[];L.forEach(function(e){var g=grp[grp.length-1];if(!g||g.d!=e.date)grp.push(g={d:e.date,L:[]});g.L.push(e)});
- if(!L.length)R.append(xEmpty('No Expenses',EC=='all'?'Nothing spent in this period.':'No '+EC+' in this period.'));
- grp.forEach(function(g){var dsum=sum(g.L.filter(function(e){return!e.credit}),'amount');R.append(xSec(xd(g.d,{weekday:'long',day:'numeric',month:'long'}),g.L.map(function(e){
-   return xRow({ic:{g:e.credit?'down':xCatG(e.category),c:e.credit?'#34c759':xCatCol(e.category),round:1},t:e.desc||e.category,s:e.credit?'Received · '+e.category:e.category,v:(e.credit?'+':'')+money(e.amount),vc:e.credit?'xpos':'',chev:false,fn:function(){expForm(e)},sw:[EDIT(function(){expForm(e)}),DEL(function(){del('Expenses Log',e.row,e.credit?'money received entry':'expense')})]})}),null,{hr:dsum?money(dsum):null}))});
- m.append(R);fab('Add',function(){return[[{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Add Money Received',ic:'plus',fn:function(){expForm(null,1)}}]]},1)}
-
-/* ====================== SAVINGS ====================== */
-function savPage(){var m=$('#m'),all=(D.savings||[]).slice(),ys=[],R=h('div',{class:'X'});all.forEach(function(s){var y=s.date.slice(0,4);if(ys.indexOf(y)<0)ys.push(y)});ys.sort().reverse();if(SY!='all'&&ys.indexOf(SY)<0)SY='all';
- var ls=all.filter(function(s){return(SY=='all'||s.date.slice(0,4)==SY)&&(SM=='all'||+s.date.slice(5,7)==+SM)}).sort(function(a,b){return a.date<b.date?1:-1});
- R.append(xNav({title:'Savings',noBack:1,right:[xMenuBtn(function(){return[[pick('Year','cal','All years',ys.map(function(y){return[y,y]}),SY,function(x){SY=x}),pick('Month','cal','All months',MN.map(function(n,i){return[i+1,n]}),SM,function(x){SM=x})]]})]}));
- var inr=function(v){return'₹'+(+v||0).toLocaleString('en-IN',{maximumFractionDigits:0})};
- R.append(h('section',{class:'xsec'},h('div',{class:'xsh'},h('span',null,SY=='all'&&SM=='all'?'All time':(SM=='all'?'':MN[SM-1]+' ')+(SY=='all'?'':SY))),h('div',{class:'xl xsum'},
-  h('div',{class:'xsum-t'},h('span',{class:'xmu'},'Saved'),h('b',{class:'xbig'},money(sum(ls,'amount'))),h('span',{class:'xmu'},inr(sum(ls,'inr'))+' · '+ls.length+(ls.length==1?' transfer':' transfers'))))));
- var fx=fxCached(),rt=fx&&fx.r&&fx.r.INR&&fx.r.GBP?fx.r.INR/fx.r.GBP:null,rv=h('span',null,rt?'£1 = ₹'+rt.toFixed(2):'…');
- fxGet().then(function(o){if(o&&o.r&&o.r.INR)rv.textContent='£1 = ₹'+(o.r.INR/o.r.GBP).toFixed(2)},function(){});
- R.append(xSec(null,[xRow({ic:{g:'fx',c:'#30b0c7'},t:'Exchange Rate',tail:h('span',{class:'xrv1 xmu'},rv),chev:1,fn:function(){go('fx')}})],'Google rate, updated every few minutes. Tap to convert.'));
- var grp=[];ls.forEach(function(s){var k=s.date.slice(0,7),g=grp[grp.length-1];if(!g||g.k!=k)grp.push(g={k:k,L:[]});g.L.push(s)});
- if(!ls.length)R.append(xEmpty('No Savings',all.length?'Nothing matches these filters.':'Tap + to record money you sent home.'));
- grp.forEach(function(g){R.append(xSec(xMon(g.k),g.L.map(function(e){return xRow({ic:{g:'piggy',c:'#ff2d55',round:1},t:xd(e.date,{weekday:'short',day:'numeric',month:'short'}),s:e.inr!=null?inr(e.inr)+(e.rate?' at ₹'+(+e.rate).toFixed(2):''):null,v:money(e.amount),chev:false,fn:function(){savForm(e)},sw:[EDIT(function(){savForm(e)}),DEL(function(){del('Savings Log',e.row,'saving')})]})}),null,{hr:money(sum(g.L,'amount'))}))});
- m.append(R);fab('Add saving',function(){savForm()})}
-
-/* ====================== ROTA: iOS Calendar month ====================== */
-function rotaPage(){var m=$('#m');RD=RD||TODAY;RM=RM||RD.slice(0,7);var y=+RM.slice(0,4),mo=+RM.slice(5)-1,first=new Date(y,mo,1),last=new Date(y,mo+1,0).getDate(),byDay={},R=h('div',{class:'X xcalp'});
- function add(d,o){(byDay[d]=byDay[d]||[]).push(o)}
- D.jobs.forEach(function(j){j.entries.forEach(function(e){add(e.date,{t:'log',j:j,e:e,s:e.start||''})})});(D.rota||[]).forEach(function(p){add(p.date,{t:'plan',p:p,j:jobBySheet(p.sheet),s:p.start})});(D.rotaOff||[]).forEach(function(p){add(p.date,{t:'off',p:p,j:jobBySheet(p.sheet),s:p.start})});
- function shift(k){var d=new Date(y,mo+k,1);RM=ds(d).slice(0,7);if(RD.slice(0,7)!=RM)RD=RM==TODAY.slice(0,7)?TODAY:RM+'-01';render()}
- var tb=h('button',{type:'button',class:'xnb-t'},'Today');tb.onclick=function(){RD=TODAY;RM=TODAY.slice(0,7);render()};
- R.append(xNav({title:xMon(RM),small:1,right:[tb,xMenuBtn(function(){return[[{t:'Plan a Shift',ic:'plus',fn:function(){planForm(null,RD)}},{t:'Import Rota',ic:'dl',kids:[liveJobs().map(function(j){return{t:j.name,fn:function(){rotaImport(j.sheet)}}})]}],[{t:'Subscribe in Calendar',ic:'cal',d:'Show your shifts in the iPhone Calendar',fn:function(){calSubscribe()}}]]})]}));
- var mn=first.toLocaleDateString('en-GB',{month:'long'}),pv=h('button',{type:'button',class:'xcnav','aria-label':'Previous month'},xs('back')),nx=h('button',{type:'button',class:'xcnav','aria-label':'Next month'},xs('chev'));pv.onclick=function(){shift(-1)};nx.onclick=function(){shift(1)};
- R.append(h('div',{class:'xch1'},h('h1',{class:'xlt'},mn,' ',h('span',{class:'xyr'},String(y))),h('div',{class:'xcnr'},pv,nx)));
- var DL=['S','M','T','W','T','F','S'];R.append(h('div',{class:'xcdw'},[0,1,2,3,4,5,6].map(function(i){var d=(WS+i)%7;return h('span',{class:d==0||d==6?'xwe':''},DL[d])})));
- var grid=h('div',{class:'xcg'}),row=null,lead=(first.getDay()-WS+7)%7,cells=[];for(var i=0;i<lead;i++)cells.push(null);for(var d=1;d<=last;d++)cells.push(RM+'-'+p2(d));while(cells.length%7)cells.push(null);
- cells.forEach(function(k,i){if(i%7==0){row=h('div',{class:'xcw'});grid.append(row)}if(!k){row.append(h('span',{class:'xcd xce'}));return}
-  var its=(byDay[k]||[]).slice().sort(function(a,b){return a.s<b.s?-1:1}),wd=dt(k).getDay(),c=h('button',{type:'button',class:'xcd'+(k==TODAY?' xtd':'')+(k==RD?' xsl':'')+(wd==0||wd==6?' xwe':''),'aria-label':fd(k,1)+(its.length?', '+its.length+(its.length==1?' shift':' shifts'):'')},
-   h('span',{class:'xcn'},String(+k.slice(8))),h('span',{class:'xcps'},its.slice(0,3).map(function(o){var col=o.j?jobCol(o.j.sheet):'#8e8e93',nm=o.j?o.j.name:(o.p&&o.p.job)||'';
-    return h('i',{class:'xcp '+o.t,style:'--c:'+col},(o.t=='log'?'':'')+nm)}),its.length>3?h('i',{class:'xcp more'},'+'+(its.length-3)):null));
-  c.onclick=function(){RD=k;render()};row.append(c)});
- var sx=null;grid.addEventListener('touchstart',function(e){sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});grid.addEventListener('touchend',function(e){if(!sx)return;var dx=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)shift(dx<0?1:-1)});
- R.append(grid);
- var its=(byDay[RD]||[]).slice().sort(function(a,b){return a.s<b.s?-1:1});
- function item(o){var col=o.j?jobCol(o.j.sheet):'#8e8e93',nm=o.j?o.j.name:(o.p&&o.p.job)||'Job',tile=o.j?xTile(o.j):xIc({g:'brief',c:col});
-  if(o.t=='log'){var pb=pbFor(o.j,o.e.hours);return xRow({ic:tile,t:nm,s:o.e.start+' – '+o.e.end+' · Logged'+(pb?' · incl. '+pb+' min paid break':''),v:money(o.e.earn),v2:xh(o.e.hours),fn:function(){entryForm(o.j,o.e)},sw:[EDIT(function(){entryForm(o.j,o.e)}),DEL(function(){del(o.j.sheet,o.e.row,'shift')})]})}
-  var p=o.p,ph=planHrs(p);
-  if(o.t=='off')return xRow({ic:tile,t:nm,s:p.start+' – '+p.end+' · Not worked',cls:'xoff',tail:xPill('Undo',function(){api('markRota',p.row,p.id,false)},'xg2'),sw:[{t:'Log it',ic:'check',c:'o',fn:function(){api('logRota',p.row,p.id)}},DEL(function(){if(confirm('Delete this shift from the rota?'))api('delRota',p.row,p.id)})]});
-  var due=p.date<=TODAY;return xRow({ic:tile,t:nm,s:p.start+' – '+p.end+' · Planned · '+xh(ph)+(p.note?' · '+p.note:''),v:due?null:money(ph*(o.j?+o.j.rate||0:0)),tail:due?xPill('Log',function(){logPlan(p)}):null,fn:function(){planForm(p)},sw:[{t:'Log it',ic:'check',c:'o',fn:function(){logPlan(p)}},EDIT(function(){planForm(p)}),DEL(function(){if(confirm('Delete this planned shift?'))api('delRota',p.row,p.id)})]})}
- R.append(xSec(xd(RD,{weekday:'long',day:'numeric',month:'long'}),its.length?its.map(item):[xRow({t:'No shifts',s:'Nothing logged or planned',tail:xPill('Plan',function(){planForm(null,RD)})})],null,{keep:1}));
- R.append(xSec('Week of '+xd(wkFrom(RD,WS),{day:'numeric',month:'short'}),liveJobs().map(function(j){var a=wkFrom(RD,jws(j)),z=wkTo(a),lg=sum(j.entries.filter(function(e){return e.date>=a&&e.date<=z}),'hours'),pl=(D.rota||[]).filter(function(p){return p.sheet==j.sheet&&p.date>=a&&p.date<=z&&!j.entries.some(function(e){return e.date==p.date})}).reduce(function(s,p){return s+planHrs(p)},0);
-   return xRow({ic:xTile(j),t:j.name,s:xh(lg)+' logged'+(pl?' · '+xh(pl)+' planned':''),bar:j.target?(lg+pl)/j.target*100:null,v:j.target?xh(lg+pl)+' / '+xh(j.target):xh(lg+pl)})}),'Each job counts its week from its own start day.'));
- m.append(R)}
-
-/* ====================== PROFILE (Settings style) ====================== */
-function profPage(){var m=$('#m'),R=h('div',{class:'X'}),me=window.SH?SH.me():null;
- R.append(xNav({title:'Profile',right:[]}));
- var av=h('span',{class:'xpav'});if(window.SH)SH.face(av);var pick=h('input',{type:'file',accept:'image/*',hidden:true});pick.onchange=function(){if(window.SH)SH.photo(pick.files[0],function(){render()})};
- R.append(h('section',{class:'xsec'},h('div',{class:'xl'},ck(h('div',{class:'xpr'},av,h('div',{class:'xrb'},h('div',{class:'xpn'},me&&me.name||'Your account'),h('div',{class:'xrs'},me&&me.email||'Google account')),h('span',{class:'xacc xsm'},'Edit Photo'),pick),function(){pick.click()}))));
- var skin=document.documentElement.dataset.skin||'classic',sk=h('div',{class:'xsw'},SKINS.map(function(k){var b=h('button',{type:'button',class:'xswc'+(k[0]==skin?' on':''),style:'--c:'+k[3],'aria-label':k[1],'aria-pressed':String(k[0]==skin)});b.onclick=function(e){e.stopPropagation();try{localStorage.setItem('wp_skin',k[0])}catch(_){}applySkin(k[0]);render()};return b}));
- R.append(xSec('Appearance',[xRow({ic:{g:'moon',c:'#5856d6'},t:'Dark Mode',tail:xToggle(TH=='dark',function(v){TH=v?'dark':'light';try{localStorage.setItem('th',TH)}catch(e){}applyTh();render()},'Dark mode')}),
-  xRow({ic:{g:'paint',c:'#ff9500'},t:'Accent Colour',tail:sk})]));
- var lk=window.SH&&SH.lockOn();
- R.append(xSec('Security',[xRow({ic:{g:'lock',c:'#34c759'},t:'Passcode Lock',tail:xToggle(lk,function(v){SH.setLock(v);render()},'Passcode lock')}),xRow({ic:{g:'lock',c:'#8e8e93'},t:'Change PIN',fn:function(){SH.changePin()}})],
-  lk?'Shiftly asks for your PIN when you open it, and again after 5 minutes away.':'Off: Shiftly opens straight to Home on this iPhone. Turn on to ask for your PIN each time.'));
- R.append(xSec('Shifts',[xPick({ic:{g:'week',c:'#ff3b30'},t:'Weeks Start On',val:WS,opts:[[1,'Monday'],[0,'Sunday'],[6,'Saturday']],set:function(d){WS=+d;try{localStorage.setItem('wp_ws',String(WS))}catch(e){}render();toast('Weeks now start on '+DAYN[WS])}}),
-  xRow({ic:{g:'cal',c:'#ff9500'},t:'Subscribe in Calendar',fn:function(){calSubscribe()}})],'Jobs with their own week start, like Co-op, keep it.'));
- R.append(xSec('Data',[xRow({ic:{g:'table',c:'#34c759'},t:'Open Shiftly Sheet',fn:function(){open((me&&me.sheet)||'https://docs.google.com/spreadsheets/','_blank')}}),xRow({ic:{g:'folder',c:'#007aff'},t:'Payslips in Drive',fn:function(){open((me&&me.folder)||'https://drive.google.com/','_blank')}}),
-  xRow({ic:{g:'backup',c:'#5ac8fa'},t:'Backups',s:'Weekly copy to your Drive',fn:function(){bakSheet()}}),xRow({ic:{g:'spark',c:'#af52de'},t:'Shiftly Assistant',fn:function(){go('ai')}})]));
- R.append(xSec(null,[xRow({t:'Sign Out',red:1,cls:'xctr',chev:false,fn:function(){if(confirm('Sign out of Shiftly on this iPhone? You\'ll need your PIN to connect again.'))SH.signOut()}})]));
- m.append(R)}
-
 function xMon(ym,short){var d=new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1);return d.toLocaleDateString('en-GB',short?{month:'short'}:{month:'long',year:'numeric'})}
 
-/* ====================== SALARIES ====================== */
-function salPage(){SLF[0].lab=ON;var m=$('#m'),cy=+TODAY.slice(0,4),y0=Math.min(2026,cy),ys=[],all=(D.salaries||[]).filter(function(s){return jobBySheet(s.sheet)}),R=h('div',{class:'X'});
- all.forEach(function(s){y0=Math.min(y0,+s.month.slice(0,4))});for(var y=cy;y>=y0;y--)ys.push(String(y));
- if(!SLY||ys.indexOf(SLY)<0)SLY=String(cy);if(SLJ!='all'&&!jobBySheet(SLJ))SLJ='all';
- var js=SLJ=='all'?null:jobBySheet(SLJ),last=+SLY==cy?+TODAY.slice(5,7):12,months=[];for(var k=last;k>=1;k--)months.push(SLY+'-'+p2(k));
- var mine=all.filter(function(s){return s.month.slice(0,4)==SLY&&(!js||s.sheet==js.sheet)}),regs=mine.filter(function(s){return s.type!='holiday'}),tot=sum(regs,'amount'),hol=sum(mine,'amount')-tot,paid={};regs.forEach(function(s){paid[s.month]=1});var np=Object.keys(paid).length;
- function slip(mo,job){var ps=(D.payslips||[]).filter(function(p){return String(p.date).slice(0,7)==mo&&(!job||p.job==job)}).sort(function(a,b){return a.date<b.date?1:-1});if(ps.length)viewPay(ps[0]);else toast('No payslip uploaded for '+xMon(mo),1)}
- R.append(xNav({title:'Salaries',sub:(js?js.name:'All jobs')+' · '+SLY,right:[xMenuBtn(function(){return[[subm('Year','cal',SLY,[opt(ys.map(function(y){return[y,y]}),SLY,function(x){SLY=String(x)})]),pick('Job','brief','All jobs',D.jobs.map(function(j){return[j.sheet,j.name]}),SLJ,function(x){SLJ=x})]]})]}));
- R.append(h('section',{class:'xsec'},h('div',{class:'xsh'},h('span',null,SLY)),h('div',{class:'xl xsum'},h('div',{class:'xsum-t'},h('span',{class:'xmu'},'Total pay'),h('b',{class:'xbig'},money(tot)),h('span',{class:'xmu'},np+(np==1?' month paid':' months paid'))),
-  h('div',{class:'xsum-g'},[['Average',money(np?tot/np:0)],['Holiday pay',money(hol)],['Hours',xh(sum(regs,'hours'))]].map(function(k){return h('div',{class:'xsum-c'},h('span',{class:'xmu'},k[0]),h('b',null,k[1]))})))));
- /* bars per month, like the Health app */
- var mx=Math.max.apply(null,[1].concat(months.map(function(mo){return sum(regs.filter(function(s){return s.month==mo}),'amount')})));
- R.append(h('section',{class:'xsec'},h('div',{class:'xl xbars'},months.slice().reverse().map(function(mo){var v=sum(regs.filter(function(s){return s.month==mo}),'amount');return h('div',{class:'xbc',title:xMon(mo)+' '+money(v)},h('i',{style:'height:'+Math.max(v?4:2,v/mx*100)+'%'+(v?'':';opacity:.3')}),h('span',null,xMon(mo,1).charAt(0)))}))));
- R.append(xSec('By month',months.map(function(mo){var es=mine.filter(function(s){return s.month==mo});
-   if(!es.length)return xRow({t:xMon(mo),s:'No salary added',cls:'xoff',tail:xPill('Add',function(){salForm(js,null,mo)}),sw:[{t:'Payslip',ic:'doc',c:'o',fn:function(){slip(mo,js&&js.name)}}]});
-   return es.map(function(s){var nm=(jobBySheet(s.sheet)||{}).name||s.job;return xRow({ic:xTile(jobBySheet(s.sheet)),t:xMon(mo),s:nm+(s.type=='holiday'?' · Holiday pay':'')+(s.hours!=null?' · '+xh(s.hours):''),v:money(s.amount),v2:s.expenses!=null?'Spent '+money(s.expenses):null,fn:function(){salForm(null,s)},
-    sw:[{t:'Payslip',ic:'doc',c:'o',fn:function(){slip(mo,nm)}},EDIT(function(){salForm(null,s)}),DEL(function(){if(confirm('Delete the '+nm+' salary for '+xMon(mo)+'?'))api('delSalary',s.row,s.sheet,s.month)})]})})}).reduce(function(a,b){return a.concat(b)},[]),'Swipe left on a month to open its payslip.'));
- m.append(R);fab('Add salary',function(){salForm(js)})}
-
-/* ====================== PAYSLIPS ====================== */
-function payPage(){var m=$('#m'),all=(D.payslips||[]).slice(),ys=[],js=[],R=h('div',{class:'X'});
- all.forEach(function(p){if(ys.indexOf(p.year)<0)ys.push(p.year);if(p.job&&js.indexOf(p.job)<0)js.push(p.job)});ys.sort().reverse();
- if(PY!='all'&&ys.indexOf(PY)<0)PY='all';if(PJ!='all'&&js.indexOf(PJ)<0)PJ='all';
- var ps=all.filter(function(p){return(PY=='all'||p.year==PY)&&(PJ=='all'||p.job==PJ)}).sort(function(a,b){return a.date<b.date?1:-1});
- R.append(xNav({title:'Payslips',sub:ps.length+(ps.length==1?' payslip':' payslips')+(PY=='all'?'':' in '+PY)+(PJ=='all'?'':' · '+PJ),right:[xMenuBtn(function(){return[[pick('Year','cal','All years',ys.map(function(y){return[y,y]}),PY,function(x){PY=x}),pick('Job','brief','All jobs',js.map(function(x){return[x,x]}),PJ,function(x){PJ=x})],[{t:'Download as ZIP',ic:'dl',fn:function(){dlZip(ps,(PY=='all'?'all years':PY)+(PJ=='all'?'':' '+PJ))}}]]})]}));
- if(!ps.length)R.append(xEmpty('No Payslips',all.length?'Nothing matches these filters.':'Tap + to upload a payslip PDF.'));
- var grp=[];ps.forEach(function(p){var y=String(p.date).slice(0,4),g=grp[grp.length-1];if(!g||g.y!=y)grp.push(g={y:y,L:[]});g.L.push(p)});
- grp.forEach(function(g){R.append(xSec(g.y,g.L.map(function(p){var j=D.jobs.filter(function(x){return x.name==p.job})[0],c=j?slipCmp(p):null,s=paySal(p);
-   return xRow({ic:j?xTile(j):{g:'doc',c:'#ff3b30'},t:p.title,s:xd(p.date,{day:'numeric',month:'short',year:'numeric'})+(j?(c?(c.st=='ok'?' · Checked ✓':' · Needs a look'):' · Not checked'):''),v:s!=null?money(s):null,fn:function(){viewPay(p)},
-    sw:[{t:'Check',ic:'check',c:'o',fn:function(){checkView(p)}},EDIT(function(){payEdit(p)}),DEL(function(){if(confirm('Delete this payslip? The PDF goes to your Drive bin. Its salary stays in your salaries log.'))api('delPayslip',p.row,p.id)})]})}),null))});
- R.append(h('p',{class:'xsf',style:'padding:10px 32px'},'Swipe left on a payslip to check it against your shifts.'));
- m.append(R);fab('Add payslip',payForm)}
+/* ---------- Settings-style icons: white filled symbols on a coloured rounded square ----------
+   Details inside a symbol are drawn in the square's own colour (--ic), the same way iOS cuts them out. */
+var XF={
+ clock:'<circle cx="12" cy="12" r="9" class="w"/><path class="c" d="M12 7v5.3l3.3 2"/>',
+ pound:'<circle cx="12" cy="12" r="9" class="w"/><path class="c" d="M14.6 8.7a2.6 2.6 0 0 0-4.6 1.6V16M8.3 12.6h4.6M8.3 16h7.4"/>',
+ cal:'<rect x="3" y="4.5" width="18" height="16.5" rx="3.2" class="w"/><path class="c t" d="M3 9.6h18"/><path class="s" d="M8 2.6v3.6M16 2.6v3.6"/><g class="d"><circle cx="8" cy="13.4" r="1.2"/><circle cx="12" cy="13.4" r="1.2"/><circle cx="16" cy="13.4" r="1.2"/><circle cx="8" cy="17.2" r="1.2"/><circle cx="12" cy="17.2" r="1.2"/></g>',
+ doc:'<path class="w" d="M6.5 2.5H14l5.5 5.5v11.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z"/><path class="c" d="M8.6 12.6h6.8M8.6 16.2h4.8"/>',
+ pie:'<path class="w" d="M10.8 3.3A8.8 8.8 0 1 0 20.7 13.2h-9.9z"/><path class="w" d="M13.2 2.3v8.5h8.5a8.6 8.6 0 0 0-8.5-8.5z"/>',
+ brief:'<path class="s" d="M9 6.2V5a1.8 1.8 0 0 1 1.8-1.8h2.4A1.8 1.8 0 0 1 15 5v1.2"/><rect x="2.5" y="6.2" width="19" height="14" rx="2.8" class="w"/><path class="c t" d="M2.5 12.6h19"/>',
+ piggy:'<path class="w" d="M12 4.6c-4.1 0-7.6 2.4-7.6 6 0 1.9.9 3.5 2.4 4.6v3.6c0 .5.4.9.9.9h2.3c.5 0 .9-.4.9-.9v-1.3h3.2v1.3c0 .5.4.9.9.9h2.3c.5 0 .9-.4.9-.9v-3.7c.8-.6 1.4-1.3 1.8-2.1h1.2c.5 0 .9-.4.9-.9v-2.3c0-.5-.4-.9-.9-.9h-1c-.9-2.6-4-4.3-8.2-4.3z"/><path class="w" d="M8 2.8l2.6 2-3 .8z"/><circle cx="15.6" cy="9.6" r="1.1" class="k"/>',
+ repeat:'<path class="s" d="M17 2.8l3 3-3 3M4 11.5v-.7a5 5 0 0 1 5-5h11M7 21.2l-3-3 3-3M20 12.5v.7a5 5 0 0 1-5 5H4"/>',
+ moon:'<path class="w" d="M20.2 14.6A8.6 8.6 0 1 1 9.4 3.8a7 7 0 0 0 10.8 10.8z"/>',
+ paint:'<path class="w" d="M12 3a9 9 0 0 0 0 18c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><g class="d"><circle cx="7.4" cy="11.6" r="1.5"/><circle cx="10.4" cy="7.4" r="1.5"/><circle cx="15.2" cy="7.6" r="1.5"/></g>',
+ lock:'<path class="s" d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><rect x="5" y="10" width="14" height="11" rx="2.6" class="w"/><circle cx="12" cy="15.5" r="1.7" class="k"/>',
+ folder:'<path class="w" d="M3 6.5a2 2 0 0 1 2-2h4.2l2.2 2.4H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ table:'<rect x="3" y="3.5" width="18" height="17" rx="2.6" class="w"/><path class="c t" d="M3 9h18M3 14.6h18M9.5 9v11.5"/>',
+ backup:'<path class="s" d="M4 12a8 8 0 1 0 2.4-5.7"/><path class="s" d="M5.6 2.8v3.9h3.9"/><path class="s" d="M12 8.2V12l2.6 1.7"/>',
+ spark:'<path class="w" d="M11 2.5l2.1 5.6 5.6 2.1-5.6 2.1L11 17.9l-2.1-5.6-5.6-2.1 5.6-2.1z"/><path class="w" d="M18.6 14.2l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/>',
+ person:'<circle cx="12" cy="8" r="4.2" class="w"/><path class="w" d="M4 20.2c0-3.9 3.6-6.4 8-6.4s8 2.5 8 6.4c0 .5-.4.8-.8.8H4.8c-.4 0-.8-.3-.8-.8z"/>',
+ cart:'<path class="s" d="M2.5 4h2.8l2.3 10.8h10.8l2.1-7.8H6.4"/><circle cx="9" cy="19" r="1.8" class="w"/><circle cx="17.4" cy="19" r="1.8" class="w"/>',
+ fork:'<path class="s" d="M7 2.8v7.4a2 2 0 0 0 2 2v9M11 2.8v7.4a2 2 0 0 1-2 2M17 21.2V2.8c-2 1-3.2 4-3.2 7.2v3.4H17"/>',
+ car:'<path class="w" d="M6.6 6.4A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.4l1.4 4.1H5.2z"/><rect x="3" y="10" width="18" height="7.4" rx="2.2" class="w"/><rect x="4.4" y="16" width="3.4" height="3.6" rx="1.2" class="w"/><rect x="16.2" y="16" width="3.4" height="3.6" rx="1.2" class="w"/><g class="d"><circle cx="7" cy="13.6" r="1.3"/><circle cx="17" cy="13.6" r="1.3"/></g>',
+ fuel:'<path class="w" d="M5 4.5A1.5 1.5 0 0 1 6.5 3h7A1.5 1.5 0 0 1 15 4.5V21H5z"/><rect x="7" y="5.4" width="6" height="4.2" rx=".8" class="k"/><path class="s n" d="M15 8.4l3 2.6v6.6a1.3 1.3 0 0 0 2.6 0V9l-2.6-2.6M3.6 21h12.8"/>',
+ home:'<path class="w" d="M12.7 2.8a1.1 1.1 0 0 0-1.4 0L3.4 9.3A2.4 2.4 0 0 0 2.5 11v8.2a2.3 2.3 0 0 0 2.3 2.3H9v-6.2c0-.6.4-1 1-1h4c.6 0 1 .4 1 1v6.2h4.2a2.3 2.3 0 0 0 2.3-2.3V11a2.4 2.4 0 0 0-.9-1.7z"/>',
+ bolt:'<path class="w" d="M13.6 2 4.8 13.4h6.2L10 22l8.9-11.6h-6.3z"/>',
+ card:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.8" class="w"/><path class="c" d="M2.5 9.4h19" style="stroke-width:2.6"/><path class="c" d="M6 15.2h4"/>',
+ people:'<circle cx="9" cy="7.6" r="3.6" class="w"/><path class="w" d="M2.5 19.6c0-3.4 2.9-5.6 6.5-5.6s6.5 2.2 6.5 5.6c0 .4-.3.8-.8.8H3.3c-.5 0-.8-.4-.8-.8z"/><circle cx="16.6" cy="8.4" r="2.9" class="w"/><path class="w" d="M17 13.8c2.9.2 4.8 2 4.8 4.8 0 .4-.3.7-.7.7h-4.3c.1-2-.4-3.9-1.7-5.3.6-.2 1.3-.2 1.9-.2z"/>',
+ gift:'<rect x="3" y="7.6" width="18" height="4.6" rx="1.2" class="w"/><rect x="4.4" y="12.2" width="15.2" height="8.8" rx="1.4" class="w"/><path class="c" d="M12 7.6v13.4"/><path class="s n" d="M12 7.6C11 4.4 7 3.6 7 6s5 1.6 5 1.6zm0 0c1-3.2 5-4 5-1.6S12 7.6 12 7.6z"/>',
+ tag:'<path class="w" d="M2.8 12.3V4.4a1.6 1.6 0 0 1 1.6-1.6h7.9l9 9a1.6 1.6 0 0 1 0 2.2l-7.2 7.2a1.6 1.6 0 0 1-2.2 0z"/><circle cx="7.8" cy="7.8" r="1.7" class="k"/>',
+ down:'<path class="s" d="M12 3.5v16M5.5 13l6.5 6.5 6.5-6.5"/>',
+ fx:'<path class="s" d="M4 8h15.5M15.5 4l4 4-4 4M20 16H4.5M8.5 12l-4 4 4 4"/>',
+ note:'<path class="w" d="M7 2.5h10A2.5 2.5 0 0 1 19.5 5v14a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5z"/><path class="c" d="M8.5 7.6h7M8.5 11.6h7M8.5 15.6h4"/>',
+ hour:'<path class="s" d="M6.5 3h11M6.5 21h11"/><path class="w" d="M8 3.5c0 4 4 5 4 8.5s-4 4.5-4 8.5h8c0-4-4-5-4-8.5s4-4.5 4-8.5z"/>',
+ bars:'<rect x="3.5" y="12" width="4" height="9" rx="1.2" class="w"/><rect x="10" y="7" width="4" height="14" rx="1.2" class="w"/><rect x="16.5" y="3" width="4" height="18" rx="1.2" class="w"/>',
+ play:'<path class="w" d="M7.5 4.2v15.6a1 1 0 0 0 1.5.9l12.4-7.8a1 1 0 0 0 0-1.8L9 3.3a1 1 0 0 0-1.5.9z"/>',
+ timer:'<circle cx="12" cy="13.5" r="8" class="w"/><path class="s" d="M9.5 2.6h5M12 2.6v2.6"/><path class="c" d="M12 9.4v4.4"/>',
+ check:'<path class="s" d="m4.5 12.5 5 5L19.5 7"/>',
+ bin:'<path class="s" d="M3.5 6.4h17M9 6.4V4.2c0-.6.4-1 1-1h4c.6 0 1 .4 1 1v2.2"/><path class="w" d="M5.4 8h13.2l-1 12a1.8 1.8 0 0 1-1.8 1.6H8.2A1.8 1.8 0 0 1 6.4 20z"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6" class="s"/><path class="s" d="m15 15 5.5 5.5"/>',
+ gear:'<path class="w" fill-rule="evenodd" d="M10.3 2.5h3.4l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.7 2.9-2 1.7c.1.6.1 1.4 0 2l2 1.7-1.7 2.9-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.6h-3.4l-.5-2.6c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.7-2.9 2-1.7c-.1-.6-.1-1.4 0-2l-2-1.7 1.7-2.9 2.5.9c.5-.4 1.1-.7 1.7-.9zM12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" transform="translate(0 0) scale(1)"/>',
+ week:'',
+ globe:'<circle cx="12" cy="12" r="9" class="w"/><path class="c n" d="M3.4 12h17.2M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9c2.6-2.6 3.8-5.6 3.8-9S14.6 5.6 12 3z"/>'
+};
+XF.week=XF.cal;
+/* rounded-square (or round) icon tile, like Settings */
+function xIc(ic){if(!ic)return null;if(ic.nodeType)return ic;var s=h('span',{class:'xic'+(ic.round?' xrnd':''),style:'background:'+ic.c+';--ic:'+ic.c,'aria-hidden':'true'});
+ if(ic.txt){s.textContent=ic.txt;return s}var g=document.createElementNS('http://www.w3.org/2000/svg','svg');g.setAttribute('viewBox','0 0 24 24');g.setAttribute('class','xfi');g.innerHTML=XF[ic.g]||XF.tag;s.append(g);return s}
 
 /* ====================== NOTES ====================== */
 function nfoldPage(){var m=$('#m'),ns=liveNotes(),fl=noteFolders(),R=h('div',{class:'X'});
@@ -4147,6 +4082,228 @@ function notesPage(){var m=$('#m'),gone=NF==='deleted',ns=gone?goneNotes():liveN
  if(list.length)R.append(h('p',{class:'xsf',style:'text-align:center;padding:14px'},list.length+(list.length==1?' Note':' Notes')));
  m.append(R)}
 (function(){var A=xAfter;xAfter=function(){document.body.classList.remove('nfull');A()}})();
+
+/* ===================== Pages, laid out like the iPhone Settings app ===================== */
+function xHead(o){/* the card at the top of a Settings sub-page: big icon, bold title, short description */
+ return h('section',{class:'xsec'},h('div',{class:'xl xhc'},o.icon,h('h1',{class:'xhct','data-lt':'1'},o.title),o.sub?h('p',{class:'xhcs'},o.sub):null,o.extra||null))}
+function xSearch(ph){var b=h('button',{type:'button',class:'xsrb','aria-label':'Search'},xs('search'),h('span',null,ph||'Search'));b.onclick=function(){openSearch()};return b}
+function xLive(cls){return h('span',{class:'xrv1 '+cls},'')}
+function xTimeOf(n){return n.date==TODAY?'Today':dt(n.date).getTime()-dt(TODAY).getTime()==864e5?'Tomorrow':xd(n.date,{weekday:'short',day:'numeric',month:'short'})}
+
+/* clock group: a switch to clock in, then live time and pay while you work */
+function xClockGroup(j,named){var on=CLK&&CLK.sheet==j.sheet,pl=planToday(j),brk=on&&!!CLK.ps,nm=named?j.name:'Clocked In';
+ var rows=[xRow({ic:named?xTile(j):{g:'timer',c:'#34c759'},t:named?j.name:'Clocked In',s:named?(on?'Clocked in since '+hhmm(new Date(CLK.t)):pl?'Planned '+pl.start+' – '+pl.end:'Not clocked in'):null,
+  tail:xToggle(on,function(v){if(v)clockIn(j);else{clockOut(j);render()}},'Clocked in at '+j.name)})];
+ if(on)rows.push(xRow({ic:{g:'clock',c:'#007aff'},t:'Time Worked',tail:xLive('xclk-t')}),xRow({ic:{g:'pound',c:'#34c759'},t:'Earned So Far',tail:xLive('xclk-p')}),
+  xRow({ic:{g:'hour',c:'#ff9500'},t:'On a Break',tail:xToggle(brk,function(){clkPause()},'On a break')}),xRow({t:'Clock Out…',acc:1,chev:false,fn:function(){clockOut(j)}}));
+ return xSec(named?'Today':null,rows,on?'Turning off the switch, or Clock Out, opens the shift for you to check and save.':pl?'Turn on when you start. Planned today '+pl.start+' – '+pl.end+'.':'Turn on when you start a shift.')}
+
+/* ====================== HOME ====================== */
+function home(){var m=$('#m'),mo=TODAY.slice(0,7),L=liveJobs(),R=h('div',{class:'X'}),me=window.SH?SH.me():null;
+ R.append(xNav({title:'Home',noBack:1,right:[xIB('cal','Calendar',function(){openCal()})]}),xSearch('Search shifts, expenses, notes'));
+ var av=h('span',{class:'xpav'});if(window.SH)SH.face(av);
+ R.append(h('section',{class:'xsec'},h('div',{class:'xl'},ck(h('div',{class:'xpr'},av,h('div',{class:'xrb'},h('div',{class:'xpn'},me&&me.name||'Mani'),h('div',{class:'xrs'},h('span',{id:'gr'},greet()))),xs('chev','xch')),function(){go('prof')}))));
+ var cj=CLK?jobBySheet(CLK.sheet):L.filter(function(x){return planToday(x)})[0];if(cj)R.append(xClockGroup(cj,1));
+ var ms=missedPlans();if(ms.length)R.append(xSec('Did you work these?',ms.slice(0,5).map(function(p){var j=jobBySheet(p.sheet)||{name:p.job,sheet:p.sheet,rate:0},r;
+   r=xRow({ic:xTile(j),t:j.name,s:xd(p.date)+' · '+p.start+' – '+p.end,tail:h('span',{class:'xbdg'},'Review'),chev:1,fn:function(){openMenu(r.querySelector('.xbdg')||r,[[{t:'Yes, log this shift',ic:'check',fn:function(){api('logRota',p.row,p.id)}},{t:'No, I didn\'t work it',ic:'bin',red:1,fn:function(){api('markRota',p.row,p.id,true)}}]])}});return r}),
+   ms.length>5?(ms.length-5)+' more in the rota.':'Shifts from your rota that haven\'t been logged.'));
+ var ent=[];L.forEach(function(j){j.entries.forEach(function(e){if(e.date.slice(0,7)==mo)ent.push(e)})});
+ var earn=sum(ent,'earn'),sp=sum(D.expenses.filter(function(x){return x.date.slice(0,7)==mo}),'amount'),rc=sum((D.credits||[]).filter(function(x){return x.date.slice(0,7)==mo}),'amount'),sv=sum((D.savings||[]).filter(function(x){return x.date.slice(0,7)==mo}),'amount'),left=earn+rc-sp;
+ R.append(xSec(xMon(mo),[xRow({ic:{g:'pound',c:'#34c759'},t:'Earned',v:money(earn),fn:function(){go('jobs')}}),xRow({ic:{g:'clock',c:'#007aff'},t:'Hours',v:xh(sum(ent,'hours'))+' · '+ent.length+(ent.length==1?' shift':' shifts')}),
+  xRow({ic:{g:'card',c:'#ff3b30'},t:'Spent',v:money(sp),fn:function(){F.p='month';F.m=mo;go('exp')}}),rc?xRow({ic:{g:'down',c:'#30b0c7'},t:'Received',v:money(rc)}):null,xRow({ic:{g:'piggy',c:'#ff2d55'},t:'Saved',v:money(sv),fn:function(){go('sav')}}),
+  xRow({ic:{g:'bars',c:left<0?'#ff9500':'#5856d6'},t:'Left Over',v:money(left),vc:left<0?'xneg':''})],'Shifts logged this month, less what you spent.'));
+ var n=nextPlan(),nj=n&&jobBySheet(n.sheet),ps=L.map(payInfo).filter(Boolean).sort(function(a,b){return a.next<b.next?-1:1})[0],g=ongoingNow();
+ R.append(xSec('Up next',[xRow({ic:{g:'cal',c:'#ff3b30'},t:'Next Shift',v:n?xTimeOf(n)+' '+n.start:'None',s:n&&nj?nj.name+' · until '+n.end:null,fn:function(){openCal(n?n.date:TODAY)}}),
+  xRow({ic:{g:'pound',c:'#34c759'},t:'Payday',v:ps?xd(ps.next,{day:'numeric',month:'short'}):'Set Up',s:ps?ps.j.name+' · '+money(ps.earn)+' · '+ps.when.toLowerCase():null,fn:function(){if(ps)paydayForm(ps.j);else go('jobs')}}),
+  xRow({ic:{g:'hour',c:'#ff9500'},t:'Not Paid Yet',v:money(g.e),s:g.n+(g.n==1?' shift':' shifts')+' · '+xh(g.h)})]));
+ R.append(xSec('This week',L.map(function(j){var w=weekHrs(j);return xRow({ic:xTile(j),t:j.name,v:xh(w)+(j.target?' of '+xh(j.target):''),fn:function(){go('job:'+j.sheet)}})})));
+ var A=salAgg();R.append(xSec('All time',[xRow({ic:{g:'pound',c:'#5856d6'},t:'Earned',v:money(A.e),fn:function(){SLJ='all';go('sal')}}),xRow({ic:{g:'clock',c:'#5ac8fa'},t:'Hours Worked',v:xh(A.h)}),xRow({ic:{g:'piggy',c:'#ff2d55'},t:'Saved',v:money(sum(D.savings||[],'amount')),fn:function(){go('sav')}})],A.n?'From your salaries log.':'Add salaries to see this.'));
+ R.append(xSec(null,[xRow({ic:{g:'spark',c:'#af52de'},t:'Ask Shiftly',fn:function(){go('ai')}})]));
+ m.append(R);fab('Add',quickAdd,1)}
+
+/* ====================== JOBS ====================== */
+function jobsPage(){var m=$('#m'),js=sorted(D.jobs.slice(),'jobs',JOBF),R=h('div',{class:'X'});
+ R.append(xNav({title:'Jobs',noBack:1,right:[D.jobs.length>1?xMenuBtn(function(){var so=sortGet('jobs',JOBF),sf=JOBF.filter(function(f){return f.k==so.f})[0];return[[{t:'New Job',ic:'plus',fn:function(){jobForm()}}],[subm('Sort By','list',sf?sf.t:'',[sortItems('jobs',JOBF)])]]}):null]}),xSearch());
+ var np=(D.payslips||[]).length,nr=(D.rota||[]).filter(function(p){return p.date>=TODAY}).length;
+ function jr(j){var on=isOn(j),w=weekHrs(j);return xRow({ic:xTile(j),t:j.name,s:money(j.rate)+' an hour',v:on?xh(w)+(j.target?' of '+xh(j.target):''):'Off',cls:on?'':'xoff',fn:function(){go('job:'+j.sheet)},sw:[EDIT(function(){jobForm(j)}),DEL(function(){jobDel(j)})]})}
+ var on=js.filter(isOn),off=js.filter(function(j){return!isOn(j)});
+ R.append(xSec('Working now',on.map(jr),'Hours this week. Swipe left to edit or delete.'),xSec('Not working',off.map(jr),'Left out of this week and this month.'));
+ if(!js.length)R.append(xEmpty('No Jobs','Tap + to add where you work.'));
+ R.append(xSec(null,[xRow({ic:{g:'cal',c:'#ff3b30'},t:'Rota',v:nr?nr+' planned':null,fn:function(){openCal()}}),xRow({ic:{g:'pound',c:'#34c759'},t:'Salaries',fn:function(){SLJ='all';go('sal')}}),xRow({ic:{g:'doc',c:'#007aff'},t:'Payslips',v:np?String(np):null,fn:function(){PJ='all';PY='all';go('pay')}}),xRow({ic:{g:'pie',c:'#5856d6'},t:'Summary Report',fn:function(){openReport()}})]));
+ m.append(R);fab('New job',function(){jobForm()})}
+
+/* ====================== ONE JOB ====================== */
+function jobPage(sh){if(V=='prof')return profPage();var j=D.jobs.filter(function(x){return x.sheet==sh})[0],m=$('#m');if(!j)return go('jobs');var R=h('div',{class:'X'}),on=isOn(j);
+ var es=j.entries.filter(function(e){return inR(e.date)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.start<b.start?1:-1)});
+ R.append(xNav({title:j.name,small:1,right:[xMenuBtn(function(){return[[{t:'Edit Job',ic:'pen',fn:function(){jobForm(j)}},{t:'Payday',ic:'cal',fn:function(){paydayForm(j)}},{t:'Import Rota',ic:'dl',fn:function(){rotaImport(j.sheet)}}],
+  periodItems(),[{t:'Notes for this Job',ic:'list',fn:function(){NF=j.sheet;go('notes')}},{t:'Summary report',ic:'pie',fn:function(){openReport({job:j.sheet,dl:function(){exportForm(j,es)}})}}],
+  CLK&&CLK.sheet==j.sheet?[{t:'Cancel Clock-in',ic:'bin',red:1,fn:function(){if(confirm('Stop the timer without saving a shift?')){CLK=null;clkSave();render()}}}]:null].filter(Boolean)})]}));
+ var hist=(RATEH[j.sheet]||[]).slice().sort(function(x,y){return x.from<y.from?-1:1}),lr=hist[hist.length-1];
+ R.append(xHead({icon:xTile(j,1),title:j.name,sub:money(j.rate)+' an hour'+(lr?', since '+xd(lr.from,{day:'numeric',month:'short',year:'numeric'}):'')+'. Tap + to add a shift, or clock in below.'}));
+ R.append(xSec(null,[xRow({ic:{g:'brief',c:on?'#34c759':'#8e8e93'},t:'Working Here',tail:xToggle(on,function(v){setActive(j,v)},'Working at '+j.name)})],on?null:'Turn on to count this job in this week and this month again.'));
+ if(on){R.append(xClockGroup(j,0));var pi=payInfo(j),w=weekHrs(j);
+  R.append(xSec(null,[xRow({ic:{g:'pound',c:'#34c759'},t:'Payday',v:pi?xd(pi.next,{day:'numeric',month:'short'}):'Set Up',s:pi?money(pi.earn)+' so far · '+pi.when.toLowerCase():null,fn:function(){paydayForm(j)}}),
+   xRow({ic:{g:'clock',c:'#007aff'},t:'This Week',v:xh(w)+(j.target?' of '+xh(j.target):'')}),xRow({ic:{g:'cal',c:'#ff3b30'},t:'Rota',fn:function(){openCal()}})]))}
+ var per=F.p=='month'?xMon(F.m||TODAY.slice(0,7)):F.p=='week'?'This week':F.p=='all'?'All time':label(),pb=h('button',{type:'button',class:'xshb'},'Change');pb.onclick=function(){openMenu(pb,[periodItems()])};
+ R.append(h('section',{class:'xsec'},h('div',{class:'xsh'},h('span',null,per),pb),h('div',{class:'xl'},xRow({ic:{g:'clock',c:'#007aff'},t:'Hours',v:xh(sum(es,'hours'))}),xRow({ic:{g:'pound',c:'#34c759'},t:'Earned',v:money(sum(es,'earn'))}),xRow({ic:{g:'cal',c:'#ff9500'},t:'Shifts',v:String(es.length)}))));
+ if(!es.length)R.append(xEmpty('No Shifts','Nothing logged in this period.'));
+ var grp=[];es.forEach(function(e){var k=wkFrom(e.date,jws(j)),g=grp[grp.length-1];if(!g||g.k!=k)grp.push(g={k:k,L:[]});g.L.push(e)});
+ grp.forEach(function(g){R.append(xSec('Week of '+xd(g.k,{day:'numeric',month:'short'}),g.L.map(function(e){var p=pbFor(j,e.hours);
+  return xRow({t:xd(e.date,{weekday:'short',day:'numeric',month:'short'}),s:e.start+' – '+e.end+' · '+xh(e.hours)+(p?' · '+p+' min paid break':''),v:money(e.earn),fn:function(){entryForm(j,e)},sw:[EDIT(function(){entryForm(j,e)}),DEL(function(){del(j.sheet,e.row,'shift')})]})}),xh(sum(g.L,'hours'))+' · '+money(sum(g.L,'earn'))))});
+ m.append(R);fab('Add shift',function(){entryForm(j)})}
+
+/* ====================== EXPENSES ====================== */
+function expPage(){var m=$('#m'),cs=D.cats.slice();D.expenses.forEach(function(e){if(e.category&&cs.indexOf(e.category)<0)cs.push(e.category)});if(EC!='all'&&cs.indexOf(EC)<0)EC='all';
+ var all=D.expenses.filter(function(e){return inR(e.date)}),es=all.filter(function(e){return EC=='all'||e.category==EC}),crs=(D.credits||[]).filter(function(e){return inR(e.date)&&(EC=='all'||e.category==EC)}),R=h('div',{class:'X'});
+ var per=F.p=='month'?xMon(F.m||TODAY.slice(0,7)):F.p=='week'?'This week':F.p=='all'?'All time':label(),pb=h('button',{type:'button',class:'xshb'},'Change');pb.onclick=function(){openMenu(pb,[periodItems()])};
+ R.append(xNav({title:'Expenses',noBack:1,right:[xMenuBtn(function(){return[periodItems().concat([pick('Category','tag','All categories',cs.map(function(c){return[c,c]}),EC,function(x){EC=x})])]})]}),xSearch());
+ var tot=sum(all,'amount'),by={};all.forEach(function(e){by[e.category]=(by[e.category]||0)+(+e.amount||0)});var cats=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
+ R.append(h('section',{class:'xsec'},h('div',{class:'xsh'},h('span',null,per),pb),h('div',{class:'xl'},
+  xRow({ic:{g:'card',c:'#ff3b30'},t:EC=='all'?'Spent':EC,v:money(sum(es,'amount'))}),xRow({ic:{g:'down',c:'#34c759'},t:'Received',v:money(sum(crs,'amount'))}),xRow({ic:{g:'doc',c:'#8e8e93'},t:'Expenses',v:String(es.length)})),
+  tot?h('div',{class:'xsbar','aria-hidden':'true'},cats.map(function(c){return h('i',{style:'flex:'+by[c]+';background:'+xCatCol(c)+(EC!='all'&&EC!=c?';opacity:.25':'')})})):null));
+ if(cats.length)R.append(xSec('Categories',cats.map(function(c){return xRow({ic:{g:xCatG(c),c:xCatCol(c)},t:c,v:Math.round(by[c]/tot*100)+'% · '+money(by[c]),tail:EC==c?xs('check','xck'):null,chev:false,fn:function(){EC=EC==c?'all':c;render()}})}),EC!='all'?'Showing '+EC+' only. Tap it again to show all.':'Tap a category to show only it.'));
+ var act=(D.recurring||[]).filter(function(r){return r.active});
+ R.append(xSec(null,[xRow({ic:{g:'repeat',c:'#ff9500'},t:'Recurring Payments',v:act.length?String(act.length):null,fn:function(){go('rec')}}),xRow({ic:{g:'tag',c:'#5856d6'},t:'Categories',v:String(D.cats.length),fn:function(){go('cats')}}),xRow({ic:{g:'pie',c:'#007aff'},t:'Summary Report',fn:function(){openReport({kind:'exp'})}})]));
+ var L=es.concat(crs).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.row||0)-(a.row||0)}),grp=[];L.forEach(function(e){var g=grp[grp.length-1];if(!g||g.d!=e.date)grp.push(g={d:e.date,L:[]});g.L.push(e)});
+ if(!L.length)R.append(xEmpty('No Expenses',EC=='all'?'Nothing spent in this period.':'No '+EC+' in this period.'));
+ grp.forEach(function(g){R.append(xSec(xd(g.d,{weekday:'long',day:'numeric',month:'long'}),g.L.map(function(e){
+   return xRow({ic:{g:e.credit?'down':xCatG(e.category),c:e.credit?'#34c759':xCatCol(e.category)},t:e.desc||e.category,s:e.credit?'Received · '+e.category:e.category,v:(e.credit?'+':'')+money(e.amount),vc:e.credit?'xpos':'',chev:false,fn:function(){expForm(e)},sw:[EDIT(function(){expForm(e)}),DEL(function(){del('Expenses Log',e.row,e.credit?'money received entry':'expense')})]})})))});
+ m.append(R);fab('Add',function(){return[[{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Add Money Received',ic:'plus',fn:function(){expForm(null,1)}}]]},1)}
+
+/* ====================== SAVINGS ====================== */
+function savPage(){var m=$('#m'),all=(D.savings||[]).slice(),ys=[],R=h('div',{class:'X'});all.forEach(function(s){var y=s.date.slice(0,4);if(ys.indexOf(y)<0)ys.push(y)});ys.sort().reverse();if(SY!='all'&&ys.indexOf(SY)<0)SY='all';
+ var ls=all.filter(function(s){return(SY=='all'||s.date.slice(0,4)==SY)&&(SM=='all'||+s.date.slice(5,7)==+SM)}).sort(function(a,b){return a.date<b.date?1:-1}),inr=function(v){return'₹'+(+v||0).toLocaleString('en-IN',{maximumFractionDigits:0})};
+ R.append(xNav({title:'Savings',noBack:1,right:[xMenuBtn(function(){return[[pick('Year','cal','All years',ys.map(function(y){return[y,y]}),SY,function(x){SY=x}),pick('Month','cal','All months',MN.map(function(n,i){return[i+1,n]}),SM,function(x){SM=x})]]})]}),xSearch());
+ var fx=fxCached(),rt=fx&&fx.r&&fx.r.INR&&fx.r.GBP?fx.r.INR/fx.r.GBP:null,rv=h('span',{class:'xrv1'},rt?'£1 = ₹'+rt.toFixed(2):'—');fxGet().then(function(o){if(o&&o.r&&o.r.INR)rv.textContent='£1 = ₹'+(o.r.INR/o.r.GBP).toFixed(2)},function(){});
+ R.append(xSec(SY=='all'&&SM=='all'?'All time':((SM=='all'?'':MN[SM-1]+' ')+(SY=='all'?'':SY)),[xRow({ic:{g:'piggy',c:'#ff2d55'},t:'Saved',v:money(sum(ls,'amount'))}),xRow({ic:{g:'globe',c:'#ff9500'},t:'In Rupees',v:inr(sum(ls,'inr'))}),xRow({ic:{g:'repeat',c:'#5856d6'},t:'Transfers',v:String(ls.length)})]));
+ R.append(xSec(null,[xRow({ic:{g:'fx',c:'#30b0c7'},t:'Exchange Rate',tail:rv,chev:1,fn:function(){go('fx')}})],'Live Google rate. Tap to convert any amount.'));
+ var grp=[];ls.forEach(function(s){var k=s.date.slice(0,7),g=grp[grp.length-1];if(!g||g.k!=k)grp.push(g={k:k,L:[]});g.L.push(s)});
+ if(!ls.length)R.append(xEmpty('No Savings',all.length?'Nothing matches these filters.':'Tap + to record money you send home.'));
+ grp.forEach(function(g){R.append(xSec(xMon(g.k),g.L.map(function(e){return xRow({ic:{g:'piggy',c:'#ff2d55'},t:xd(e.date,{weekday:'short',day:'numeric',month:'short'}),s:e.inr!=null?inr(e.inr)+(e.rate?' at ₹'+(+e.rate).toFixed(2):''):null,v:money(e.amount),chev:false,fn:function(){savForm(e)},sw:[EDIT(function(){savForm(e)}),DEL(function(){del('Savings Log',e.row,'saving')})]})})))});
+ m.append(R);fab('Add saving',function(){savForm()})}
+
+/* ====================== CALENDAR (like the iPhone Calendar month view) ======================
+   Months run on one after another as you scroll. The bar shows the month you're looking at; tap a day to see its shifts. */
+function rotaPage(){var m=$('#m');RD=RD||TODAY;var R=h('div',{class:'X xcalp'}),byDay={};
+ function add(d,o){(byDay[d]=byDay[d]||[]).push(o)}
+ D.jobs.forEach(function(j){j.entries.forEach(function(e){add(e.date,{t:'log',j:j,e:e,s:e.start||''})})});(D.rota||[]).forEach(function(p){add(p.date,{t:'plan',p:p,j:jobBySheet(p.sheet),s:p.start})});(D.rotaOff||[]).forEach(function(p){add(p.date,{t:'off',p:p,j:jobBySheet(p.sheet),s:p.start})});
+ var t0=dt(TODAY),tt=h('h1',{class:'xclt'}),ty=h('span',{class:'xyr'});
+ var bar=h('div',{class:'xnb xcb'},h('div',{class:'xnl'},xBack()),h('div',{class:'xnt xon'}),h('div',{class:'xnr'},(function(){var b=h('button',{type:'button',class:'xnb-t'},'Today');b.onclick=function(){var c=document.querySelector('.xcm[data-ym="'+TODAY.slice(0,7)+'"]'),hd=document.querySelector('.xchd');if(c)scrollTo({top:c.offsetTop-hd.offsetHeight+2,behavior:'smooth'})};return b})(),xMenuBtn(function(){return[[{t:'Plan a Shift',ic:'plus',fn:function(){planForm(null,RD)}},{t:'Import Rota',ic:'dl',kids:[liveJobs().map(function(j){return{t:j.name,fn:function(){rotaImport(j.sheet)}}})]}],[{t:'Subscribe in Calendar',ic:'cal',d:'See your shifts in the iPhone Calendar',fn:function(){calSubscribe()}}]]})));
+ var DL=['S','M','T','W','T','F','S'],dw=h('div',{class:'xcdw'},[0,1,2,3,4,5,6].map(function(i){var d=(WS+i)%7;return h('span',{class:d==0||d==6?'xwe':''},DL[d])}));
+ tt.append(document.createTextNode(''),ty);var head=h('div',{class:'xchd'},bar,h('div',{class:'xclh'},tt),dw);
+ R.append(head);
+ var list=h('div',{class:'xcml'}),months=[];
+ for(var k=-3;k<=6;k++){var f=new Date(t0.getFullYear(),t0.getMonth()+k,1),y=f.getFullYear(),mo=f.getMonth(),last=new Date(y,mo+1,0).getDate(),ym=ds(f).slice(0,7),lead=(f.getDay()-WS+7)%7;
+  var sec=h('section',{class:'xcm','data-ym':ym}),lbl=h('div',{class:'xcml1'+(ym==TODAY.slice(0,7)?' xcur':''),style:'grid-column:'+(lead+1)},f.toLocaleDateString('en-GB',{month:'short'}));
+  var lr=h('div',{class:'xcw xcwl'},lbl);sec.append(lr);
+  var cells=[];for(var i=0;i<lead;i++)cells.push(null);for(var d=1;d<=last;d++)cells.push(ym+'-'+p2(d));while(cells.length%7)cells.push(null);
+  var row=null;cells.forEach(function(key,i){if(i%7==0){row=h('div',{class:'xcw'+(i==0?' xcw0':''),style:i==0?'--xw0:'+((7-lead)/7*100)+'%':null});sec.append(row)}
+   if(!key){row.append(h('span',{class:'xcd xce'}));return}
+   var its=(byDay[key]||[]).slice().sort(function(a,b){return a.s<b.s?-1:1}),wd=dt(key).getDay(),c=h('button',{type:'button',class:'xcd'+(key==TODAY?' xtd':'')+(wd==0||wd==6?' xwe':''),'aria-label':fd(key,1)+(its.length?', '+its.length+(its.length==1?' shift':' shifts'):'')},
+    h('span',{class:'xcn'},String(+key.slice(8))),its.slice(0,3).map(function(o){var col=o.j?jobCol(o.j.sheet):'#8e8e93',nm=o.j?o.j.name:(o.p&&o.p.job)||'Shift';return h('i',{class:'xcp '+o.t,style:'--c:'+col},nm)}),its.length>3?h('i',{class:'xcp more'},'+'+(its.length-3)+' more'):null);
+   c.onclick=function(){RD=key;xDaySheet(key,byDay)};row.append(c)});
+  list.append(sec);months.push(sec)}
+ R.append(list);
+ /* floating Today button, like Calendar */
+ var td=h('button',{type:'button',class:'xctd','aria-label':'Go to today'},h('small',null,t0.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase()),h('b',null,String(t0.getDate())));
+ 
+ m.append(R);
+ function setT(ym){var d=new Date(+ym.slice(0,4),+ym.slice(5)-1,1);tt.firstChild.textContent=d.toLocaleDateString('en-GB',{month:'long'})+' ';ty.textContent=String(d.getFullYear())}
+ function track(){var hb=head.getBoundingClientRect().bottom,cur=months[0];months.forEach(function(s){if(s.getBoundingClientRect().top<=hb+60)cur=s});if(cur)setT(cur.dataset.ym)}
+ setT((RM||TODAY).slice(0,7));XCALT=track;
+ requestAnimationFrame(function(){var c=list.querySelector('[data-ym="'+(RM||TODAY).slice(0,7)+'"]');if(c)scrollTo(0,c.offsetTop-head.offsetHeight+2);RM=null;track()});
+ fab('Plan a shift',function(){planForm(null,RD)})}
+var XCALT=null;addEventListener('scroll',function(){if(V=='rota'&&XCALT)XCALT()},{passive:true});
+/* one day: a sheet with the day's shifts as a grouped list */
+function xDaySheet(key,byDay){var its=(byDay[key]||[]).slice().sort(function(a,b){return a.s<b.s?-1:1}),o=h('div',{class:'ov xov'}),md=h('div',{class:'md xsd'});
+ function close(){md.classList.add('xdn');o.classList.add('xfo');setTimeout(function(){o.remove()},250)}
+ function act(fn){return function(){close();fn()}}
+ function item(x){var nm=x.j?x.j.name:(x.p&&x.p.job)||'Shift',tile=x.j?xTile(x.j):xIc({g:'brief',c:'#8e8e93'});
+  if(x.t=='log'){var pb=pbFor(x.j,x.e.hours);return xRow({ic:tile,t:nm,s:x.e.start+' – '+x.e.end+' · '+xh(x.e.hours)+(pb?' · '+pb+' min paid break':'')+' · Logged',v:money(x.e.earn),fn:act(function(){entryForm(x.j,x.e)})})}
+  var p=x.p,ph=planHrs(p),r;
+  if(x.t=='off')return r=xRow({ic:tile,t:nm,s:p.start+' – '+p.end+' · Not worked',cls:'xoff',fn:function(){openMenu(r,[[{t:'Log it after all',ic:'check',fn:act(function(){api('logRota',p.row,p.id)})},{t:'Undo "Not worked"',ic:'pen',fn:act(function(){api('markRota',p.row,p.id,false)})}],[{t:'Delete from Rota',ic:'bin',red:1,fn:act(function(){if(confirm('Delete this shift from the rota?'))api('delRota',p.row,p.id)})}]])}});
+  return r=xRow({ic:tile,t:nm,s:p.start+' – '+p.end+' · '+xh(ph)+' · Planned'+(p.note?' · '+p.note:''),v:money(ph*(x.j?+x.j.rate||0:0)),fn:function(){openMenu(r,[[{t:'Log as Worked',ic:'check',fn:act(function(){logPlan(p)})},{t:'Edit',ic:'pen',fn:act(function(){planForm(p)})}],[{t:'Delete',ic:'bin',red:1,fn:act(function(){if(confirm('Delete this planned shift?'))api('delRota',p.row,p.id)})}]])}})}
+ var cn=h('button',{type:'button',class:'xsc'},'Done'),pl=h('button',{type:'button',class:'xss'},'Plan');cn.onclick=close;pl.onclick=act(function(){planForm(null,key)});
+ md.append(h('div',{class:'xsdh'},cn,h('h3',null,xd(key,{weekday:'long',day:'numeric',month:'long'})),pl),h('div',{class:'xsdb'},its.length?h('div',{class:'xl'},its.map(item)):h('div',{class:'xl'},xRow({t:'No shifts',s:'Nothing logged or planned on this day'})),
+  h('p',{class:'xsf'},'Tap a shift to log, edit or delete it.')));
+ o.append(md);o.onclick=function(e){if(e.target==o)close()};document.body.append(o)}
+
+/* ====================== PROFILE (Settings) ====================== */
+function profPage(){var m=$('#m'),R=h('div',{class:'X'}),me=window.SH?SH.me():null;
+ R.append(xNav({title:'Profile'}));
+ var av=h('span',{class:'xpav xpav2'});if(window.SH)SH.face(av);var pick=h('input',{type:'file',accept:'image/*',hidden:true});pick.onchange=function(){if(window.SH)SH.photo(pick.files[0],function(){render()})};
+ var ep=h('button',{type:'button',class:'xshb'},'Edit');ep.onclick=function(){pick.click()};
+ R.append(xHead({icon:h('div',{class:'xpavw'},av,pick),title:me&&me.name||'Your Account',sub:me&&me.email||'Google account',extra:ep}));
+ var skin=document.documentElement.dataset.skin||'classic',sk=h('div',{class:'xsw'},SKINS.map(function(k){var b=h('button',{type:'button',class:'xswc'+(k[0]==skin?' on':''),style:'--c:'+k[3],'aria-label':k[1],'aria-pressed':String(k[0]==skin)});b.onclick=function(e){e.stopPropagation();try{localStorage.setItem('wp_skin',k[0])}catch(_){}applySkin(k[0]);render()};return b}));
+ R.append(xSec('Appearance',[xRow({ic:{g:'moon',c:'#5856d6'},t:'Dark Mode',tail:xToggle(TH=='dark',function(v){TH=v?'dark':'light';try{localStorage.setItem('th',TH)}catch(e){}applyTh();render()},'Dark mode')}),xRow({ic:{g:'paint',c:'#ff9500'},t:'Accent Colour',tail:sk})]));
+ var lk=window.SH&&SH.lockOn();
+ R.append(xSec('Passcode',[xRow({ic:{g:'lock',c:'#34c759'},t:'Passcode Lock',tail:xToggle(lk,function(v){SH.setLock(v);render()},'Passcode lock')}),xRow({ic:{g:'lock',c:'#8e8e93'},t:'Change PIN',fn:function(){SH.changePin()}})],
+  lk?'Shiftly asks for your PIN when you open it, and again after 5 minutes away.':'Off: Shiftly opens straight to Home on this iPhone.'));
+ R.append(xSec('Shifts',[xPick({ic:{g:'cal',c:'#ff3b30'},t:'Weeks Start On',val:WS,opts:[[1,'Monday'],[0,'Sunday'],[6,'Saturday']],set:function(d){WS=+d;try{localStorage.setItem('wp_ws',String(WS))}catch(e){}render();toast('Weeks now start on '+DAYN[WS])}}),xRow({ic:{g:'cal',c:'#ff9500'},t:'Subscribe in Calendar',fn:function(){calSubscribe()}})],'Jobs with their own week start, like Co-op, keep it.'));
+ R.append(xSec('Data',[xRow({ic:{g:'table',c:'#34c759'},t:'Open Shiftly Sheet',fn:function(){open((me&&me.sheet)||'https://docs.google.com/spreadsheets/','_blank')}}),xRow({ic:{g:'folder',c:'#007aff'},t:'Payslips in Drive',fn:function(){open((me&&me.folder)||'https://drive.google.com/','_blank')}}),
+  xRow({ic:{g:'backup',c:'#5ac8fa'},t:'Backups',fn:function(){bakSheet()}}),xRow({ic:{g:'spark',c:'#af52de'},t:'Shiftly Assistant',fn:function(){go('ai')}})]));
+ R.append(xSec(null,[xRow({t:'Sign Out',red:1,cls:'xctr',chev:false,fn:function(){if(confirm('Sign out of Shiftly on this iPhone? You\'ll need your PIN to connect again.'))SH.signOut()}})]));
+ m.append(R)}
+
+/* ====================== SALARIES ====================== */
+function salPage(){SLF[0].lab=ON;var m=$('#m'),cy=+TODAY.slice(0,4),y0=Math.min(2026,cy),ys=[],all=(D.salaries||[]).filter(function(s){return jobBySheet(s.sheet)}),R=h('div',{class:'X'});
+ all.forEach(function(s){y0=Math.min(y0,+s.month.slice(0,4))});for(var y=cy;y>=y0;y--)ys.push(String(y));
+ if(!SLY||ys.indexOf(SLY)<0)SLY=String(cy);if(SLJ!='all'&&!jobBySheet(SLJ))SLJ='all';
+ var js=SLJ=='all'?null:jobBySheet(SLJ),last=+SLY==cy?+TODAY.slice(5,7):12,months=[];for(var k=last;k>=1;k--)months.push(SLY+'-'+p2(k));
+ var mine=all.filter(function(s){return s.month.slice(0,4)==SLY&&(!js||s.sheet==js.sheet)}),regs=mine.filter(function(s){return s.type!='holiday'}),tot=sum(regs,'amount'),hol=sum(mine,'amount')-tot,paid={};regs.forEach(function(s){paid[s.month]=1});var np=Object.keys(paid).length;
+ function slip(mo,job){var ps=(D.payslips||[]).filter(function(p){return String(p.date).slice(0,7)==mo&&(!job||p.job==job)}).sort(function(a,b){return a.date<b.date?1:-1});if(ps.length)viewPay(ps[0]);else toast('No payslip uploaded for '+xMon(mo),1)}
+ R.append(xNav({title:'Salaries',right:[xMenuBtn(function(){return[[subm('Year','cal',SLY,[opt(ys.map(function(y){return[y,y]}),SLY,function(x){SLY=String(x)})]),pick('Job','brief','All jobs',D.jobs.map(function(j){return[j.sheet,j.name]}),SLJ,function(x){SLJ=x})]]})]}));
+ R.append(xSec((js?js.name:'All jobs')+' · '+SLY,[xRow({ic:{g:'pound',c:'#34c759'},t:'Total Pay',v:money(tot)}),xRow({ic:{g:'bars',c:'#007aff'},t:'Average a Month',v:money(np?tot/np:0)}),xRow({ic:{g:'gift',c:'#ff9500'},t:'Holiday Pay',v:money(hol)}),xRow({ic:{g:'clock',c:'#5ac8fa'},t:'Hours',v:xh(sum(regs,'hours'))})]));
+ R.append(xSec('By month',months.map(function(mo){var es=mine.filter(function(s){return s.month==mo});
+   if(!es.length)return xRow({t:xMon(mo),v:'Add',vc:'xacc2',cls:'xoff2',fn:function(){salForm(js,null,mo)}});
+   return es.map(function(s){var nm=(jobBySheet(s.sheet)||{}).name||s.job;return xRow({ic:xTile(jobBySheet(s.sheet)),t:xMon(mo),s:nm+(s.type=='holiday'?' · Holiday pay':'')+(s.hours!=null?' · '+xh(s.hours):''),v:money(s.amount),fn:function(){salForm(null,s)},
+    sw:[{t:'Payslip',ic:'doc',c:'o',fn:function(){slip(mo,nm)}},EDIT(function(){salForm(null,s)}),DEL(function(){if(confirm('Delete the '+nm+' salary for '+xMon(mo)+'?'))api('delSalary',s.row,s.sheet,s.month)})]})})}).reduce(function(a,b){return a.concat(b)},[]),'Swipe left on a month to open its payslip.'));
+ m.append(R);fab('Add salary',function(){salForm(js)})}
+
+/* ====================== PAYSLIPS ====================== */
+function payPage(){var m=$('#m'),all=(D.payslips||[]).slice(),ys=[],js=[],R=h('div',{class:'X'});
+ all.forEach(function(p){if(ys.indexOf(p.year)<0)ys.push(p.year);if(p.job&&js.indexOf(p.job)<0)js.push(p.job)});ys.sort().reverse();
+ if(PY!='all'&&ys.indexOf(PY)<0)PY='all';if(PJ!='all'&&js.indexOf(PJ)<0)PJ='all';
+ var ps=all.filter(function(p){return(PY=='all'||p.year==PY)&&(PJ=='all'||p.job==PJ)}).sort(function(a,b){return a.date<b.date?1:-1});
+ R.append(xNav({title:'Payslips',right:[xMenuBtn(function(){return[[pick('Year','cal','All years',ys.map(function(y){return[y,y]}),PY,function(x){PY=x}),pick('Job','brief','All jobs',js.map(function(x){return[x,x]}),PJ,function(x){PJ=x})],[{t:'Download as ZIP',ic:'dl',fn:function(){dlZip(ps,(PY=='all'?'all years':PY)+(PJ=='all'?'':' '+PJ))}}]]})]}));
+ if(!ps.length)R.append(xEmpty('No Payslips',all.length?'Nothing matches these filters.':'Tap + to upload a payslip PDF.'));
+ var grp=[];ps.forEach(function(p){var y=String(p.date).slice(0,4),g=grp[grp.length-1];if(!g||g.y!=y)grp.push(g={y:y,L:[]});g.L.push(p)});
+ grp.forEach(function(g){R.append(xSec(g.y,g.L.map(function(p){var j=D.jobs.filter(function(x){return x.name==p.job})[0],c=j?slipCmp(p):null,s=paySal(p);
+   return xRow({ic:j?xTile(j):{g:'doc',c:'#ff3b30'},t:p.title,s:xd(p.date,{day:'numeric',month:'short',year:'numeric'})+(j?(c?(c.st=='ok'?' · Checked':' · Needs a look'):' · Not checked'):''),v:s!=null?money(s):null,fn:function(){viewPay(p)},
+    sw:[{t:'Check',ic:'check',c:'o',fn:function(){checkView(p)}},EDIT(function(){payEdit(p)}),DEL(function(){if(confirm('Delete this payslip? The PDF goes to your Drive bin. Its salary stays in your salaries log.'))api('delPayslip',p.row,p.id)})]})}),'Swipe left on a payslip to check it against your shifts.'))});
+ m.append(R);fab('Add payslip',payForm)}
+
+/* ====================== RECURRING ====================== */
+function recPage(){var m=$('#m'),rs=(D.recurring||[]).slice().sort(function(a,b){return(b.active-a.active)||(a.next<b.next?-1:1)}),act=rs.filter(function(r){return r.active}),pm=act.reduce(function(s,r){return s+perMonth(r)},0),R=h('div',{class:'X'});
+ R.append(xNav({title:'Recurring'}));
+ R.append(xSec(null,[xRow({ic:{g:'repeat',c:'#ff9500'},t:'About a Month',v:money(pm)}),xRow({ic:{g:'check',c:'#34c759'},t:'Active',v:String(act.length)})],'Added to your expenses automatically on each due date.'));
+ R.append(xSec('Payments',rs.map(function(r){return xRow({ic:{g:xCatG(r.category),c:xCatCol(r.category)},t:r.desc||r.category,s:evName(r.every)+' · '+(r.active?'next '+(r.next==TODAY?'today':xd(r.next,{day:'numeric',month:'short'})):'paused'),v:money(r.amount),
+   tail:xToggle(r.active,function(){recToggle(r)},'Active'),chev:false,cls:r.active?'':'xoff',fn:function(){recForm(r)},sw:[EDIT(function(){recForm(r)}),DEL(function(){if(confirm('Delete this recurring payment? Expenses it already added stay in your log.'))api('delRecurring',r.row,r.id)})]})}),'Turn one off to pause it.'));
+ if(!rs.length)R.append(xEmpty('No Recurring Payments','Tap + to add rent, bills or subscriptions.'));
+ m.append(R);fab('Add recurring payment',function(){recForm()})}
+
+/* ====================== CATEGORIES ====================== */
+function catsPage(){var m=$('#m'),cs=D.cats.slice(),R=h('div',{class:'X'});
+ R.append(xNav({title:'Categories'}));
+ R.append(xSec(null,cs.map(function(c){var u=catUse(c),parts=[];if(u.x)parts.push(u.x+(u.x==1?' expense':' expenses'));if(u.r)parts.push(u.r+' received');if(u.q)parts.push(u.q+' recurring');
+  return xRow({ic:{g:xCatG(c),c:xCatCol(c)},t:c,s:parts.length?parts.join(' · '):'Not used yet',fn:function(){catForm(c)},sw:[{t:'Rename',ic:'pen',c:'e',fn:function(){catForm(c)}},DEL(function(){catDel(c)})]})}),'Swipe left to rename or delete a category.'));
+ m.append(R);fab('New category',function(){catForm()})}
+
+/* ====================== EXCHANGE ====================== */
+function fxPage(){var m=$('#m'),cur=null,R=h('div',{class:'X'}),cl=CUR.map(function(c){return[c,c]});
+ var fs=h('select',{'aria-label':'From'},sopts(cl,FX.f)),ts=h('select',{'aria-label':'To'},sopts(cl,FX.t)),am=h('input',{type:'number',inputmode:'decimal',step:'any',value:FX.a,placeholder:'Amount','aria-label':'Amount'}),res=h('span',{class:'xrv1 xfxr'},'—'),rt=h('span',null,'Getting the live Google rate…');
+ function upd(){FX.f=fs.value;FX.t=ts.value;FX.a=am.value;if(!cur)return;var a=cur.r[FX.f],b=cur.r[FX.t];if(!a||!b){res.textContent='—';rt.textContent='No rate right now';return}
+  var x=b/a;res.textContent=fmtC((parseFloat(am.value)||0)*x,FX.t);rt.textContent='1 '+FX.f+' = '+x.toFixed(x<1?4:2)+' '+FX.t+' · Google, '+new Date(cur.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+ function load(force){cur=fxCached();upd();fxGet(force).then(function(o){cur=o;upd()},function(e){if(!cur)rt.textContent=(e&&e.message)||'Could not get the rate'})}
+ fs.onchange=upd;ts.onchange=upd;am.oninput=upd;
+ function fr(lbl,inp){return h('label',{class:'xr xinr'},h('div',{class:'xrm'},h('div',{class:'xrt'},lbl),inp))}
+ R.append(xNav({title:'Exchange'}));
+ R.append(h('section',{class:'xsec'},h('div',{class:'xl'},fr('From',fs),fr('To',ts),fr('Amount',am),xRow({t:'Converts to',tail:res})),h('p',{class:'xsf'},rt)));
+ R.append(xSec(null,[xRow({t:'Swap Currencies',acc:1,chev:false,fn:function(){var t=fs.value;fs.value=ts.value;ts.value=t;upd()}}),xRow({t:'Refresh Rate',acc:1,chev:false,fn:function(){load(1)}})],'Mid-market rate from Google Finance. Your bank or transfer service will differ slightly.'));
+ m.append(R);load()}
+
+/* lighter motion: no number count-ups or staggered rows; a short iOS push between pages */
+anim=function(){};
 
 </script>
 </body></html>
