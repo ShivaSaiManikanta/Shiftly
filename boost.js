@@ -163,6 +163,7 @@
   window.saveFile = function (blob, name) { saveBlob(blob, name); };
   /* Text of a PDF as lines, top to bottom: pieces of text at the same height on the page are joined left to right */
   window.loadXLSX = function () { return lib(XLSX_U); };
+  window.loadJsPDF = function () { return lib(JSPDF_U); };
   window.slipLines = function (u8) {
     return lib(PDFJS_U).then(function () {
       pdfjsLib.GlobalWorkerOptions.workerSrc = PDFW_U;
