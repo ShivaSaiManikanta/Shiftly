@@ -1107,7 +1107,7 @@ function openReport(pre){pre=pre||{};var n=new Date(),o=h('div',{class:'ov'}),mo
   mo=sel(months,pre.mo||months[0][0]),wk=sel(weeks,weeks[0][0]),
   a=h('input',{type:'date',value:TODAY.slice(0,8)+'01'}),b=h('input',{type:'date',value:TODAY}),
   inc=sel([['full','Summary and every entry'],['short','Summary only']],'full'),
-  lm=h('label',null,'Month',mo),lw=h('label',null,'Week (Sunday to Saturday)',wk),lc=h('div',{class:'row',style:'gap:10px'},h('label',{style:'flex:1'},'From',a),h('label',{style:'flex:1'},'To',b)),
+  lm=h('label',null,'Month',mo),lw=h('label',null,'Week ('+DAYN[WS]+' to '+DAYN[(WS+6)%7]+')',wk),lc=h('div',{class:'row',style:'gap:10px'},h('label',{style:'flex:1'},'From',a),h('label',{style:'flex:1'},'To',b)),
   note=h('div',{class:'mu',style:'font-size:.82rem'});
  function upd(){lm.style.display=per.value=='month'?'':'none';lw.style.display=per.value=='week'?'':'none';lc.style.display=per.value=='custom'?'':'none';
   note.textContent=job.value?'Spending, money received and savings aren\'t tied to a job, so a one-job summary shows only that job\'s shifts and pay.':'Hours, pay, spending, money received and savings, as a PDF to keep or share.'}
@@ -1151,13 +1151,122 @@ function repHtml(R){var q=R.q,short=q.short,one=!!q.job;function e(t){return Str
    if(R.cr.length)o+=h2('Money received')+table(['Date','Description','Category','Amount'],R.cr.map(function(x){return[d(x.date),e(x.desc||''),e(x.category||''),m(x.amount)]}),['','','','right']);
    if(R.sv.length)o+=h2('Savings added')+table(['Date','Amount','INR'],R.sv.map(function(x){return[d(x.date),m(x.amount),x.inr?'₹'+Math.round(x.inr).toLocaleString('en-IN'):'']}),['','right','right'])}}
  return o+'<p style="margin-top:22px;font-size:8pt;color:#aeaeb2">From your Shiftly sheet. Figures are what you logged in the app, not an official statement.</p></body></html>'}
-function makeReport(q){var R=repData(q),name=('Shiftly '+repTitle(q)+' summary').replace(/[^\w \-]/g,' ').replace(/\s+/g,' ').trim();busy('Making your summary');
- google.script.run.withSuccessHandler(function(b64){busyOff();var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-   var blob=new Blob([u],{type:'application/pdf'}),o=h('div',{class:'ov'}),sv=h('button',{class:'btn'},'Save or share PDF'),vw=h('button',{class:'btn g'},'Open');
-   sv.onclick=function(){saveFile(blob,name+'.pdf')};vw.onclick=function(){var url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(function(){URL.revokeObjectURL(url)},120000)};
-   o.append(h('div',{class:'md'},h('h3',null,'Summary ready'),h('p',{class:'mu'},repTitle(q)+' · '+R.sh.length+(R.sh.length==1?' shift':' shifts')+' · '+money(R.earned)+' earned'+(q.job?'':' · '+money(R.spent)+' spent')),
-    h('div',{class:'repb'},sv,h('div',{class:'row',style:'gap:8px'},vw,h('button',{class:'btn g',onclick:function(){o.remove()}},'Close')))));o.onclick=function(e){if(e.target==o)o.remove()};document.body.append(o)})
-  .withFailureHandler(function(e){busyOff();toast(e.message||'Could not make the summary',1)}).reportPdf(repHtml(R),name)}
+/* ---------- Summary report (dashboard + comparison + logs), drawn in the PDF itself ----------
+   Compares with the period before, and with the same period last year only when there is data for it. */
+function rShift(d,k,u){var x=dt(d);if(u=='m')x.setMonth(x.getMonth()+k);else if(u=='y')x.setFullYear(x.getFullYear()+k);else x.setDate(x.getDate()+k);return ds(x)}
+function rMonthEnd(k){return k+'-'+p2(new Date(+k.slice(0,4),+k.slice(5),0).getDate())}
+function repPrev(q){var a=q.r[0],b=q.r[1];if(q.per=='month'){var k=rShift(a,-1,'m').slice(0,7);return[k+'-01',rMonthEnd(k)]}
+ var n=Math.round((dt(b)-dt(a))/864e5)+1;return[rShift(a,-n),rShift(b,-n)]}
+function repLY(q){if(q.per=='month'){var k=rShift(q.r[0],-1,'y').slice(0,7);return[k+'-01',rMonthEnd(k)]}return[rShift(q.r[0],-1,'y'),rShift(q.r[1],-1,'y')]}
+function repCalc(q,r){var a=r[0],b=r[1],inr=function(d){return d>=a&&d<=b},js=D.jobs.filter(function(j){return!q.job||j.sheet==q.job}),M={a:a,b:b,sh:[],jobs:[],ex:[],cr:[],sv:[],cats:{}};
+ js.forEach(function(j){var e=j.entries.filter(function(x){return inr(x.date)});e.forEach(function(x){M.sh.push({d:x.date,j:j,s:x.start,e:x.end,h:x.hours||0,p:x.earn||0})});
+  if(e.length)M.jobs.push({j:j,c:e.length,h:sum(e,'hours'),p:sum(e,'earn')})});
+ M.sh.sort(function(x,y){return(x.d+x.s)<(y.d+y.s)?-1:1});
+ if(!q.job){M.ex=D.expenses.filter(function(x){return inr(x.date)}).sort(function(x,y){return x.date<y.date?-1:1});M.cr=(D.credits||[]).filter(function(x){return inr(x.date)}).sort(function(x,y){return x.date<y.date?-1:1});
+  M.sv=(D.savings||[]).filter(function(x){return inr(x.date)}).sort(function(x,y){return x.date<y.date?-1:1});M.ex.forEach(function(x){var c=x.category||'Other';M.cats[c]=(M.cats[c]||0)+x.amount})}
+ M.h=sum(M.sh,'h');M.p=sum(M.sh,'p');M.c=M.sh.length;M.rate=M.h?M.p/M.h:0;M.spent=sum(M.ex,'amount');M.recv=sum(M.cr,'amount');M.saved=sum(M.sv,'amount');M.net=M.p+M.recv-M.spent;
+ M.any=M.c>0||M.ex.length>0||M.cr.length>0;return M}
+function makeReport(q){busy('Making your summary');loadJsPDF().then(function(){var blob=repPdf(q),name=('Shiftly '+repTitle(q)+' summary').replace(/[^\w \-]/g,' ').replace(/\s+/g,' ').trim(),T=repCalc(q,q.r);busyOff();
+  var o=h('div',{class:'ov'}),sv=h('button',{class:'btn'},'Save or share PDF'),vw=h('button',{class:'btn g'},'Open');
+  sv.onclick=function(){saveFile(blob,name+'.pdf')};vw.onclick=function(){var url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(function(){URL.revokeObjectURL(url)},120000)};
+  o.append(h('div',{class:'md'},h('h3',null,'Summary ready'),h('p',{class:'mu'},repTitle(q)+' · '+T.c+(T.c==1?' shift':' shifts')+' · '+money(T.p)+' earned'+(q.job?'':' · '+money(T.spent)+' spent')),
+   h('div',{class:'repb'},sv,h('div',{class:'row',style:'gap:8px'},vw,h('button',{class:'btn g',onclick:function(){o.remove()}},'Close')))));o.onclick=function(e){if(e.target==o)o.remove()};document.body.append(o)})
+ .catch(function(e){busyOff();toast((e&&e.message)||'Could not make the summary',1)})}
+function repPdf(q){
+ var one=!!q.job,J=one?jobBySheet(q.job):null,ws=one?jws(J):WS,T=repCalc(q,q.r),P=repCalc(q,repPrev(q)),LY=repCalc(q,repLY(q));
+ var hasP=P.any,hasLY=LY.any,pl=q.per=='month'?ml(P.a.slice(0,7),1):q.per=='week'?'last week':'previous '+(Math.round((dt(q.r[1])-dt(q.r[0]))/864e5)+1)+' days',
+  ll=q.per=='month'?ml(LY.a.slice(0,7),1):'same time last year';
+ var d=new window.jspdf.jsPDF({unit:'pt',format:'a4',orientation:'landscape'}),W=842,H=595,L=36,R=W-36,CW=R-L;
+ var G=[29,158,117],GL=[159,225,203],GR=[200,200,205],TX=[28,28,30],MU=[110,110,115],LN=[229,229,234],OR=[216,90,48],ORL=[240,153,123];
+ function col(c,k){d[k||'setTextColor'](c[0],c[1],c[2])}
+ function txt(t,x,y,o){o=o||{};d.setFont('helvetica',o.b?'bold':'normal');d.setFontSize(o.s||9);col(o.c||TX);d.text(String(t),x,y,{align:o.a||'left',maxWidth:o.w})}
+ function m0(v){return '£'+Math.round(v).toLocaleString('en-GB')}
+ function m2(v){return money(v)}
+ function pct(n,o){return o?(n-o)/Math.abs(o)*100:null}
+ /* a coloured arrow and % change; good = green, bad = orange (spending up is bad) */
+ function chg(x,y,n,o,lab,inv,ab){if(ab){var df=n-o,cc2=Math.abs(df)<0.5?MU:df>=0?G:OR;col(cc2,'setFillColor');if(df>=0)d.triangle(x,y,x+6,y,x+3,y-5,'F');else d.triangle(x,y-5,x+6,y-5,x+3,y,'F');var t2=(df>=0?'+':'-')+m0(Math.abs(df));txt(t2,x+9,y,{s:7.5,b:1,c:cc2});txt('vs '+lab,x+9+d.getTextWidth(t2)+4,y,{s:7,c:MU});return}var c=pct(n,o);if(c==null){txt(lab+' · new',x,y,{s:7,c:MU});return}var up=c>=0,good=inv?!up:up,cc=Math.abs(c)<0.5?MU:good?G:OR;
+  col(cc,'setFillColor');if(up)d.triangle(x,y,x+6,y,x+3,y-5,'F');else d.triangle(x,y-5,x+6,y-5,x+3,y,'F');
+  txt((Math.abs(c)<0.5?'0':Math.abs(c).toFixed(Math.abs(c)<10?1:0))+'%',x+9,y,{s:7.5,b:1,c:cc});txt('vs '+lab,x+9+d.getTextWidth((Math.abs(c)<0.5?'0':Math.abs(c).toFixed(Math.abs(c)<10?1:0))+'%')+4,y,{s:7,c:MU})}
+ function box(x,y,w,h,t){col(LN,'setDrawColor');d.setLineWidth(.6);d.roundedRect(x,y,w,h,6,6,'S');if(t)txt(t,x+10,y+16,{s:9.5,b:1})}
+ var pageN=0;function header(t){if(pageN++)d.addPage('a4','landscape');txt(t,L,40,{s:17,b:1});txt(repTitle(q),L,56,{s:9.5,c:MU});
+  txt('Shiftly',R,40,{s:11,b:1,a:'right',c:G});txt('Created '+fd(TODAY),R,56,{s:8,a:'right',c:MU});col(G,'setDrawColor');d.setLineWidth(1.2);d.line(L,64,R,64)}
+ /* ---- page 1: at a glance ---- */
+ header(one?J.name+' summary':'Summary');
+ var K=[['Earnings',m2(T.p),T.p,P.p,LY.p],['Hours',hrs(T.h),T.h,P.h,LY.h],['Shifts',String(T.c),T.c,P.c,LY.c],['Average per hour',T.h?m2(T.rate):'–',T.rate,P.rate,LY.rate]];
+ if(!one)K.push(['Spent',m2(T.spent),T.spent,P.spent,LY.spent,1],['Left after spending',m2(T.net),T.net,P.net,LY.net,0,1]);
+ var tw=(CW-(K.length-1)*8)/K.length;K.forEach(function(k,i){var x=L+i*(tw+8);box(x,76,tw,64);txt(k[0],x+10,92,{s:8,c:MU});txt(k[1],x+10,112,{s:15,b:1});
+  if(hasP)chg(x+10,124,k[2],k[3],q.per=='month'?ml(P.a.slice(0,7)).split(' ')[0]:q.per=='week'?'last week':'before',k[5],k[6]);if(hasLY)chg(x+10,135,k[2],k[4],'last year',k[5],k[6])});
+ /* weekly chart */
+ var weeks=[];for(var w=wkFrom(q.r[0],ws);w<=q.r[1];w=rShift(w,7)){var a=w<q.r[0]?q.r[0]:w,z=wkTo(w)>q.r[1]?q.r[1]:wkTo(w),s=T.sh.filter(function(x){return x.d>=a&&x.d<=z});weeks.push({a:a,z:z,h:sum(s,'h'),p:sum(s,'p'),x:T.ex.filter(function(x){return x.date>=a&&x.date<=z}).reduce(function(t,x){return t+x.amount},0)})}
+ var cy=152,ch=198,hw=(CW-10)/2;box(L,cy,hw,ch,'Week by week'+(one&&J.ws!=null?' ('+DAYN[ws]+' to '+DAYN[(ws+6)%7]+')':''));
+ (function(){var x0=L+14,y0=cy+ch-30,bw=hw-28,bh=ch-62,mx=Math.max.apply(null,weeks.map(function(w){return Math.max(w.p,w.x)}).concat([1])),n=weeks.length||1,gw=bw/n,b1=Math.min(26,gw*.36);
+  col(LN,'setDrawColor');d.setLineWidth(.5);d.line(x0,y0,x0+bw,y0);
+  weeks.forEach(function(w,i){var cx=x0+gw*i+gw/2,hp=w.p/mx*bh,hx=w.x/mx*bh;col(G,'setFillColor');if(hp)d.roundedRect(cx-(one?b1/2:b1+1),y0-hp,b1,hp,2,2,'F');
+   if(!one&&hx){col(ORL,'setFillColor');d.roundedRect(cx+1,y0-hx,b1,hx,2,2,'F')}
+   txt(m0(w.p),one?cx:cx-b1/2-1,y0-hp-4,{s:7,a:'center',b:1});txt(dt(w.a).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),cx,y0+11,{s:7,a:'center',c:MU});txt(hrs(w.h),cx,y0+21,{s:7,a:'center',c:MU})});
+  col(G,'setFillColor');d.rect(L+hw-120,cy+10,7,7,'F');txt('Earned',L+hw-110,cy+16.5,{s:7,c:MU});if(!one){col(ORL,'setFillColor');d.rect(L+hw-70,cy+10,7,7,'F');txt('Spent',L+hw-60,cy+16.5,{s:7,c:MU})}})();
+ /* month by month (last 6 months with data), last year as a dashed line when it exists */
+ var x2=L+hw+10;box(x2,cy,hw,ch,'Month by month');
+ (function(){var endK=q.r[1].slice(0,7),ms=[];for(var i=5;i>=0;i--){var k=rShift(endK+'-01',-i,'m').slice(0,7),Q={job:q.job},mm=repCalc(Q,[k+'-01',rMonthEnd(k)]),ly=repCalc(Q,[rShift(k+'-01',-1,'y').slice(0,7)+'-01',rMonthEnd(rShift(k+'-01',-1,'y').slice(0,7))]);ms.push({k:k,p:mm.p,ly:ly.any?ly.p:null,any:mm.any})}
+  while(ms.length&&!ms[0].any)ms.shift();if(ms.length<2){txt('Not enough months yet. This fills in as you log more months.',x2+14,cy+ch/2,{s:8.5,c:MU});return}
+  var x0=x2+14,y0=cy+ch-30,bw=hw-28,bh=ch-62,mx=Math.max.apply(null,ms.map(function(m){return Math.max(m.p,m.ly||0)}).concat([1])),gw=bw/ms.length,b1=Math.min(30,gw*.5),pts=[];
+  col(LN,'setDrawColor');d.setLineWidth(.5);d.line(x0,y0,x0+bw,y0);
+  ms.forEach(function(m,i){var cx=x0+gw*i+gw/2,hp=m.p/mx*bh,cur=m.k==endK;col(cur?G:GL,'setFillColor');if(hp)d.roundedRect(cx-b1/2,y0-hp,b1,hp,2,2,'F');
+   txt(m0(m.p),cx,y0-hp-4,{s:7,a:'center',b:cur});txt(ml(m.k).slice(0,3),cx,y0+11,{s:7.5,a:'center',c:cur?TX:MU,b:cur});if(m.ly!=null)pts.push([cx,y0-m.ly/mx*bh])});
+  if(pts.length){col(MU,'setDrawColor');d.setLineWidth(1);d.setLineDashPattern([3,2],0);for(var i=1;i<pts.length;i++)d.line(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]);d.setLineDashPattern([],0);
+   pts.forEach(function(p){d.setFillColor(255,255,255);col(TX,'setDrawColor');d.setLineWidth(1.2);d.circle(p[0],p[1],3,'FD')});d.setFillColor(255,255,255);col(TX,'setDrawColor');d.setLineWidth(1.2);d.circle(x2+hw-100,cy+13.5,3,'FD');txt('Last year',x2+hw-92,cy+16.5,{s:7,c:MU})}})();
+ /* bottom: by job (all jobs) or by weekday (one job); spending by category */
+ var by=cy+ch+10,bh2=H-36-by;
+ function hbars(x,y,w,h,title,rows,cc,cl){box(x,y,w,h,title);if(!rows.length){txt('Nothing in this period.',x+14,y+40,{s:8.5,c:MU});return}
+  var top=y+30,rh=Math.min(22,(h-40)/rows.length),lw=w*.3,bw=w-lw-90,mx=Math.max.apply(null,rows.map(function(r){return Math.max(r[1],r[2]||0)}).concat([1]));
+  rows.forEach(function(r,i){var yy=top+i*rh;txt(r[0],x+12,yy+rh/2+3,{s:8,w:lw-14});if(r[2]!=null&&r[2]>0){col(cl,'setFillColor');d.roundedRect(x+lw,yy+rh/2+2,Math.max(2,r[2]/mx*bw),3,1.5,1.5,'F')}
+   col(cc,'setFillColor');d.roundedRect(x+lw,yy+rh/2-6,Math.max(2,r[1]/mx*bw),7,2,2,'F');txt(m2(r[1]),x+w-12,yy+rh/2+2,{s:8,a:'right',b:1});if(r[3])txt(r[3],x+w-12,yy+rh/2+10,{s:6.5,a:'right',c:MU})})}
+ function delta(n,o,inv){if(o==null||!hasP)return '';var c=pct(n,o);if(c==null)return 'new';return(c>=0?'+':'-')+Math.abs(c).toFixed(0)+'% vs before'}
+ if(!one){var jr=T.jobs.map(function(x){var pj=P.jobs.filter(function(y){return y.j.sheet==x.j.sheet})[0];return[x.j.name+' · '+hrs(x.h),x.p,hasP?(pj?pj.p:0):null,hasP?delta(x.p,pj?pj.p:0):'']}).sort(function(a,b){return b[1]-a[1]});
+  hbars(L,by,hw,bh2,'Earnings by job'+(hasP?' (thin bar: '+pl+')':''),jr,G,GR);
+  var cr=Object.keys(T.cats).map(function(c){return[c,T.cats[c],hasP?(P.cats[c]||0):null,hasP?delta(T.cats[c],P.cats[c]||0,1):'']}).sort(function(a,b){return b[1]-a[1]}).slice(0,6);
+  hbars(x2,by,hw,bh2,'Spending by category'+(hasP?' (thin bar: '+pl+')':''),cr,OR,GR)}
+ else{var dw=[0,1,2,3,4,5,6].map(function(i){return(i+ws)%7}),dr=dw.map(function(g){var s=T.sh.filter(function(x){return dt(x.d).getDay()==g});return[DAYN[g]+(s.length?' · '+s.length+(s.length==1?' shift':' shifts'):''),sum(s,'p'),null,s.length?hrs(sum(s,'h')):'']}).filter(function(r){return r[1]>0});
+  hbars(L,by,CW,bh2,'Which days you worked',dr,G,GR)}
+ /* ---- page 2: compared ---- */
+ var mlist=[];for(var k=q.r[0].slice(0,7);k<=q.r[1].slice(0,7);k=rShift(k+'-01',1,'m').slice(0,7))mlist.push(k);
+ if(hasP||hasLY||mlist.length>1){header('Compared');var y=86;
+  function tbl(title,headR,rows,al,cw){txt(title,L,y,{s:11,b:1});y+=14;var xs=[L],tot=cw.reduce(function(a,b){return a+b},0);cw.forEach(function(c,i){xs.push(xs[i]+c/tot*CW)});
+   headR.forEach(function(t,i){txt(t,al[i]=='r'?xs[i+1]-6:xs[i]+6,y,{s:7.5,c:MU,a:al[i]=='r'?'right':'left'})});y+=5;col(LN,'setDrawColor');d.setLineWidth(.6);d.line(L,y,R,y);y+=12;
+   rows.forEach(function(r){if(y>H-50){header('Compared (continued)');y=86}r.forEach(function(c,i){var o=typeof c=='object'?c:{t:c};txt(o.t,al[i]=='r'?xs[i+1]-6:xs[i]+6,y,{s:8.5,a:al[i]=='r'?'right':'left',b:o.b,c:o.c})});y+=4;col([242,242,245],'setDrawColor');d.line(L,y,R,y);y+=12});y+=12}
+  function cc(n,o,inv){var c=pct(n,o);if(c==null)return{t:'new',c:MU};var good=inv?c<0:c>=0;return{t:(c>=0?'+':'-')+Math.abs(c).toFixed(1)+'%',c:Math.abs(c)<0.5?MU:good?G:OR,b:1}}
+  var hd=['','This period'],al=['l','r'],cw=[2.2,1.3];if(hasP){hd.push(pl.charAt(0).toUpperCase()+pl.slice(1),'Change');al.push('r','r');cw.push(1.3,.9)}if(hasLY){hd.push(ll.charAt(0).toUpperCase()+ll.slice(1),'Change');al.push('r','r');cw.push(1.3,.9)}
+  function ccA(n,o){var df=n-o;return{t:(df>=0?'+':'-')+m2(Math.abs(df)),c:Math.abs(df)<0.5?MU:df>=0?G:OR,b:1}}
+  var rows=K.map(function(k){var r=[k[0],{t:k[1],b:1}],f=k[0]=='Hours'?hrs:k[0]=='Shifts'?String:m2,C=k[6]?ccA:cc;if(hasP)r.push(f(k[3]),C(k[2],k[3],k[5]));if(hasLY)r.push(f(k[4]),C(k[2],k[4],k[5]));return r});
+  if(hasP||hasLY)tbl('This period against earlier ones',hd,rows,al,cw);
+  if(!one&&(hasP||hasLY)){var jn={};T.jobs.concat(P.jobs,LY.jobs).forEach(function(x){jn[x.j.sheet]=x.j});
+   var jrows=Object.keys(jn).map(function(sh){function g(M){var x=M.jobs.filter(function(y){return y.j.sheet==sh})[0];return x?x.p:0}var r=[jn[sh].name,{t:m2(g(T)),b:1}];if(hasP)r.push(m2(g(P)),cc(g(T),g(P)));if(hasLY)r.push(m2(g(LY)),cc(g(T),g(LY)));return r});
+   tbl('Earnings by job',hd,jrows,al,cw);
+   var cn={};[T,P,LY].forEach(function(M){Object.keys(M.cats).forEach(function(c){cn[c]=1})});var crows=Object.keys(cn).sort(function(a,b){return(T.cats[b]||0)-(T.cats[a]||0)}).map(function(c){var r=[c,{t:m2(T.cats[c]||0),b:1}];if(hasP)r.push(m2(P.cats[c]||0),cc(T.cats[c]||0,P.cats[c]||0,1));if(hasLY)r.push(m2(LY.cats[c]||0),cc(T.cats[c]||0,LY.cats[c]||0,1));return r});
+   if(crows.length)tbl('Spending by category',hd,crows,al,cw)}
+  if(mlist.length>1){var mr=[],prev=null;mlist.forEach(function(k){var a=k+'-01'<q.r[0]?q.r[0]:k+'-01',z=rMonthEnd(k)>q.r[1]?q.r[1]:rMonthEnd(k),M=repCalc(q,[a,z]);var r=[ml(k,1),String(M.c),hrs(M.h),{t:m2(M.p),b:1},prev?cc(M.p,prev.p):{t:'',c:MU}];if(!one)r.push(m2(M.spent),m2(M.net));mr.push(r);prev=M});
+   tbl('Month by month',['Month','Shifts','Hours','Earnings','vs month before'].concat(one?[]:['Spent','Left']),mr,['l','r','r','r','r','r','r'],[2,1,1,1.3,1.2,1.3,1.3].slice(0,one?5:7))}}
+ /* ---- logs ---- */
+ if(!q.short){function logs(title,items,dateOf,cols,al,cw,rowOf,totOf){if(!items.length)return;header(title);var y=86,xs=[L],tot=cw.reduce(function(a,b){return a+b},0);cw.forEach(function(c,i){xs.push(xs[i]+c/tot*CW)});
+   function cell(r,b,c){r.forEach(function(t,i){txt(t,al[i]=='r'?xs[i+1]-6:xs[i]+6,y,{s:8.5,a:al[i]=='r'?'right':'left',b:b,c:c})})}
+   function hdr(){cell(cols,0,MU);y+=5;col(LN,'setDrawColor');d.setLineWidth(.6);d.line(L,y,R,y);y+=12}hdr();
+   var groups=[],cur=null;items.forEach(function(it){var w=wkFrom(dateOf(it),ws),mk=dateOf(it).slice(0,7);if(!cur||cur.w!=w){cur={w:w,m:mk,it:[]};groups.push(cur)}cur.it.push(it)});
+   var lastM=null,mAcc=[];function mTot(){if(mlist.length>1&&mAcc.length){col([242,248,245],'setFillColor');d.rect(L,y-9,CW,13,'F');cell(totOf(mAcc,ml(lastM,1)+' total'),1,G);y+=18}mAcc=[]}
+   groups.forEach(function(g){g.it.forEach(function(it){var mk=dateOf(it).slice(0,7);if(lastM&&mk!=lastM)mTot();lastM=mk;mAcc.push(it);if(y>H-46){header(title+' (continued)');y=86;hdr()}cell(rowOf(it));y+=4;col([242,242,245],'setDrawColor');d.line(L,y,R,y);y+=11});
+    if(y>H-46){header(title+' (continued)');y=86;hdr()}col([246,246,248],'setFillColor');d.rect(L,y-9,CW,13,'F');cell(totOf(g.it,'Week of '+dt(g.w).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})),1);y+=18});mTot();
+   if(y>H-46){header(title+' (continued)');y=86}col(G,'setDrawColor');d.setLineWidth(1);d.line(L,y-8,R,y-8);y+=4;cell(totOf(items,'Total for the period'),1);}
+  logs('Shift log',T.sh,function(x){return x.d},['Date'].concat(one?[]:['Job']).concat(['Start','End','Hours','Earnings']),['l'].concat(one?[]:['l']).concat(['l','l','r','r']),[1.6].concat(one?[]:[1.4]).concat([.8,.8,.8,1]),
+   function(x){return[dt(x.d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})].concat(one?[]:[x.j.name]).concat([x.s,x.e,hrs(x.h),m2(x.p)])},
+   function(L2,lab){return[lab].concat(one?[]:[L2.length+(L2.length==1?' shift':' shifts')]).concat(['','',hrs(sum(L2,'h')),m2(sum(L2,'p'))])});
+  logs('Expenses',T.ex,function(x){return x.date},['Date','Category','Description','Amount'],['l','l','l','r'],[1.4,1.2,2.6,1],
+   function(x){return[dt(x.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}),x.category||'Other',x.desc||'',m2(x.amount)]},
+   function(L2,lab){return[lab,L2.length+(L2.length==1?' item':' items'),'',m2(sum(L2,'amount'))]});
+  logs('Money received',T.cr,function(x){return x.date},['Date','Type','Description','Amount'],['l','l','l','r'],[1.4,1.2,2.6,1],
+   function(x){return[dt(x.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}),x.category||'',x.desc||'',m2(x.amount)]},
+   function(L2,lab){return[lab,'','',m2(sum(L2,'amount'))]})}
+ var n=d.getNumberOfPages();for(var i=1;i<=n;i++){d.setPage(i);txt('Shiftly · '+repTitle(q),L,H-18,{s:7,c:MU});txt('Page '+i+' of '+n,R,H-18,{s:7,c:MU,a:'right'})}
+ return d.output('blob')}
+
 /* ---------- Widget gallery, opened from the profile panel ---------- */
 function widGallery(){document.querySelectorAll('.gp').forEach(function(x){x.remove()});var o=h('div',{class:'ov wgo'}),body=h('div',{class:'wgsc'}),dn=h('button',{type:'button',class:'wgdone'},'Done');
  function card(k,on){var d=WDEF.filter(function(x){return x[0]==k})[0],M=wMeta(k),bt=h('span',{class:'wgtg '+(on?'rm':'ad'),'aria-hidden':'true'},on?'−':'+'),
