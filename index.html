@@ -867,6 +867,8 @@ html[data-skin=glass][data-theme=dark] .sci .scc{background:rgba(255,255,255,.12
 /* C1: the four shortcuts on one white card, like the job cards */
 .card.scr{display:flex;justify-content:space-around;align-items:flex-start;padding:16px 6px 14px;margin:0 0 16px}
 .card.scr .sci .scc{width:52px;height:52px}.card.scr .sci .scc svg{width:24px;height:24px}
+
+.thr select{width:auto;min-width:0;padding:6px 10px;border-radius:10px;font:inherit;font-size:.9rem}
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="skl" role="status" aria-label="Loading your workbook"><i class="s1"></i><i class="s2"></i><i class="s3"></i><div class="sg"><i></i><i></i><i class="w"></i><i></i><i></i></div></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path d="M12.6 2.5a1 1 0 0 0-1.2 0L2.9 9.1A2.3 2.3 0 0 0 2 10.9V20a2 2 0 0 0 2 2h5v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7h5a2 2 0 0 0 2-2v-9.1a2.3 2.3 0 0 0-.9-1.8z"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M10 2.5h4A2.5 2.5 0 0 1 16.5 5v1.5H20a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 19V9A2.5 2.5 0 0 1 4 6.5h3.5V5A2.5 2.5 0 0 1 10 2.5zm-.5 4h5V5a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.5z"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M5 2.5h12.5a1.5 1.5 0 0 1 1.5 1.5v2.5h1A1.5 1.5 0 0 1 21.5 8v3h-3.5a3 3 0 0 0 0 6h3.5v3a1.5 1.5 0 0 1-1.5 1.5H5A2.5 2.5 0 0 1 2.5 19V5A2.5 2.5 0 0 1 5 2.5zm0 2a1 1 0 0 0 0 2h12v-2zM18 12.5h3.5v3H18a1.5 1.5 0 0 1 0-3z"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zm-3 5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/><path class="stk" d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M7 2.5h10A3 3 0 0 1 20 5.5v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zM8 7.2h8v1.6H8zm0 4h8v1.6H8zm0 4h5v1.6H8z"/></svg></button></div><div id="tt"></div>
@@ -886,7 +888,7 @@ function h(t,a){var e=document.createElement(t);for(var k in a||{}){if(a[k]==nul
 function toast(t,er){var e=$('#tt');e.textContent=t;e.className='on'+(er?' er':'');clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=''},2600)}
 function api(fn){var a=[].slice.call(arguments,1),r=google.script.run.withSuccessHandler(function(d){D=d;render();toast('Saved to your sheet')}).withFailureHandler(function(e){toast(e.message||'Something went wrong',1)});r[fn].apply(r,a)}
 function range(){var p=F.p;
- if(p=='week'){var x=dt(TODAY);x.setDate(x.getDate()-x.getDay());var y=new Date(x);y.setDate(y.getDate()+6);return[ds(x),ds(y)]}
+ if(p=='week'){var jj=/^job:/.test(V)?jobBySheet(V.slice(4)):null,a=wkFrom(TODAY,jws(jj));return[a,wkTo(a)]}
  if(p=='month'||p=='wom'){var ym=F.m||TODAY.slice(0,7),Y=+ym.slice(0,4),M=+ym.slice(5),last=new Date(Y,M,0).getDate();
   if(p=='month')return[ym+'-01',ym+'-'+p2(last)];var k=+F.k;return[ym+'-'+p2(k*7-6),ym+'-'+p2(k==4?last:k*7)]}
  if(p=='range')return[F.a||'0000-00-00',F.b||'9999-99-99'];return['0000-00-00','9999-99-99']}
@@ -940,12 +942,12 @@ var RATEH={};try{RATEH=JSON.parse(localStorage.getItem('wp_rateh')||'{}')||{}}ca
 function rateLoad(){google.script.run.withSuccessHandler(function(h){RATEH=h||{};try{localStorage.setItem('wp_rateh',JSON.stringify(RATEH))}catch(e){}if(V.indexOf('job:')==0)render()}).withFailureHandler(function(){}).getRateHist()}
 function rateHistText(j){var L=(RATEH[j.sheet]||[]).slice().sort(function(a,b){return a.from<b.from?-1:1});if(!L.length)return'';
  return L.map(function(c){return money(c.prev)+' → '+money(c.rate)+' from '+fd(c.from)}).join(' · ')}
-function jobForm(j){var flds=(j?[]:[{k:'name',label:'Job name',type:'text'}]).concat([{k:'rate',label:'Hourly rate (£)',type:'number',val:j&&j.rate}]);
+function jobForm(j){var flds=[{k:'name',label:'Job name',type:'text',val:j?j.name:''}].concat([{k:'rate',label:'Hourly rate (£)',type:'number',val:j&&j.rate}]);
  if(j)flds.push({k:'rateFrom',label:'New rate applies from',type:'date',val:TODAY},{k:'rateOld',label:'Shifts before that date',opts:['Keep the old rate','Use the new rate too (fixing a mistake)']});
- flds=flds.concat([{k:'target',label:'Weekly target (hours)',type:'number',val:j?j.target:''}]).concat(j?[{k:'pbMin',label:'Paid break',opts:['None','15 min','20 min','30 min','45 min','60 min'],val:j.pb?j.pb.m+' min':'None'},{k:'pbOver',label:'On shifts longer than (hours)',type:'number',val:j.pb?j.pb.over:7}]:[]).concat([{k:'site',label:'Company website (optional, finds the logo for you)',type:'text',val:j&&j.site,ph:'e.g. coop.co.uk'}]).concat(logoFields(j&&j.logo));
+ flds=flds.concat([{k:'target',label:'Weekly target (hours)',type:'number',val:j?j.target:''}]).concat(j?[{k:'ws',label:'Week starts on',opts:['Same as the app ('+DAYN[WS]+')'].concat(DAYN),val:j.ws==null?'Same as the app ('+DAYN[WS]+')':DAYN[j.ws]},{k:'pbMin',label:'Paid break',opts:['None','15 min','20 min','30 min','45 min','60 min'],val:j.pb?j.pb.m+' min':'None'},{k:'pbOver',label:'On shifts longer than (hours)',type:'number',val:j.pb?j.pb.over:7}]:[]).concat([{k:'site',label:'Company website (optional, finds the logo for you)',type:'text',val:j&&j.site,ph:'e.g. coop.co.uk'}]).concat(logoFields(j&&j.logo));
  var hist=j?rateHistText(j):'';
- var v=form(j?'Edit job':'New job',flds,function(r){if(j){r.name=j.name;r.pbMin=parseInt(r.pbMin,10)||0;r.pbOver=+r.pbOver||0;if(Math.abs((+r.rate||0)-(+j.rate||0))<1e-9||r.rateOld!='Keep the old rate')r.rateFrom='';delete r.rateOld}
-   withLogo(r,function(r){api('saveJob',j?j.sheet:null,r);if(j&&r.rateFrom)setTimeout(rateLoad,2500)})},
+ var v=form(j?'Edit job':'New job',flds,function(r){var nn=String(r.name||'').replace(/\s+/g,' ').trim();if(j){if(!nn){toast('Enter a name',1);return false}if(nn.toLowerCase()!=j.name.toLowerCase()&&D.jobs.some(function(x){return x!==j&&x.name.toLowerCase()==nn.toLowerCase()})){toast('You already have a job called '+nn,1);return false}var ren=nn!=j.name?nn:null;r.name=ren||j.name;var wi=DAYN.indexOf(r.ws);r.ws=wi<0?'':wi;r.pbMin=parseInt(r.pbMin,10)||0;r.pbOver=+r.pbOver||0;if(Math.abs((+r.rate||0)-(+j.rate||0))<1e-9||r.rateOld!='Keep the old rate')r.rateFrom='';delete r.rateOld}
+   withLogo(r,function(r){if(j&&ren){google.script.run.withSuccessHandler(function(){api('saveJob',j.sheet,r)}).withFailureHandler(function(e){toast(e.message||'Couldn\'t rename',1)}).renameJob(j.sheet,ren)}else api('saveJob',j?j.sheet:null,r);if(j&&r.rateFrom)setTimeout(rateLoad,2500)})},
   h('div',{class:'mu'},j?(hist?'Pay rises: '+hist:''):'A new tab called "<name> Log" is created in your sheet.'));
  /* the "applies from" questions only show once you change the rate */
  if(j&&v.rateFrom){var a=v.rateFrom.parentNode,b=v.rateOld.parentNode;function sh(){var ch=Math.abs((+v.rate.value||0)-(+j.rate||0))>1e-9;a.style.display=b.style.display=ch?'':'none'}v.rate.addEventListener('input',sh);sh()}}
@@ -988,8 +990,13 @@ function undoBar(p){var b=document.getElementById('ub');if(!b){b=h('div',{id:'ub
  b.innerHTML='';if(!p){b.classList.remove('on');return}var u=h('button',{type:'button'},'Undo');u.onclick=function(){delUndo(p)};
  b.append(h('span',null,(p.what.charAt(0).toUpperCase()+p.what.slice(1))+' deleted'),u,h('i',{'aria-hidden':'true'}));b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
 addEventListener('pagehide',function(){if(PEND)delCommit(PEND)});document.addEventListener('visibilitychange',function(){if(document.hidden&&PEND)delCommit(PEND)});
-function weekHrs(j){var x=dt(TODAY);x.setDate(x.getDate()-x.getDay());var a=ds(x);x.setDate(x.getDate()+6);var z=ds(x);return sum(j.entries.filter(function(e){return e.date>=a&&e.date<=z}),'hours')}
-function mon(s){var x=dt(s);x.setDate(x.getDate()-x.getDay());return ds(x)}
+/* Weeks: each job can start its week on its own day (Co-op Sunday, others Monday). Home and reports use the overall week (WS, default Monday). */
+var WS=(function(){var v=localStorage.getItem('wp_ws');return v==null?1:(+v||0)%7})(),DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function jws(j){return j&&j.ws!=null?j.ws:WS}
+function wkFrom(s,w){var x=dt(s);x.setDate(x.getDate()-((x.getDay()-(w==null?WS:w)+7)%7));return ds(x)}
+function wkTo(a){var x=dt(a);x.setDate(x.getDate()+6);return ds(x)}
+function weekHrs(j){var a=wkFrom(TODAY,jws(j)),z=wkTo(a);return sum(j.entries.filter(function(e){return e.date>=a&&e.date<=z}),'hours')}
+function mon(s){return wkFrom(s,WS)}
 function best(o,k){var b=null;for(var x in o)if(!b||o[x][k]>b[1])b=[x,o[x][k]];return b}
 function wl(s){var a=dt(s),b=new Date(a),f={day:'numeric',month:'short'};b.setDate(b.getDate()+6);return a.toLocaleDateString('en-GB',f)+' - '+b.toLocaleDateString('en-GB',f)}
 function ml(k,L){return dt(k+'-01').toLocaleDateString('en-GB',L?{month:'long',year:'numeric'}:{month:'short'})}
@@ -2098,7 +2105,7 @@ function jobPage(sh){var j=D.jobs.filter(function(x){return x.sheet==sh})[0],m=$
  function eAct(e){return[EDIT(function(){entryForm(j,e)}),DEL(function(){del(j.sheet,e.row,'shift')})]}
  var cols=['Date','Start','End','Hours','Earnings'];cols.n=3;
  if(okLogo(j.logo))fixl().append(h('div',{class:'pwm',style:wms(j.logo),'data-wmk':wmd(j.logo),'aria-hidden':'true'}));
- var T4=okLogo(j.logo),ini=h('span',{class:'big jini',style:'background:'+jobCol(j.sheet),'aria-hidden':'true'},j.name.split(/[\s-]+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join(''));m.append(head(h('h1',{class:'jt jt4','data-logo':T4?j.logo:null},T4?jl(j,'big'):ini,h('span',{class:'bt'},j.name)),money(j.rate)+' per hour'+(function(){var L=(RATEH[j.sheet]||[]).slice().sort(function(x,y){return x.from<y.from?-1:1}),c=L[L.length-1];return c?' since '+fd(c.from)+' (was '+money(c.prev)+')':''})()+' · '+label(),function(){var so=sortGet('shifts',SHF),sf=SHF.filter(function(f){return f.k==so.f})[0];return[[{t:'Edit Job',ic:'pen',fn:function(){jobForm(j)}},{t:'Rename Job',ic:'pen',fn:function(){renameJob(j)}},CLK&&CLK.sheet==j.sheet?{t:'Cancel Clock-in',ic:'cal',red:1,d:'Discard the running timer',fn:function(){if(confirm('Stop the timer without saving a shift?')){CLK=null;clkSave();render()}}}:null],
+ var T4=okLogo(j.logo),ini=h('span',{class:'big jini',style:'background:'+jobCol(j.sheet),'aria-hidden':'true'},j.name.split(/[\s-]+/).filter(Boolean).slice(0,2).map(function(w){return w[0].toUpperCase()}).join(''));m.append(head(h('h1',{class:'jt jt4','data-logo':T4?j.logo:null},T4?jl(j,'big'):ini,h('span',{class:'bt'},j.name)),money(j.rate)+' per hour'+(function(){var L=(RATEH[j.sheet]||[]).slice().sort(function(x,y){return x.from<y.from?-1:1}),c=L[L.length-1];return c?' since '+fd(c.from)+' (was '+money(c.prev)+')':''})()+' · '+label(),function(){var so=sortGet('shifts',SHF),sf=SHF.filter(function(f){return f.k==so.f})[0];return[[{t:'Edit Job',ic:'pen',fn:function(){jobForm(j)}},CLK&&CLK.sheet==j.sheet?{t:'Cancel Clock-in',ic:'cal',red:1,d:'Discard the running timer',fn:function(){if(confirm('Stop the timer without saving a shift?')){CLK=null;clkSave();render()}}}:null],
   periodItems().concat([subm('Display','grid',view('shifts','list')=='icons'?'Icons':'List',[viewItems('shifts','list')]),subm('Sort By','list',sf?sf.t:'',[sortItems('shifts',SHF)])]),
   [{t:'Notes for this Job',ic:'list',fn:function(){NF=j.sheet;go('notes')}},{t:'Download Data',ic:'dl',fn:function(){exportForm(j,es)}}]]}),
   clockCard(j),
@@ -2296,8 +2303,8 @@ function rotaPage(){var m=$('#m');RD=RD||TODAY;RM=RM||RD.slice(0,7);var y=+RM.sl
  D.jobs.forEach(function(j){j.entries.forEach(function(e){add(e.date,{t:'log',j:j,e:e,s:e.start||''})})});(D.rota||[]).forEach(function(p){add(p.date,{t:'plan',p:p,j:jobBySheet(p.sheet),s:p.start})});(D.rotaOff||[]).forEach(function(p){add(p.date,{t:'off',p:p,j:jobBySheet(p.sheet),s:p.start})});
  function shift(k){var d=new Date(y,mo+k,1);RM=ds(d).slice(0,7);render()}
  var nb=function(t,l,fn){var b=h('button',{type:'button',class:'rnb','aria-label':l},t);b.onclick=fn;return b};
- var grid=h('div',{class:'rcal'},['S','M','T','W','T','F','S'].map(function(d){return h('span',{class:'rdw'},d)}));
- for(var i=0;i<first.getDay();i++)grid.append(h('span'));
+ var DL=['S','M','T','W','T','F','S'].slice(WS).concat(['S','M','T','W','T','F','S'].slice(0,WS));var grid=h('div',{class:'rcal'},DL.map(function(d){return h('span',{class:'rdw'},d)}));
+ for(var i=0;i<(first.getDay()-WS+7)%7;i++)grid.append(h('span'));
  for(var d=1;d<=last;d++)(function(k){var its=byDay[k]||[],c=h('button',{type:'button',class:'rcd'+(k==TODAY?' td':'')+(k==RD?' sel':'')+(k<TODAY?' past':''),'aria-label':fd(k,1)+(its.length?', '+its.length+(its.length==1?' shift':' shifts'):'')},
   h('span',{class:'rcn'},+k.slice(8)),h('span',{class:'rdots'},its.slice(0,3).map(function(o){return h('i',{class:o.t=='plan'?'pl':o.t=='off'?'pl off':'lg',style:'--c:'+(o.j?jobCol(o.j.sheet):'#8e8e93')})})));
   c.onclick=function(){RD=k;render()};grid.append(c)})(RM+'-'+p2(d));
@@ -2312,8 +2319,8 @@ function rotaPage(){var m=$('#m');RD=RD||TODAY;RM=RM||RD.slice(0,7);var y=+RM.sl
   return swp(h('div',{class:'gr'},h('span',{class:'gi pln',style:'--c:'+col},'◷'),h('div',{class:'gt2'},nm,h('small',null,p.start+' – '+p.end+' · '+hrs(planHrs(p))+' · Planned'+(p.note?' · '+p.note:'')),pbBar(o.j,planHrs(p))),h('div',{class:'gv'},due?h('span',{class:'chip'},'Log it'):money(planHrs(p)*(o.j?o.j.rate:0)))),
    [{t:'Log it',ic:'check',c:'o',fn:function(){logPlan(p)}},EDIT(function(){planForm(p)}),DEL(function(){if(confirm('Delete this planned shift?'))api('delRota',p.row,p.id)})],{tap:function(){if(due)logPlan(p);else planForm(p)}})}
  /* this week (Sunday to Saturday) for every job: logged + planned against the weekly target */
- var w0=mon(RD),w1=(function(){var x=dt(w0);x.setDate(x.getDate()+6);return ds(x)})(),wk=liveJobs().map(function(j){var lg=sum(j.entries.filter(function(e){return e.date>=w0&&e.date<=w1}),'hours'),
-   pl=(D.rota||[]).filter(function(p){return p.sheet==j.sheet&&p.date>=w0&&p.date<=w1}).reduce(function(s,p){return s+planHrs(p)},0);return{j:j,lg:lg,pl:pl}}).filter(function(x){return x.lg||x.pl||x.j.target});
+ var w0=mon(RD),w1=wkTo(w0),wk=liveJobs().map(function(j){var a=wkFrom(RD,jws(j)),z=wkTo(a),lg=sum(j.entries.filter(function(e){return e.date>=a&&e.date<=z}),'hours'),
+   pl=(D.rota||[]).filter(function(p){return p.sheet==j.sheet&&p.date>=a&&p.date<=z}).reduce(function(s,p){return s+planHrs(p)},0);return{j:j,lg:lg,pl:pl,a:a,z:z}}).filter(function(x){return x.lg||x.pl||x.j.target});
  var up=(D.rota||[]).filter(function(p){return p.date>=TODAY}).sort(function(a,b){return(a.date+a.start)<(b.date+b.start)?-1:1}).slice(0,8);
  m.append(backL('Jobs','jobs'),head(h('h1',null,'Rota'),'Your planned and logged shifts',function(){return[[{t:'Go to Today',ic:'cal',fn:function(){RD=TODAY;RM=TODAY.slice(0,7);render()}}],[{t:'Sync to iPhone Calendar',ic:'cal',d:'Planned shifts appear in your Calendar app',fn:calSubscribe}]]}),
   h('div',{class:'card rcc'},h('div',{class:'rnav'},nb('‹','Previous month',function(){shift(-1)}),h('b',null,ml(RM,1)),nb('›','Next month',function(){shift(1)})),grid,
@@ -2321,7 +2328,7 @@ function rotaPage(){var m=$('#m');RD=RD||TODAY;RM=RM||RD.slice(0,7);var y=+RM.sl
   h('div',{class:'gh'},RD==TODAY?'Today · '+fd(RD,1):fd(RD,1)),
   h('div',{class:'gl'},its.length?its.map(item):h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'Nothing on this day. Tap + to plan a shift.'))),
   wk.length?h('div',{class:'gh'},'Week of '+wl(w0)):null,wk.length?h('div',{class:'gl'},wk.map(function(x){var tg=x.j.target,pc=tg?Math.min(100,(x.lg+x.pl)/tg*100):0;
-   return h('div',{class:'gr ni',style:'flex-wrap:wrap;row-gap:6px'},h('div',{class:'gt2'},x.j.name,h('small',null,hrs(x.lg)+' logged'+(x.pl?' + '+hrs(x.pl)+' planned':'')+(tg?' of '+hrs(tg)+' target':''))),h('div',{class:'gv'},hrs(x.lg+x.pl)),
+   return h('div',{class:'gr ni',style:'flex-wrap:wrap;row-gap:6px'},h('div',{class:'gt2'},x.j.name,h('small',null,hrs(x.lg)+' logged'+(x.pl?' + '+hrs(x.pl)+' planned':'')+(tg?' of '+hrs(tg)+' target':'')+(x.a!=w0?' · '+dt(x.a).toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})+' – '+dt(x.z).toLocaleDateString('en-GB',{weekday:'short',day:'numeric'}):''))),h('div',{class:'gv'},hrs(x.lg+x.pl)),
     tg?h('div',{class:'bar',style:'flex-basis:100%;margin:0'},h('i',{style:'width:'+pc+'%;background:'+((x.lg+x.pl)>tg?'#ff9f0a':jobCol(x.j.sheet))+';box-shadow:none'})):null)})):null,
   h('div',{class:'gh'},'Coming up'),h('div',{class:'gl'},up.length?up.map(function(p){return item({t:'plan',p:p,j:jobBySheet(p.sheet)})}):h('div',{class:'gr ni'},h('div',{class:'gt2 mu'},'No upcoming shifts planned.'))));
  up.forEach(function(p,i){var r=m.querySelectorAll('.gl')[2];if(r&&r.children[i]){var sm=r.children[i].querySelector('small');if(sm)sm.textContent=fd(p.date,1)+' · '+sm.textContent}});
@@ -2349,9 +2356,9 @@ function openCal(day,dayView){var X=calIndex(),o=h('div',{class:'ov ical',role:'
  /* ---- month view ---- */
  function monthV(){var cur=st.sel.slice(0,7),y=+cur.slice(0,4),m=+cur.slice(5)-1,body=h('div',{class:'icm'}),target=null,todayEl=null;
   wrap.append(h('div',{class:'ich'},hb(CHV+'Home',close,'icbk','Close calendar'),h('div',{class:'icy'},String(y)),plus()),
-   h('div',{class:'icwd'},['S','M','T','W','T','F','S'].map(function(d,i){return h('span',{class:i==0||i==6?'we':''},d)})),body,
+   h('div',{class:'icwd'},[0,1,2,3,4,5,6].map(function(i){var g=(i+WS)%7;return h('span',{class:g==0||g==6?'we':''},'SMTWTFS'[g])})),body,
    h('div',{class:'icf'},hb('Today',function(){st.sel=TODAY;var t=body.querySelector('.td');if(t)t.closest('.icmo').scrollIntoView({behavior:'smooth',block:'start'})},'ict')));
-  for(var k=-12;k<=12;k++){var f=new Date(y,m+k,1),mk=ds(f).slice(0,7),last=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),g=h('div',{class:'icg'}),off=f.getDay();
+  for(var k=-12;k<=12;k++){var f=new Date(y,m+k,1),mk=ds(f).slice(0,7),last=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),g=h('div',{class:'icg'}),off=(f.getDay()-WS+7)%7;
    var sec=h('section',{class:'icmo','data-m':mk},h('div',{class:'icmn'+(mk==TODAY.slice(0,7)?' cur':''),style:'grid-column:'+(off+1)},f.toLocaleDateString('en-GB',{month:'long'})+(f.getFullYear()!=y?' '+f.getFullYear():'')),g);
    for(var i=0;i<off;i++)g.append(h('span',{class:'icc emp'}));
    for(var d=1;d<=last;d++)(function(dd){var its=X[dd]||[],cols=[],seen={};its.forEach(function(x){var q=x.col+x.k;if(!seen[q]){seen[q]=1;cols.push(x)}});
@@ -2361,7 +2368,7 @@ function openCal(day,dayView){var X=calIndex(),o=h('div',{class:'ov ical',role:'
    body.append(sec);if(k==0)target=sec}
   requestAnimationFrame(function(){if(target)body.scrollTop=target.offsetTop-4})}
  /* ---- day view ---- */
- function dayV(){var sel=st.sel,d0=dt(sel),w0=new Date(d0);w0.setDate(d0.getDate()-d0.getDay());var HH=56;
+ function dayV(){var sel=st.sel,d0=dt(sel),w0=new Date(d0);w0.setDate(d0.getDate()-((d0.getDay()-WS+7)%7));var HH=56;
   var strip=h('div',{class:'icws'});for(var i=0;i<7;i++){var x=new Date(w0);x.setDate(w0.getDate()+i);(function(dd){var its=X[dd]||[];
    var b=h('button',{type:'button',class:'icwc'+(dd==TODAY?' td':'')+(dd==sel?' sl':''),'aria-label':fd(dd,1)},h('span',{class:'icwl'},'SMTWTFS'[i]),h('span',{class:'icn'},+dd.slice(8)),h('span',{class:'icd'},its.length?h('i',{style:'--c:'+its[0].col}):null));
    b.onclick=function(){st.sel=dd;paint()};strip.append(b)})(ds(x))}
@@ -2814,6 +2821,9 @@ function setBar(c){if(!c)return;var o=document.querySelectorAll('meta[name=theme
 function applySkin(k){if(!k||k=='classic')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;
  document.documentElement.style.background='';var bg=getComputedStyle(document.documentElement).getPropertyValue('--bgc').trim();setBar(bg)}
 try{applySkin(localStorage.getItem('wp_skin'))}catch(e){}
+window.wsRow=function(){var sel=h('select',{'aria-label':'Weeks start on'},[1,0,6].map(function(d){var o=h('option',{value:d},DAYN[d]);if(d==WS)o.selected=true;return o}));
+ sel.onchange=function(){WS=+sel.value;try{localStorage.setItem('wp_ws',String(WS))}catch(e){}render();toast('Weeks now start on '+DAYN[WS]+' · jobs with their own week keep it')};
+ return h('label',{class:'thr'},h('span',null,'Weeks start on'),sel)};
 window.skinRow=function(){var cur=document.documentElement.dataset.skin||'classic',bs=SKINS.map(function(k){var b=h('button',{type:'button',class:'skb'+(k[0]==cur?' on':''),'aria-pressed':String(k[0]==cur)},h('i',{style:'background:'+k[2]+';--sc:'+k[3]}),k[1]);
   b.onclick=function(){try{localStorage.setItem('wp_skin',k[0])}catch(e){}applySkin(k[0]);bs.forEach(function(x){x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',String(x==b))})};return b});
  return h('div',{class:'skr'},h('span',null,'Theme'),h('div',{class:'skg'},bs))};$('#cq').onclick=function(){this.blur();if(D)openCal()};
