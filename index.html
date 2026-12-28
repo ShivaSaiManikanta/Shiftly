@@ -962,7 +962,9 @@ input.tgl{width:51px;height:31px}
 .md{background:var(--bgc)!important}
 html[data-theme=dark] .md{background:#1c1c1e!important}
 .md h3{font-size:20px;font-weight:600;letter-spacing:.019em;text-align:left}
-.ov{background:rgba(0,0,0,.4)!important}
+.ov:not(.ical):not(.srch):not(.lv):not(.wgo){background:rgba(0,0,0,.4)!important}
+.ov.ical,.ov.srch{background:var(--bgc)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-theme=dark] .ov.ical,html[data-theme=dark] .ov.srch{background:#000!important}
 .mp{border-radius:14px!important;background:rgba(242,242,247,.86)!important;-webkit-backdrop-filter:blur(40px) saturate(1.8)!important;backdrop-filter:blur(40px) saturate(1.8)!important}
 html[data-theme=dark] .mp{background:rgba(37,37,37,.86)!important}
 .mp button{font-size:17px!important;letter-spacing:-.022em}
