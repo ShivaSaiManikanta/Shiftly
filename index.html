@@ -1735,6 +1735,167 @@ body.xh-pay .xpv-pay:not(.peek),body.xh-spend .xpv-spend:not(.peek),body.xh-save
 .xconf{position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none}
 .xr .xclk-t,.xr .xclk-p{font-size:17px!important;line-height:22px!important;font-weight:400!important;color:var(--x2)!important;letter-spacing:0!important}
 .xchd{background:var(--xbg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* nothing shows until the new screens are ready, so the old Home never flashes on opening */
+body:not(.xui) #m,body:not(.xui)>nav,body:not(.xui) #dk,body:not(.xui) #fixl,body:not(.xui) #tsb{visibility:hidden!important}
+
+/* ===================== Gen Z layer (soft and chunky) ===================== */
+html.gz{--xbg:#f4f4f8;--gzr:22px;--xround:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+html.gz[data-theme=dark]{--xbg:#000}
+html.gz .X h1.xlt{font-family:var(--xround);font-weight:800!important;letter-spacing:.2px!important}
+html.gz .X h1.xlt.gzg{font-size:28px!important;line-height:34px!important}
+html.gz .xcap{text-transform:none;font-size:15px;font-weight:500}
+/* section titles: bold sentence case, not grey capitals */
+.gzt{font-family:var(--xround);font-size:20px;line-height:25px;font-weight:700;margin:26px 20px 0;color:var(--xtx);letter-spacing:.2px}
+.gzrow{display:flex;justify-content:space-between;align-items:baseline;padding-right:20px}
+html.gz .xsh{text-transform:none;font-size:15px;font-weight:600;color:var(--xtx);letter-spacing:-.2px;padding:0 6px 8px}
+html.gz .xsec{margin-top:14px}html.gz .xsec+.xsec{margin-top:14px}
+html.gz .gzt+.xsec{margin-top:10px}
+/* cards: rounder, no hard edges */
+html.gz .xl{border-radius:var(--gzr)}
+html.gz .xr{min-height:58px;gap:14px}html.gz .xrm{min-height:58px;padding-top:12px;padding-bottom:12px}
+html.gz .xrt{font-weight:500}
+/* icons: tinted circles with coloured symbols, instead of Settings squares */
+html.gz .xic{--icbg:color-mix(in srgb,var(--ic) 16%,var(--xcard));width:40px;height:40px;border-radius:50%;background:var(--icbg)!important}
+html.gz .xic .xfi{width:22px;height:22px}
+html.gz .xfi .w{fill:var(--ic)}html.gz .xfi .s{stroke:var(--ic)}
+html.gz .xfi .c{stroke:var(--icbg,#fff)}html.gz .xfi .k,html.gz .xfi .d,html.gz .xfi .d circle{fill:var(--icbg,#fff)}
+html.gz .xtile{width:40px;height:40px;border-radius:12px}
+html.gz .xtile.xtb{width:72px;height:72px;border-radius:20px}
+/* pill buttons rounder and bolder */
+html.gz .X .xpl{height:34px;border-radius:17px;padding:0 16px;font-weight:700}
+/* hero card */
+.gzh{position:relative;border-radius:26px;padding:18px 18px 16px;background:color-mix(in srgb,var(--hc) 13%,var(--xcard));color:color-mix(in srgb,var(--hc) 78%,var(--xtx));overflow:hidden}
+html[data-theme=dark] .gzh{background:color-mix(in srgb,var(--hc) 22%,#000);color:color-mix(in srgb,var(--hc) 55%,#fff)}
+.gzh.ck:active{transform:scale(.985);transition:transform .15s}
+.gzh-k{font-size:15px;font-weight:600}
+.gzh-n{font-family:var(--xround);font-size:44px;line-height:50px;font-weight:800;letter-spacing:-.5px;margin-top:2px;font-variant-numeric:tabular-nums;color:inherit}
+.gzh-s{font-size:15px;opacity:.85;margin-top:2px}
+.gzh-c{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.X .gzp{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:8px 14px;border-radius:16px;background:var(--xcard);color:var(--xtx);min-width:0;flex:1}
+html[data-theme=dark] .X .gzp{background:rgba(255,255,255,.08)}
+.gzp small{font-size:12px;color:var(--x2);font-weight:500}.gzp b{font-family:var(--xround);font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gzp.neg b{color:var(--xrd)}.X .gzp:active{opacity:.6}
+.X .gzper{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:2px;height:30px;padding:0 10px 0 12px;border-radius:15px;background:var(--xcard);color:var(--xtx);font-size:14px;font-weight:600}
+.gzper .xg{width:14px;height:14px;stroke-width:2.6;transform:rotate(90deg)}
+html[data-theme=dark] .X .gzper{background:rgba(255,255,255,.1)}
+/* streak chips row (no card) */
+.xchips.gzs{padding:10px 16px 0;margin:0}
+html.gz .xchip{height:34px;border-radius:17px;background:var(--xcard);padding:0 12px 0 5px;font-weight:600}
+html.gz .xchi{width:24px;height:24px;background:color-mix(in srgb,var(--ic) 18%,var(--xcard));--icbg:color-mix(in srgb,var(--ic) 18%,var(--xcard))}
+html.gz .xchi .xfi{width:15px;height:15px}
+/* next shift card */
+.gzn{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--gzr);background:var(--xcard);box-shadow:inset 4px 0 0 var(--hc)}
+.gzn.ck:active{background:var(--xpress)}
+.gzn-k{font-size:13px;font-weight:700;color:var(--hc);text-transform:uppercase;letter-spacing:.3px}
+.gzn-t{font-family:var(--xround);font-size:26px;line-height:31px;font-weight:800;font-variant-numeric:tabular-nums}
+.gzn-s{font-size:14px;color:var(--x2)}
+.gzn-v{font-family:var(--xround);font-size:19px;font-weight:700;color:var(--xgn)}
+/* payday card follows the hero style */
+html.gz .xpay{border-radius:var(--gzr);padding:16px 18px}
+html.gz .xpay .xbig{font-family:var(--xround);font-weight:800;font-size:36px}
+html.gz .xseg i{height:12px;border-radius:6px}
+/* goals as a side-scrolling row of tiles */
+.gzgs{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}.gzgs::-webkit-scrollbar{display:none}
+.gzgoal{flex:none;width:156px;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:var(--gzr);background:var(--xcard)}
+.gzgoal .xjar{margin:0 0 8px;width:28px;height:38px}.gzgoal b{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gzgoal>span{font-size:13px;color:var(--x2)}
+.gzpb{display:block;height:6px;border-radius:3px;background:var(--xfill);margin-top:8px;overflow:hidden}.gzpb i{display:block;height:100%;border-radius:3px;background:var(--hc)}
+.gzadd{background:transparent;box-shadow:inset 0 0 0 1.5px var(--xsep)}.gzplus{width:38px;height:38px;border-radius:50%;background:var(--xfill);display:grid;place-items:center;font-size:24px;color:var(--xac);margin-bottom:8px}
+.gzgoal.ck:active{transform:scale(.97);transition:transform .15s}
+html.gz .X .xwrap{border-radius:var(--gzr);padding:18px}
+html.gz .xwrap b{font-family:var(--xround);font-size:24px;font-weight:800}
+/* category tiles (K1) */
+.gzcats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gzcat{display:flex;flex-direction:column;gap:1px;padding:14px;border-radius:var(--gzr);background:color-mix(in srgb,var(--hc) 13%,var(--xcard));color:color-mix(in srgb,var(--hc) 75%,var(--xtx));--ic:var(--hc);--icbg:color-mix(in srgb,var(--hc) 13%,var(--xcard));min-width:0;transition:transform .15s,opacity .2s}
+html[data-theme=dark] .gzcat{background:color-mix(in srgb,var(--hc) 22%,#000);color:color-mix(in srgb,var(--hc) 55%,#fff);--icbg:color-mix(in srgb,var(--hc) 22%,#000)}
+.gzci{width:40px;height:40px;border-radius:50%;background:var(--hc);display:grid;place-items:center;margin-bottom:10px}
+.gzci .xfi{width:22px;height:22px}html.gz .gzci .xfi .w{fill:#fff}html.gz .gzci .xfi .s{stroke:#fff}html.gz .gzci .xfi .c{stroke:var(--hc)}html.gz .gzci .xfi .k,html.gz .gzci .xfi .d,html.gz .gzci .xfi .d circle{fill:var(--hc)}
+.gzcat b{font-family:var(--xround);font-size:22px;line-height:27px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gzcn{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gzcat small{font-size:12px;opacity:.75}
+.gzcat.on{box-shadow:inset 0 0 0 2.5px var(--hc)}.gzcat.dim{opacity:.4}.gzcat.ck:active{transform:scale(.97)}
+/* week calendar (C1) */
+.gzwkc{background:var(--xcard);border-radius:26px;padding:12px 10px 12px}
+.gzwkh{display:flex;align-items:center;justify-content:space-between;padding:0 2px 10px}
+.gzwkt{text-align:center}.gzwkt b{display:block;font-family:var(--xround);font-size:20px;font-weight:800}.gzwkt span{font-size:13px;color:var(--x2)}
+.X .gzwa{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--xfill);color:var(--xac)}.X .gzwa .xg{width:18px;height:18px;stroke-width:2.6}
+.gzwk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;touch-action:pan-y}
+.X .gzd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 8px;border-radius:16px;transition:background-color .2s}
+.gzd small{font-size:12px;font-weight:600;color:var(--x2)}.gzd b{font-family:var(--xround);font-size:20px;line-height:24px;font-weight:700}
+.gzd.td small,.gzd.td b{color:var(--xrd)}
+.gzd.on{background:var(--xac)}.gzd.on small,.gzd.on b{color:#fff}.gzd.on.td{background:var(--xrd)}
+.gzdots{display:flex;gap:3px;height:6px}.gzdots i{width:6px;height:6px;border-radius:50%;background:var(--c)}.gzdots i.plan{background:transparent;box-shadow:inset 0 0 0 1.5px var(--c)}.gzdots i.off{background:var(--x3)}
+.gzd.on .gzdots i{background:#fff;box-shadow:none}.gzd.on .gzdots i.plan{background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
+.gzsec{margin-top:10px!important}
+.gzsh{display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-radius:var(--gzr);background:var(--xcard)}
+.gzsh.ck:active{background:var(--xpress)}
+.gzbar{width:5px;align-self:stretch;border-radius:3px;background:var(--hc);flex:none}
+.gzsh-t{font-family:var(--xround);font-size:22px;line-height:27px;font-weight:800;font-variant-numeric:tabular-nums}
+.gzsh-s{font-size:14px;color:var(--x2);margin-top:1px}
+.gztag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;background:color-mix(in srgb,var(--hc) 16%,transparent);color:var(--hc)}
+.gztag.ok{background:color-mix(in srgb,var(--xgn) 16%,transparent);color:var(--xgn)}.gztag.no{background:var(--xfill);color:var(--x2)}
+.gzsh>b{font-family:var(--xround);font-size:18px;font-weight:700}
+.gzsh.off .gzsh-t{color:var(--x2);text-decoration:line-through}
+.gzfree{display:flex;flex-direction:column;align-items:center;gap:2px;padding:22px;border-radius:var(--gzr);background:var(--xcard);text-align:center}
+.gzfree b{font-family:var(--xround);font-size:20px;font-weight:800}.gzfree span{font-size:14px;color:var(--x2)}
+/* floating tab bar */
+html.gz #xtab{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 6px);border-radius:30px;padding:7px 6px 6px;box-shadow:0 6px 24px rgba(0,0,0,.12),0 0 0 .5px var(--xsep)}
+html.gz #xtab span{font-weight:600}
+html.gz body.xui #m{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+/* sheets: rounder */
+html.gz .ov.xov .md.xsd{border-radius:22px 22px 0 0!important}
+html.gz .xfl2{border-radius:16px!important}
+/* faster: fewer blurs and no transitions on long lists */
+html.gz .xr{transition:none}
+
+/* the Today clock group gets the same bold heading as other sections */
+html.gz .xsec>.xsh:first-child{font-family:var(--xround);font-size:20px;line-height:25px;font-weight:700;padding:12px 4px 10px;letter-spacing:.2px}
+
+/* ===================== Playful layer ===================== */
+/* emoji in a pastel bubble */
+html.gz .xic.xemo{background:color-mix(in srgb,var(--ic) 17%,var(--xcard))!important;width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
+html.gz[data-theme=dark] .xic.xemo{background:color-mix(in srgb,var(--ic) 28%,#000)!important}
+.xem{font-size:23px;line-height:1;display:block;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.gzci{font-size:24px;line-height:1;background:color-mix(in srgb,var(--hc) 30%,var(--xcard))!important;width:46px!important;height:46px!important;border-radius:16px!important}
+html[data-theme=dark] .gzci{background:color-mix(in srgb,var(--hc) 40%,#000)!important}
+.xchie{font-size:15px;line-height:1;background:none!important;width:auto!important;height:auto!important;padding:0 2px}
+html.gz .xchip{padding:0 12px 0 10px}
+.xenm{font-size:26px;line-height:1}
+.xbgc{font-size:30px;line-height:1}
+.xwrap{position:relative;overflow:hidden}.xwre{position:absolute;right:16px;top:50%;font-size:46px;line-height:1;transform:translateY(-50%) rotate(-8deg)}
+.xpls .xpl{font-size:15px}
+
+/* motion: springy and light */
+@media (prefers-reduced-motion:no-preference){
+ /* page pieces float up one after another */
+ #m.xin .X>.xsec,#m.xin .X>.gzt,#m.xin .X>.xchips,#m.xin .X>.gzrow,#m.xin .X>.xjh{animation:xup2 .5s cubic-bezier(.2,.9,.3,1.25) both}
+ #m.xin .X>:nth-child(2){animation-delay:.03s}.X>:nth-child(3){animation-delay:.06s}.X>:nth-child(4){animation-delay:.09s}.X>:nth-child(5){animation-delay:.12s}.X>:nth-child(6){animation-delay:.15s}.X>:nth-child(7){animation-delay:.18s}.X>:nth-child(8){animation-delay:.21s}.X>:nth-child(n+9){animation-delay:.24s}
+ @keyframes xup2{from{opacity:0;transform:translateY(14px) scale(.98)}}
+ /* bars fill from the left */
+ #m.xin .xpb i,#m.xin .gzpb i,#m.xin .xsbar,#m.xin .xenbar{transform-origin:left;animation:xgrow .8s cubic-bezier(.2,.8,.2,1) .2s both}
+ @keyframes xgrow{from{transform:scaleX(0)}}
+ #m.xin .xseg i{animation:xpop .35s cubic-bezier(.2,.9,.3,1.4) both}
+ #m.xin .xseg i:nth-child(1){animation-delay:.15s}#m.xin .xseg i:nth-child(2){animation-delay:.18s}#m.xin .xseg i:nth-child(3){animation-delay:.21s}#m.xin .xseg i:nth-child(4){animation-delay:.24s}#m.xin .xseg i:nth-child(5){animation-delay:.27s}#m.xin .xseg i:nth-child(6){animation-delay:.3s}#m.xin .xseg i:nth-child(7){animation-delay:.33s}#m.xin .xseg i:nth-child(8){animation-delay:.36s}#m.xin .xseg i:nth-child(9){animation-delay:.39s}#m.xin .xseg i:nth-child(10){animation-delay:.42s}#m.xin .xseg i:nth-child(n+11){animation-delay:.45s}
+ @keyframes xpop{from{opacity:0;transform:scale(.3)}}
+ /* goal jars fill up */
+ #m.xin .xjar i{transform-origin:bottom;animation:xfill 1s cubic-bezier(.2,.8,.2,1) .25s both}@keyframes xfill{from{transform:scaleY(0)}}
+ /* the streak flame flickers */
+ .xflame .xchie{display:inline-block;animation:xflick 1.6s ease-in-out infinite;transform-origin:50% 90%}
+ @keyframes xflick{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(5deg) scale(1.12)}}
+ /* Wrapped clapper bobs */
+ .xwre{animation:xbob 2.4s ease-in-out infinite}@keyframes xbob{50%{transform:translateY(-58%) rotate(6deg)}}
+ /* emoji wiggle when tapped */
+ .xwig{animation:xwig .45s cubic-bezier(.3,1.6,.5,1)}@keyframes xwig{30%{transform:rotate(-12deg) scale(1.15)}60%{transform:rotate(8deg) scale(1.08)}}
+ /* tab bounce */
+ #xtab button.xbn .xg{animation:xtb .4s cubic-bezier(.3,1.7,.5,1)}@keyframes xtb{40%{transform:scale(.8)}70%{transform:scale(1.15)}}
+ /* cards squish a little under your finger */
+ .X .ck:active{transform:scale(.97);transition:transform .12s ease}
+ .X .ck{transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+ /* the selected day in the week strip pops */
+ .gzd.on{animation:xpop .35s cubic-bezier(.2,.9,.3,1.5)}
+ /* sheets bounce up */
+ .ov.xov .md.xsd{animation:xup .5s cubic-bezier(.2,1,.3,1.05) both!important}
+ /* the switch thumb stretches like iOS */
+ .xtg:active::before{width:33px}.xtg:checked:active::before{transform:translateX(14px)}
+}
 
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
@@ -4532,6 +4693,137 @@ function iconsPage(){var m=$('#m'),R=h('div',{class:'X'}),cur=xopt('icon','defau
 (function(){var A=xAfter;xAfter=function(){xPvApply();A();if(!xAfter.b){xAfter.b=1;setTimeout(xBadgeCheck,800)}
  var pd=liveJobs().map(payInfo).filter(function(p){return p&&p.days==0})[0];if(pd&&xg('wp_paydone','')!=TODAY){xp('wp_paydone',TODAY);setTimeout(function(){xCelebrate('It\'s payday at '+pd.j.name+'!')},700)}}})();
 xThemeApply();xIconApply();
+
+/* draw once with the new screens, straight away, if data is already here from the cache */
+try{if(window.D&&D.jobs)render()}catch(e){}
+
+/* ===================== Gen Z layer =====================
+   Soft tinted cards, chunky rounded numbers, pills, colourful category tiles and a simple week calendar.
+   Built on the same data and parts as before. */
+document.documentElement.classList.add('gz');
+function gzHero(o){/* big tinted card: label, huge number, small line, chips */
+ var c=h('div',{class:'gzh',style:'--hc:'+o.c,role:o.fn?'button':null,tabindex:o.fn?'0':null},h('div',{class:'gzh-k'},o.k),h('div',{class:'gzh-n xpv xpv-'+(o.pv||'pay')},o.n),o.s?h('div',{class:'gzh-s'},o.s):null,
+  o.chips&&o.chips.length?h('div',{class:'gzh-c'},o.chips.map(function(x){var p=h('button',{type:'button',class:'gzp'+(x.neg?' neg':'')},h('small',null,x.k),h('b',{class:'xpv xpv-'+(x.pv||o.pv||'pay')},x.v));if(x.fn)p.onclick=function(e){e.stopPropagation();x.fn()};return p})):null);
+ if(o.fn)ck(c,o.fn);return h('section',{class:'xsec'},c)}
+function gzTitle(t){return h('h2',{class:'gzt'},t)}
+
+/* ====================== HOME ====================== */
+function home(){var m=$('#m'),mo=TODAY.slice(0,7),L=liveJobs(),R=h('div',{class:'X'}),me=window.SH?SH.me():null;
+ var av=h('button',{type:'button',class:'xnb-b xav','aria-label':'Profile'});if(window.SH)SH.face(av);av.onclick=function(){go('prof')};
+ R.append(xNav({title:'Home',noBack:1,cap:dt(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),tnode:h('h1',{class:'xlt gzg'},h('span',{id:'gr'},greet())),right:[xIB('search','Search',function(){openSearch()}),xIB('cal','Calendar',function(){openCal()}),av]}));
+ var got=xg('wp_badges',{}),nb=XBADGES.filter(function(b){return got[b[0]]}).length,st=xShiftStreak(),ns=xNoSpend();
+ function chip(g,c,t){return h('span',{class:'xchip',style:'--ic:'+c},h('span',{class:'xchi'},xIc({g:g,c:c}).firstChild),t)}
+ R.append(ck(h('div',{class:'xchips gzs'},chip('bolt','#ff9500',st+' in a row'),chip('piggy','#34c759',ns+(ns==1?' no-spend day':' no-spend days')),chip('gift','#af52de',nb+' badges')),function(){go('badges')}));
+ var ent=[];L.forEach(function(j){j.entries.forEach(function(e){if(e.date.slice(0,7)==mo)ent.push(e)})});
+ var earn=sum(ent,'earn'),sp=sum(D.expenses.filter(function(x){return x.date.slice(0,7)==mo}),'amount'),rc=sum((D.credits||[]).filter(function(x){return x.date.slice(0,7)==mo}),'amount'),sv=sum((D.savings||[]).filter(function(x){return x.date.slice(0,7)==mo}),'amount'),left=earn+rc-sp;
+ R.append(gzHero({c:'#007aff',k:'Earned in '+xMon(mo).split(' ')[0],n:money(earn),s:ent.length+(ent.length==1?' shift · ':' shifts · ')+xh(sum(ent,'hours')),fn:function(){go('jobs')},
+  chips:[{k:'Spent',v:money(sp),pv:'spend',fn:function(){F.p='month';F.m=mo;go('exp')}},{k:'Saved',v:money(sv),pv:'save',fn:function(){go('sav')}},{k:'Left',v:money(left),neg:left<0}]}));
+ var cj=CLK?jobBySheet(CLK.sheet):L.filter(function(x){return planToday(x)})[0];if(cj)R.append(xClockGroup(cj,1));
+ var ms=missedPlans();if(ms.length)R.append(gzTitle('Did you work these?'),xSec(null,ms.slice(0,5).map(function(p){var j=jobBySheet(p.sheet)||{name:p.job,sheet:p.sheet,rate:0},r;
+   r=xRow({ic:xTile(j),t:j.name,s:xd(p.date)+' · '+p.start+' – '+p.end,tail:h('div',{class:'xpls'},xPill('No',function(){api('markRota',p.row,p.id,true)},'xg2','Didn\'t work it'),xPill('Yes',function(){api('logRota',p.row,p.id)},'','Log it'))});return r}),ms.length>5?(ms.length-5)+' more in the rota.':null));
+ var n=nextPlan(),nj=n&&jobBySheet(n.sheet),ps=L.map(payInfo).filter(Boolean).sort(function(a,b){return a.next<b.next?-1:1})[0];
+ R.append(gzTitle('Up next'));
+ if(n){var hrs=planHrs(n),cnt=dt(n.date).getTime()-dt(TODAY).getTime();R.append(h('section',{class:'xsec'},ck(h('div',{class:'gzn',style:'--hc:'+(nj?jobCol(nj.sheet):'#007aff')},nj?xTile(nj):null,h('div',{class:'xrb'},h('div',{class:'gzn-k'},xTimeOf(n)),h('div',{class:'gzn-t'},n.start+' – '+n.end),h('div',{class:'gzn-s'},(nj?nj.name+' · ':'')+xh(hrs))),nj?h('b',{class:'gzn-v xpv xpv-pay'},'+'+money(hrs*(+nj.rate||0))):null),function(){openCal(n.date)})))}
+ else R.append(xSec(null,[xRow({ic:{g:'cal',c:'#ff3b30'},t:'Nothing planned',s:'Import your rota or plan a shift',fn:function(){openCal()}})]));
+ if(ps){var pc=xPayCard(ps);ck(pc.querySelector('.xpay'),function(){paydayForm(ps.j)});R.append(pc)}
+ var G=xGoals();R.append(gzTitle('Goals'),h('section',{class:'xsec'},h('div',{class:'gzgs'},G.map(function(g){var s=xGoalSum(g),p=Math.min(100,s/g.target*100);return ck(h('div',{class:'gzgoal',style:'--hc:'+g.c},xJar(p,g.c),h('b',null,g.name),h('span',{class:'xpv xpv-save'},money(s)+' / '+money(g.target)),h('i',{class:'gzpb'},h('i',{style:'width:'+p+'%'}))),function(){go('goals')})}).concat([ck(h('div',{class:'gzgoal gzadd'},h('span',{class:'gzplus'},'+'),h('b',null,G.length?'New goal':'Start a goal jar'),h('span',null,'Save for something')),function(){xGoalForm()})]))));
+ var wm=xWrapMonth();R.append(h('section',{class:'xsec'},ck(h('div',{class:'xwrap',role:'button',tabindex:'0'},h('span',{class:'xwrap-k'},'Shiftly Wrapped'),h('b',null,xMon(wm)+(wm==mo?' so far':'')),h('span',null,'Your month in a few taps →')),function(){xWrapped(wm)})));
+ m.append(R);fab('Add',quickAdd,1)}
+
+/* ====================== EXPENSES: hero + colourful category tiles (K1) ====================== */
+function expPage(){var m=$('#m'),cs=D.cats.slice();D.expenses.forEach(function(e){if(e.category&&cs.indexOf(e.category)<0)cs.push(e.category)});if(EC!='all'&&cs.indexOf(EC)<0)EC='all';
+ var all=D.expenses.filter(function(e){return inR(e.date)}),es=all.filter(function(e){return EC=='all'||e.category==EC}),crs=(D.credits||[]).filter(function(e){return inR(e.date)&&(EC=='all'||e.category==EC)}),R=h('div',{class:'X'});
+ var per=F.p=='month'?xMon(F.m||TODAY.slice(0,7)):F.p=='week'?'this week':F.p=='all'?'all time':label();
+ R.append(xNav({title:'Expenses',noBack:1,right:[xIB('search','Search',function(){openSearch()}),xMenuBtn(function(){return[periodItems(),[{t:'Recurring Payments',ic:'cal',fn:function(){go('rec')}},{t:'Edit Categories',ic:'tag',fn:function(){go('cats')}}],[{t:'Summary report',ic:'pie',fn:function(){openReport({kind:'exp'})}}]]})]}));
+ var tot=sum(all,'amount'),by={},cnt={};all.forEach(function(e){by[e.category]=(by[e.category]||0)+(+e.amount||0);cnt[e.category]=(cnt[e.category]||0)+1});var cats=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
+ var pb=h('button',{type:'button',class:'gzper'},per.charAt(0).toUpperCase()+per.slice(1),xs('chev'));pb.onclick=function(e){e.stopPropagation();openMenu(pb,[periodItems()])};
+ var hero=gzHero({c:'#ff3b30',pv:'spend',k:EC=='all'?'Spent':EC,n:money(sum(es,'amount')),s:es.length+(es.length==1?' expense':' expenses')+(xWorkFor(sum(es,'amount'))?' · '+xWorkFor(sum(es,'amount')):''),
+  chips:[{k:'Received',v:money(sum(crs,'amount')),pv:'spend'},{k:'Recurring',v:String((D.recurring||[]).filter(function(r){return r.active}).length),fn:function(){go('rec')}}]});
+ hero.querySelector('.gzh').prepend(pb);R.append(hero);
+ if(cats.length){R.append(h('div',{class:'gzrow'},gzTitle('Categories'),EC!='all'?h('button',{type:'button',class:'xshb',onclick:function(){EC='all';render()}},'Show all'):null));
+  R.append(h('section',{class:'xsec'},h('div',{class:'gzcats'},cats.map(function(c){var col=xCatCol(c),on=EC==c;
+   return ck(h('div',{class:'gzcat'+(on?' on':'')+(EC!='all'&&!on?' dim':''),style:'--hc:'+col,'aria-pressed':String(on),'aria-label':c+', '+money(by[c])},h('span',{class:'gzci'},xIc({g:xCatG(c),c:col}).firstChild),h('b',{class:'xpv xpv-spend'},money(by[c])),h('span',{class:'gzcn'},c),h('small',null,Math.round(by[c]/tot*100)+'% · '+cnt[c]+(cnt[c]==1?' item':' items'))),function(){EC=on?'all':c;render()})}))))}
+ var L=es.concat(crs).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.row||0)-(a.row||0)}),grp=[];L.forEach(function(e){var g=grp[grp.length-1];if(!g||g.d!=e.date)grp.push(g={d:e.date,L:[]});g.L.push(e)});
+ if(L.length)R.append(gzTitle(EC=='all'?'Latest':EC));else R.append(xEmpty('No Expenses',EC=='all'?'Nothing spent in this period.':'No '+EC+' in this period.'));
+ grp.forEach(function(g){var dsum=sum(g.L.filter(function(e){return!e.credit}),'amount');R.append(xSec(xd(g.d,{weekday:'long',day:'numeric',month:'short'}),g.L.map(function(e){
+   return xRow({ic:{g:e.credit?'down':xCatG(e.category),c:e.credit?'#34c759':xCatCol(e.category)},t:e.desc||e.category,s:e.credit?'Received · '+e.category:e.category+(xWorkFor(+e.amount)?' · '+xWorkFor(+e.amount):''),v:(e.credit?'+':'')+money(e.amount),vc:e.credit?'xpos':'',chev:false,fn:function(){expForm(e)},sw:[EDIT(function(){expForm(e)}),DEL(function(){del('Expenses Log',e.row,e.credit?'money received entry':'expense')})]})}),null,{hr:dsum?money(dsum):null}))});
+ m.append(R);fab('Add',function(){return[[{t:'Add Expense',ic:'plus',fn:function(){expForm()}},{t:'Add Money Received',ic:'plus',fn:function(){expForm(null,1)}}]]},1)}
+
+/* ====================== SAVINGS: hero ====================== */
+(function(){var SP=savPage;savPage=function(){SP();var x=document.querySelector('#m .X');if(!x)return;var secs=x.querySelectorAll('.xsec');if(!secs[0])return;
+ var all=(D.savings||[]).filter(function(s){return(SY=='all'||s.date.slice(0,4)==SY)&&(SM=='all'||+s.date.slice(5,7)==+SM)}),inr='₹'+sum(all,'inr').toLocaleString('en-IN',{maximumFractionDigits:0});
+ secs[0].replaceWith(gzHero({c:'#ff2d55',pv:'save',k:'Saved '+(SY=='all'&&SM=='all'?'all time':((SM=='all'?'':MN[SM-1]+' ')+(SY=='all'?'':SY))),n:money(sum(all,'amount')),s:all.length+(all.length==1?' transfer':' transfers'),chips:[{k:'In rupees',v:inr,pv:'save'}]}))}})();
+
+/* ====================== CALENDAR: week strip + day list (C1) ====================== */
+var CW=null;
+function rotaPage(){var m=$('#m');RD=RD||TODAY;if(!CW||RD<CW||RD>wkTo(CW))CW=wkFrom(RD,WS);var R=h('div',{class:'X'}),byDay={};
+ function add(d,o){(byDay[d]=byDay[d]||[]).push(o)}
+ D.jobs.forEach(function(j){j.entries.forEach(function(e){add(e.date,{t:'log',j:j,e:e,s:e.start||''})})});(D.rota||[]).forEach(function(p){add(p.date,{t:'plan',p:p,j:jobBySheet(p.sheet),s:p.start})});(D.rotaOff||[]).forEach(function(p){add(p.date,{t:'off',p:p,j:jobBySheet(p.sheet),s:p.start})});
+ function shift(k){var d=dt(CW);d.setDate(d.getDate()+7*k);CW=ds(d);var t=wkTo(CW);RD=TODAY>=CW&&TODAY<=t?TODAY:CW;render()}
+ var tb=h('button',{type:'button',class:'xnb-t'},'Today');tb.onclick=function(){RD=TODAY;CW=wkFrom(TODAY,WS);render()};
+ R.append(xNav({title:'Rota',right:[tb,xMenuBtn(function(){return[[{t:'Plan a Shift',ic:'plus',fn:function(){planForm(null,RD)}},{t:'Import Rota',ic:'dl',kids:[liveJobs().map(function(j){return{t:j.name,fn:function(){rotaImport(j.sheet)}}})]}],[{t:'Subscribe in Calendar',ic:'cal',d:'See your shifts in the iPhone Calendar',fn:function(){calSubscribe()}}]]})]}));
+ var days=[];for(var i=0;i<7;i++){var d=dt(CW);d.setDate(d.getDate()+i);days.push(ds(d))}
+ var wh=0,we=0;days.forEach(function(k){(byDay[k]||[]).forEach(function(o){if(o.t=='log'){wh+=+o.e.hours||0;we+=+o.e.earn||0}else if(o.t=='plan'){var hh=planHrs(o.p);wh+=hh;we+=hh*(o.j?+o.j.rate||0:0)}})});
+ var isThis=TODAY>=CW&&TODAY<=days[6],lbl=isThis?'This week':dt(CW).getTime()-dt(wkFrom(TODAY,WS)).getTime()==6048e5?'Next week':dt(wkFrom(TODAY,WS)).getTime()-dt(CW).getTime()==6048e5?'Last week':xd(CW,{day:'numeric',month:'short'})+' – '+xd(days[6],{day:'numeric',month:'short'});
+ var pv=h('button',{type:'button',class:'gzwa','aria-label':'Previous week'},xs('back')),nx=h('button',{type:'button',class:'gzwa','aria-label':'Next week'},xs('chev'));pv.onclick=function(){shift(-1)};nx.onclick=function(){shift(1)};
+ var strip=h('div',{class:'gzwk'},days.map(function(k){var its=byDay[k]||[],dd=dt(k),b=h('button',{type:'button',class:'gzd'+(k==RD?' on':'')+(k==TODAY?' td':''),'aria-label':fd(k,1)+(its.length?', '+its.length+(its.length==1?' shift':' shifts'):''),'aria-pressed':String(k==RD)},
+   h('small',null,dd.toLocaleDateString('en-GB',{weekday:'narrow'})),h('b',null,String(dd.getDate())),h('span',{class:'gzdots'},its.slice(0,3).map(function(o){return h('i',{class:o.t,style:'--c:'+(o.j?jobCol(o.j.sheet):'#8e8e93')})})));b.onclick=function(){RD=k;render()};return b}));
+ var sx=null;strip.addEventListener('touchstart',function(e){sx=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});strip.addEventListener('touchend',function(e){if(!sx)return;var dx=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)shift(dx<0?1:-1)});
+ R.append(h('section',{class:'xsec'},h('div',{class:'gzwkc'},h('div',{class:'gzwkh'},pv,h('div',{class:'gzwkt'},h('b',null,lbl),h('span',{class:'xpv xpv-pay'},xh(wh)+' · '+money(we))),nx),strip)));
+ var its=(byDay[RD]||[]).slice().sort(function(a,b){return a.s<b.s?-1:1});
+ R.append(gzTitle(RD==TODAY?'Today':xd(RD,{weekday:'long',day:'numeric',month:'long'})));
+ if(!its.length)R.append(h('section',{class:'xsec'},ck(h('div',{class:'gzfree'},h('b',null,'Day off'),h('span',null,'Nothing planned. Tap to plan a shift.')),function(){planForm(null,RD)})));
+ its.forEach(function(o){var col=o.j?jobCol(o.j.sheet):'#8e8e93',nm=o.j?o.j.name:(o.p&&o.p.job)||'Shift',card;
+  if(o.t=='log'){var pb=pbFor(o.j,o.e.hours),en=xEnGet(o.j.sheet,o.e);card=h('div',{class:'gzsh',style:'--hc:'+col},h('i',{class:'gzbar'}),h('div',{class:'xrb'},h('div',{class:'gzsh-t'},o.e.start+' – '+o.e.end),h('div',{class:'gzsh-s'},nm+' · '+xh(o.e.hours)+(pb?' · '+pb+' min paid break':'')),h('span',{class:'gztag ok'},'Logged'+(en?' · '+en:''))),h('b',{class:'xpv xpv-pay'},money(o.e.earn)));
+   ck(card,function(){entryForm(o.j,o.e)})}
+  else{var p=o.p,ph=planHrs(p),off=o.t=='off';card=h('div',{class:'gzsh'+(off?' off':''),style:'--hc:'+col},h('i',{class:'gzbar'}),h('div',{class:'xrb'},h('div',{class:'gzsh-t'},p.start+' – '+p.end),h('div',{class:'gzsh-s'},nm+' · '+xh(ph)+(p.note?' · '+p.note:'')),h('span',{class:'gztag'+(off?' no':'')},off?'Not worked':'Planned')),
+    off?xPill('Undo',function(){api('markRota',p.row,p.id,false)},'xg2'):p.date<=TODAY?xPill('Log it',function(){logPlan(p)}):h('b',{class:'xpv xpv-pay'},money(ph*(o.j?+o.j.rate||0:0))));
+   ck(card,function(){openMenu(card,[[{t:'Log as Worked',ic:'check',fn:function(){logPlan(p)}},{t:'Edit',ic:'pen',fn:function(){planForm(p)}}],[{t:'Delete',ic:'bin',red:1,fn:function(){if(confirm('Delete this shift from the rota?'))api('delRota',p.row,p.id)}}]])})}
+  R.append(h('section',{class:'xsec gzsec'},card))});
+ R.append(gzTitle('Hours this week'),xSec(null,liveJobs().map(function(j){var a=wkFrom(RD,jws(j)),z=wkTo(a),lg=sum(j.entries.filter(function(e){return e.date>=a&&e.date<=z}),'hours'),pl=(D.rota||[]).filter(function(p){return p.sheet==j.sheet&&p.date>=a&&p.date<=z&&!j.entries.some(function(e){return e.date==p.date})}).reduce(function(s,p){return s+planHrs(p)},0);
+   return xRow({ic:xTile(j),t:j.name,s:xh(lg)+' done'+(pl?' · '+xh(pl)+' planned':''),bar:j.target?(lg+pl)/j.target*100:null,barc:jobCol(j.sheet),v:j.target?xh(lg+pl)+' / '+xh(j.target):xh(lg+pl)})}),'Each job counts its own week, like Co-op from Sunday.'));
+ m.append(R);fab('Plan a shift',function(){planForm(null,RD)})}
+function openCal(day){RD=day||TODAY;CW=wkFrom(RD,WS);if(V=='rota')render();else go('rota')}
+
+/* ===================== Playful layer =====================
+   Emoji icons in pastel bubbles, bouncy taps, bars that fill, numbers that count up, a flickering streak.
+   Every animation uses only transform and opacity, and all of it stops when Reduce Motion is on. */
+var XEMO={clock:'⏰',pound:'💸',cal:'🗓️',doc:'📄',pie:'📊',brief:'💼',piggy:'🐷',repeat:'🔁',moon:'🌙',paint:'🎨',lock:'🔒',folder:'📁',table:'📗',backup:'☁️',spark:'✨',person:'🙂',
+ cart:'🛒',fork:'🍔',car:'🚗',fuel:'⛽',home:'🏠',bolt:'⚡',card:'💳',people:'👯',gift:'🎁',tag:'🏷️',down:'💵',fx:'💱',note:'📝',hour:'⏳',bars:'📈',play:'▶️',timer:'⏱️',check:'✅',bin:'🗑️',search:'🔎',gear:'⚙️',globe:'🪙',sun:'🌅',week:'📆'};
+/* category names get a more exact emoji where we can tell */
+function xCatE(c){c=String(c||'').toLowerCase();return /grocer|tesco|aldi|lidl|food shop/.test(c)?'🛒':/eat|restaur|takeaway|lunch/.test(c)?'🍔':/coffee|cafe/.test(c)?'☕':/petrol|fuel|diesel/.test(c)?'⛽':/mile/.test(c)?'🛣️':/park/.test(c)?'🅿️':/tyre|car/.test(c)?'🚗':/train|bus|travel|uber/.test(c)?'🚆':/rent|home|house/.test(c)?'🏠':/bill|electric|gas|water/.test(c)?'💡':/phone|internet|mobile/.test(c)?'📱':/credit|card|loan/.test(c)?'💳':/split|friend/.test(c)?'👯':/gift|present/.test(c)?'🎁':/gym|fit/.test(c)?'🏋️':/cloth|fashion/.test(c)?'👟':/health|pharm|doctor/.test(c)?'💊':/sub|netflix|spotify|stream/.test(c)?'🎧':/uni|study|book|course/.test(c)?'📚':'🏷️'}
+var XICE=null;
+(function(){var I=xIc;xIc=function(ic){if(!ic||ic.nodeType||ic.txt)return I(ic);var e=ic.e||XEMO[ic.g];if(!e)return I(ic);
+ var s=h('span',{class:'xic xemo','aria-hidden':'true',style:'--ic:'+ic.c},h('span',{class:'xem'},e));return s}})();
+/* category rows and tiles use the exact category emoji */
+(function(){var CG=xCatG;xCatG=function(c){XICE=xCatE(c);return CG(c)}})();
+(function(){var I=xIc;xIc=function(ic){if(ic&&!ic.nodeType&&XICE&&/^(cart|fork|fuel|car|home|bolt|card|people|gift|tag)$/.test(ic.g)){ic=Object.assign({},ic,{e:XICE});XICE=null}return I(ic)}})();
+/* badges and energy get faces and trophies */
+var XBE={first:'🐣',s10:'🔁',s50:'💪',s100:'💯',h100:'⏰',h500:'🕰️',e1k:'💸',e5k:'🤑',e10k:'👑',owl:'🦉',bird:'🐦',streak10:'🔥',ns3:'🌱',ns7:'🌳',goal:'🫙',slips:'🗂️'};
+XEN.forEach(function(x){x.push({Fresh:'😎',Fine:'🙂',Tired:'🥱',Drained:'😵‍💫'}[x[0]])});
+(function(){var B=xBatt;xBatt=function(lv,c){var e=XEN.filter(function(x){return x[2]==lv})[0];return e?h('span',{class:'xenm'},e[3]):B(lv,c)}})();
+
+/* the streak and goal pictures */
+(function(){var H=home;home=function(){H();var m=$('#m');var ch=m.querySelectorAll('.xchips .xchip');var em=['🔥','🌱','🏆'];ch.forEach(function(c,i){var ic=c.querySelector('.xchi');if(ic){ic.textContent=em[i]||'';ic.classList.add('xchie')}if(i==0)c.classList.add('xflame')});
+ var w=m.querySelector('.xwrap');if(w&&!w.querySelector('.xwre'))w.append(h('span',{class:'xwre','aria-hidden':'true'},'🎬'))}})();
+(function(){var B=badgesPage;badgesPage=function(){B();var got=xg('wp_badges',{});document.querySelectorAll('#m .xbgi').forEach(function(el,i){var b=XBADGES[i];if(!b)return;var c=el.querySelector('.xbgc');c.innerHTML='';c.textContent=got[b[0]]?XBE[b[0]]||'🏅':'🔒';c.style.background=got[b[0]]?'color-mix(in srgb,'+b[4]+' 18%,var(--xcard))':'var(--xfill)'})}})();
+
+/* count numbers up, fill bars, pop things in: once per page draw */
+function xPlay(root){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!root)return;
+ root.querySelectorAll('.gzh-n,.xpay .xbig,.gzwkt span').forEach(function(el){if(el.dataset.p)return;el.dataset.p=1;var t=el.textContent,m=t.match(/(-?)£([\d,]+\.\d{2})/);if(!m)return;var v=parseFloat(m[2].replace(/,/g,'')),t0=performance.now();
+  (function f(n){var k=Math.min(1,(n-t0)/650),e=1-Math.pow(1-k,3),cur=v*e;el.textContent=t.replace(m[0],(m[1]||'')+'£'+cur.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}));if(k<1)requestAnimationFrame(f);else el.textContent=t})(t0)})}
+/* animations only run when you arrive on a page, not every time data refreshes */
+var XLV=null;(function(){var A=xAfter;xAfter=function(){A();var m=$('#m');if(V!==XLV){XLV=V;m.classList.add('xin');clearTimeout(xAfter.t);xAfter.t=setTimeout(function(){m.classList.remove('xin')},1400);xPlay(m)}else m.querySelectorAll('.gzh-n,.xpay .xbig').forEach(function(e){e.dataset.p=1})}})();
+
+/* tab bar: the tapped icon does a little bounce */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#xtab button');if(!b)return;b.classList.remove('xbn');void b.offsetWidth;b.classList.add('xbn')},true);
+/* rows and cards: a quick wiggle of the emoji when you tap */
+document.addEventListener('pointerdown',function(e){var r=e.target.closest&&e.target.closest('.xr,.gzcat,.gzgoal');if(!r)return;var em=r.querySelector('.xem,.gzci,.xjar');if(!em)return;em.classList.remove('xwig');void em.offsetWidth;em.classList.add('xwig')},{passive:true});
+
+/* category tiles: emoji instead of drawn icons */
+(function(){var E=expPage;expPage=function(){E();document.querySelectorAll('#m .gzcat').forEach(function(t){var n=t.querySelector('.gzcn'),ci=t.querySelector('.gzci');if(n&&ci){ci.innerHTML='';ci.textContent=xCatE(n.textContent)}})}})();
+
+try{if(window.D&&D.jobs)render()}catch(e){}
 
 </script>
 </body></html>
