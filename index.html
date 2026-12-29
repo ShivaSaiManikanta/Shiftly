@@ -2091,6 +2091,65 @@ html.gz #aiw .aitt::after,html.gz #aiw .aitt::before{content:none!important}
  body.xui.aifull #m.pgf,body.xui.aifull #m.pgb{animation:none!important}
 }
 
+/* ---------- round 8 ---------- */
+/* Home: back to a normal bar holding search, calendar and your photo */
+.gzhome>.xnb{position:sticky;opacity:1;pointer-events:auto;padding-bottom:4px}
+.gzhome>.xlh{padding-top:0}
+.X .gzav.gzav2{width:38px;height:38px;font-size:15px;margin-left:6px;box-shadow:0 0 0 2px var(--xcard)}
+/* ✨ Ask Shiftly under the + */
+#gzfab{display:flex;flex-direction:column;align-items:center;gap:12px}
+#gzfab .gzai{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#af52de,#007aff);color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(88,86,214,.35);order:2}
+#gzfab .gzai:active{transform:scale(.92)}
+@media (prefers-reduced-motion:no-preference){#gzfab .gzai span{display:inline-block;animation:gzorb 3s ease-in-out infinite}}
+/* Ask Shiftly opening: a sheet that rises from the bottom */
+html.gz #aiw{animation:none!important}
+@media (prefers-reduced-motion:no-preference){
+ html.gz #aiw.gzin{animation:gzaiup .6s cubic-bezier(.2,1,.25,1) both!important}
+ @keyframes gzaiup{from{transform:translateY(100%);border-radius:28px 28px 0 0}to{transform:none;border-radius:0}}
+ html.gz #aiw:not(.gzin) .aiorb,html.gz #aiw:not(.gzin) .aie>b,html.gz #aiw:not(.gzin) .aie>p,html.gz #aiw:not(.gzin) .aichip,html.gz #aiw:not(.gzin) .aiin{animation:none!important}
+ html.gz #aiw.gzin .aiorb{animation:gzpopin .8s cubic-bezier(.2,1.6,.4,1) .35s both,gzorb 4s ease-in-out 1.2s infinite!important}
+ html.gz #aiw.gzin .aie>b,html.gz #aiw.gzin .aie>p{animation:gzwin .5s cubic-bezier(.2,1,.3,1.1) .45s both!important}
+ html.gz #aiw.gzin .aichip:nth-child(1){animation:gzwin .5s cubic-bezier(.2,1,.3,1.1) .5s both!important}html.gz #aiw.gzin .aichip:nth-child(2){animation:gzwin .5s cubic-bezier(.2,1,.3,1.1) .56s both!important}
+ html.gz #aiw.gzin .aichip:nth-child(3){animation:gzwin .5s cubic-bezier(.2,1,.3,1.1) .62s both!important}html.gz #aiw.gzin .aichip:nth-child(4){animation:gzwin .5s cubic-bezier(.2,1,.3,1.1) .68s both!important}html.gz #aiw.gzin .aichip:nth-child(5){animation:gzwin .5s cubic-bezier(.2,1,.3,1.1) .74s both!important}
+ html.gz #aiw.gzin .aiin{animation:gzwin .5s cubic-bezier(.2,1,.3,1.1) .5s both!important}
+}
+/* Wrapped: close button on top of the card, rain of sparkles, a spinning burst */
+.gzw .xwrx{z-index:6}.gzw .xwrb{position:relative;z-index:5}
+.gzw-rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.gzw-rain span{position:absolute;top:-30px;opacity:.9}
+.gzw-burst{position:absolute;width:520px;height:520px;left:50%;top:38%;margin:-260px 0 0 -260px;border-radius:50%;opacity:.1;background:repeating-conic-gradient(currentColor 0 10deg,transparent 10deg 24deg);pointer-events:none}
+.gzw-st span:nth-child(4){font-size:44px;right:auto;left:10%;top:22%}
+@media (prefers-reduced-motion:no-preference){
+ .gzw-rain span{animation:gzrain linear infinite}@keyframes gzrain{to{transform:translateY(110vh) rotate(360deg)}}
+ .gzw-burst{animation:gzspin 18s linear infinite}@keyframes gzspin{to{transform:rotate(360deg)}}
+ .gzw .gzwt{animation:gzpopin .8s cubic-bezier(.2,1.6,.4,1) both,gzpulse 2.4s ease-in-out .8s infinite}
+ @keyframes gzpulse{50%{transform:scale(1.06);box-shadow:0 0 0 14px rgba(255,255,255,.15),0 14px 40px rgba(0,0,0,.3)}}
+ .gzw .wrr .gzwt2,.gzw .wre{animation:gzpopin .7s cubic-bezier(.2,1.6,.4,1) both}
+}
+@media (prefers-reduced-motion:reduce){.gzw-rain{display:none}}
+/* View: Icons turns lists into tiles */
+.X.gzicons .xsec .xl:not(:has(.xtg)):not(.xpay):not(.gzpa){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:none;overflow:visible;border-radius:0}
+.X.gzicons .xsec .xl:not(:has(.xtg)):not(.xpay)>.xr{flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:22px;background:var(--xcard);overflow:hidden;min-height:0}
+.X.gzicons .xsec .xl:not(:has(.xtg))>.xr .xrm{flex-direction:column;align-items:flex-start;gap:4px;padding:0;min-height:0;width:100%;box-shadow:none!important}
+.X.gzicons .xsec .xl:not(:has(.xtg))>.xr .xrb{width:100%}
+.X.gzicons .xsec .xl:not(:has(.xtg))>.xr .xrt{white-space:normal;font-weight:700;line-height:20px}
+.X.gzicons .xsec .xl:not(:has(.xtg))>.xr .xrs{white-space:normal}
+.X.gzicons .xsec .xl:not(:has(.xtg))>.xr .xrv{align-items:flex-start;text-align:left;max-width:100%}
+.X.gzicons .xsec .xl:not(:has(.xtg))>.xr .xrv1{color:var(--xtx);font-family:var(--xround);font-weight:800}
+.X.gzicons .xsec .xl:not(:has(.xtg))>.xr .xch{display:none}
+.X.gzicons .xsec .xl:not(:has(.xtg))>.xr.xctr{grid-column:1/-1;align-items:center}
+.X.gzicons .xsec .xl:not(:has(.xtg))>.xr .xpb{max-width:none;width:100%}
+
+/* ---------- round 9: greeting level with the buttons ---------- */
+.gzhome>.xnb.gzbar{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 10px 8px 16px}
+.gzhome>.xnb.gzbar .xnl{flex:1;min-width:0}.gzhome>.xnb.gzbar .xnt{display:none}
+.gzgr{min-width:0}.gzgr small{display:block;font-size:13px;line-height:17px;font-weight:600;color:var(--x2)}
+.gzgr b{display:block;font-family:var(--xround);font-size:26px;line-height:31px;font-weight:900;letter-spacing:.1px;color:var(--xtx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gzhome>.xnb.gzbar .xnr{flex:none;gap:4px}
+.gzhome .gzsegw{padding-top:6px}
+@media (prefers-reduced-motion:no-preference){.gzgr b{animation:gzwin .5s cubic-bezier(.2,1,.3,1.1) both}}
+.gzhome>.xnb.gzbar{width:100%!important;max-width:none!important;left:auto;right:auto;box-sizing:border-box}
+
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="skl" role="status" aria-label="Loading your workbook"><i class="s1"></i><i class="s2"></i><i class="s3"></i><div class="sg"><i></i><i></i><i class="w"></i><i></i><i></i></div></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path d="M12.6 2.5a1 1 0 0 0-1.2 0L2.9 9.1A2.3 2.3 0 0 0 2 10.9V20a2 2 0 0 0 2 2h5v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7h5a2 2 0 0 0 2-2v-9.1a2.3 2.3 0 0 0-.9-1.8z"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M10 2.5h4A2.5 2.5 0 0 1 16.5 5v1.5H20a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 19V9A2.5 2.5 0 0 1 4 6.5h3.5V5A2.5 2.5 0 0 1 10 2.5zm-.5 4h5V5a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.5z"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M5 2.5h12.5a1.5 1.5 0 0 1 1.5 1.5v2.5h1A1.5 1.5 0 0 1 21.5 8v3h-3.5a3 3 0 0 0 0 6h3.5v3a1.5 1.5 0 0 1-1.5 1.5H5A2.5 2.5 0 0 1 2.5 19V5A2.5 2.5 0 0 1 5 2.5zm0 2a1 1 0 0 0 0 2h12v-2zM18 12.5h3.5v3H18a1.5 1.5 0 0 1 0-3z"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zm-3 5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/><path class="stk" d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M7 2.5h10A3 3 0 0 1 20 5.5v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zM8 7.2h8v1.6H8zm0 4h8v1.6H8zm0 4h5v1.6H8z"/></svg></button></div><div id="tt"></div>
@@ -5110,7 +5169,7 @@ home=function(){var m=$('#m'),L=liveJobs(),R=h('div',{class:'X gzhome'}),mo=TODA
  else R.append(xSec(null,[xRow({ic:{g:'cal',c:'#ff3b30'},t:'Nothing planned',s:'Import your rota or plan a shift',fn:function(){openCal()}})]));
  if(P.length)R.append(xPayAll(P));
  var G=xGoals();R.append(gzTitle('Goals'),h('section',{class:'xsec'},h('div',{class:'gzgs'},G.map(function(g){var s=xGoalSum(g),p=Math.min(100,s/g.target*100);return ck(h('div',{class:'gzgoal',style:'--hc:'+g.c},xJar(p,g.c),h('b',null,g.name),h('span',{class:'xpv xpv-save'},money(s)+' / '+money(g.target)),h('i',{class:'gzpb'},h('i',{style:'width:'+p+'%'}))),function(){go('goals')})}).concat([ck(h('div',{class:'gzgoal gzadd'},h('span',{class:'gzplus'},'+'),h('b',null,G.length?'New goal':'Start a goal jar'),h('span',null,'Save for something')),function(){xGoalForm()})]))));
- var wm=xWrapMonth();R.append(h('section',{class:'xsec'},ck(h('div',{class:'xwrap',role:'button',tabindex:'0'},h('span',{class:'xwrap-k'},'Shiftly Wrapped'),h('b',null,xMon(wm)+(wm==mo?' so far':'')),h('span',null,'Your month, Spotify style →'),h('span',{class:'xwre','aria-hidden':'true'},'🎧')),function(){xWrapped(wm)})));
+ var wm=xWrapMonth();R.append(h('section',{class:'xsec'},ck(h('div',{class:'xwrap',role:'button',tabindex:'0'},h('span',{class:'xwrap-k'},'Shiftly Wrapped'),h('b',null,xMon(wm)+(wm==mo?' so far':'')),h('span',null,'Your month in a few taps →'),h('span',{class:'xwre','aria-hidden':'true'},'🎧')),function(){xWrapped(wm)})));
  m.append(R);fab('Add',function(){return quickAdd().concat([[{t:'Calendar',ic:'cal',fn:function(){openCal()}},{t:'Search',ic:'list',fn:function(){openSearch()}}],[{t:'Ask Shiftly',ic:'list',d:'Questions about your shifts and money',fn:function(){go('ai')}}]])},1)};
 /* Home's + floats above the tab bar (TC) */
 (function(){var A=xAfter;xAfter=function(){A();var f=document.getElementById('gzfab');if(V!='home'){if(f)f.remove();return}var pl=document.querySelector('#m .xnb .xplus');if(!pl)return;
@@ -5214,6 +5273,54 @@ makeReport=function(q){busy('Making your summary');loadJsPDF().then(function(){v
    B.append(h('div',{class:'gzrep',style:'--hc:#34c759'},h('span',{class:'gzrep-e'},'✅'),h('b',null,repTitle(q)),h('span',null,q.kind=='exp'?T.ex.length+(T.ex.length==1?' expense · ':' expenses · ')+money(T.spent)+' spent':T.c+(T.c==1?' shift · ':' shifts · ')+money(T.p)+' earned'+(q.job?'':' · '+money(T.spent)+' spent'))),
     h('button',{type:'button',class:'gzbig',onclick:function(){saveFile(blob,name+'.pdf')}},'📤  Save or share PDF'),h('button',{type:'button',class:'gzbig gz2',onclick:function(){var url=URL.createObjectURL(blob);window.open(url,'_blank');setTimeout(function(){URL.revokeObjectURL(url)},120000)}},'👀  Open PDF'))});xCelebrate()})
  .catch(function(e){busyOff();toast((e&&e.message)||'Could not make the summary',1)})};
+
+/* ---------- round 8 ---------- */
+/* View: List or Icons on every page with a ⋯ menu, remembered per page */
+var XVW=xg('wp_xview',{});function xVKey(){return V.indexOf('job:')==0?'job':V}
+(function(){var MB=xMenuBtn;xMenuBtn=function(fn){return MB(function(){var s=fn()||[],k=xVKey(),cur=XVW[k]=='icons'?'icons':'list';if(V=='ai')return s;
+ var view=subm('View','grid',cur=='icons'?'Icons':'List',[[{t:'List',on:cur=='list',fn:function(){XVW[k]='list';xp('wp_xview',XVW);render()}},{t:'Icons',on:cur=='icons',fn:function(){XVW[k]='icons';xp('wp_xview',XVW);render()}}]]);
+ var out=s.slice(),last=out[out.length-1];if(last&&last[0]&&last[0].t=='Ask Shiftly')out.splice(out.length-1,0,[view]);else out.push([view]);return out})}})();
+(function(){var A=xAfter;xAfter=function(){A();var X=document.querySelector('#m .X');if(X)X.classList.toggle('gzicons',XVW[xVKey()]=='icons'&&V!='home'&&V!='prof')}})();
+
+/* Home: search, calendar and your photo at the top right; + with only the three adds; ✨ Ask Shiftly under it */
+(function(){var H=home;home=function(){H();var X=document.querySelector('#m .X');if(!X)return;var av=X.querySelector('.gztc .gzav'),nr=X.querySelector('.xnb .xnr');
+ if(av&&nr){av.classList.add('gzav2');nr.append(xIB('search','Search',function(){openSearch()}),xIB('cal','Calendar',function(){openCal()}),av)}}})();
+FABA=null;
+(function(){var F0=fab;fab=function(l,a,m){if(V=='home'&&l=='Add')return F0(l,function(){return[quickAdd()[0].filter(function(x){return/^Add (Shift|Expense|Saving)$/.test(x.t)})]},1);return F0(l,a,m)}})();
+(function(){var A=xAfter;xAfter=function(){A();var f=document.getElementById('gzfab');if(V=='home'&&f&&!f.querySelector('.gzai')){var b=h('button',{type:'button',class:'gzai','aria-label':'Ask Shiftly'},h('span',null,'✨'));b.onclick=function(){go('ai')};f.append(b)}}})();
+
+/* Ask Shiftly rises up each time you open it (not again while it loads) */
+(function(){var A=xAfter,last=null,t0=0,seen=null;xAfter=function(){A();var w=document.getElementById('aiw');if(V=='ai'&&w){if(last!='ai')t0=performance.now();var el=performance.now()-t0;
+ if(w!==seen&&el<1600){seen=w;w.classList.add('gzin');if(el>30)w.style.animationDelay=(-Math.round(el))+'ms'}}last=V}})();
+
+/* Wrapped: more stickers and motion on every card, numbers count up, and the close button sits on top */
+(function(){var W=xWrapped;xWrapped=function(ym){W(ym);var o=document.querySelector('.gzw');if(!o)return;
+ var EX=['✨','⭐','💫','🎉','💥','🌟'];
+ var mo=new MutationObserver(function(){var c=o.querySelector('.gzw-c');if(!c||c.dataset.x)return;c.dataset.x=1;var s=o.querySelector('.gzw-s');
+  var rain=h('div',{class:'gzw-rain','aria-hidden':'true'});for(var i=0;i<14;i++)rain.append(h('span',{style:'left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*3).toFixed(2)+'s;animation-duration:'+(3+Math.random()*3).toFixed(2)+'s;font-size:'+(14+Math.random()*16|0)+'px'},EX[i%EX.length]));s.prepend(rain);
+  s.prepend(h('div',{class:'gzw-burst','aria-hidden':'true'}));
+  var st=o.querySelector('.gzw-st');if(st&&st.children.length<4){var base=[].map.call(st.children,function(x){return x.textContent});for(var k=st.children.length;k<4;k++)st.append(h('span',{style:'--n:'+k},base[k%Math.max(1,base.length)]||EX[k]))}
+  var n=c.querySelector('.wn');if(n&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var t=n.textContent,mm=t.match(/(-?)£([\d,]+\.\d{2})|^(\d+)(.*)$/);if(mm){var isM=!!mm[2],v=isM?parseFloat(mm[2].replace(/,/g,'')):+mm[3],t0=performance.now();(function f(q){var p=Math.min(1,(q-t0)/900),e=1-Math.pow(1-p,3),cur=v*e;n.textContent=isM?(mm[1]||'')+'£'+cur.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(cur)+mm[4];if(p<1)requestAnimationFrame(f);else n.textContent=t})(t0)}}
+ });mo.observe(o,{childList:true,subtree:true});
+ var cl=o.querySelector('.xwrx');if(cl){cl.onclick=null;cl.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();o.classList.add('out');setTimeout(function(){o.remove()},250)},true)}}})();
+
+/* ---------- round 9: smart greeting in the top bar (GD) ---------- */
+function xHourTxt(t){var a=String(t||'').split(':'),hh=+a[0],mm=+a[1]||0,ap=hh>=12?'pm':'am',h12=hh%12||12;return h12+(mm?':'+p2(mm):'')+ap}
+function xSmartGreet(){var L=liveJobs(),now=hhmm(new Date());
+ if(CLK){var cj=jobBySheet(CLK.sheet);return CLK.ps?'On a break ☕':'On the clock ⏱️'}
+ var P=L.map(payInfo).filter(Boolean).sort(function(a,b){return a.days-b.days});
+ if(P[0]&&P[0].days==0)return'Payday today 💸';
+ var pl=L.map(function(j){var p=planToday(j);return p?{j:j,p:p}:null}).filter(Boolean).sort(function(a,b){return a.p.start<b.p.start?-1:1}),todayDone=L.some(function(j){return j.entries.some(function(e){return e.date==TODAY})});
+ var next=pl.filter(function(x){return x.p.start>now})[0];if(next)return'Shift at '+xHourTxt(next.p.start)+' 💼';
+ if(pl.length&&!todayDone)return'Log today\u2019s shift 📝';
+ if(todayDone)return'Shift done ✅';
+ if(P[0]&&P[0].days==1)return'Payday tomorrow 💰';
+ if(P[0]&&P[0].days<=3)return P[0].days+' days to payday 💰';
+ var H=new Date().getHours();return H>=22||H<5?'Night, Mani 😴':'Day off, Mani 🛋️'}
+(function(){var H=home;home=function(){H();var X=document.querySelector('#m .X');if(!X)return;var lh=X.querySelector(':scope>.xlh'),bar=X.querySelector(':scope>.xnb');if(!bar)return;if(lh)lh.remove();
+ var g=h('div',{class:'gzgr'},h('small',null,dt(TODAY).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})),h('b',{id:'gzgr'},xSmartGreet()));
+ var l=bar.querySelector('.xnl');l.innerHTML='';l.append(g);bar.classList.add('gzbar')}})();
+setInterval(function(){var e=document.getElementById('gzgr');if(e){var t=xSmartGreet();if(e.textContent!=t)e.textContent=t}},60000);
 
 try{if(window.D&&D.jobs)render()}catch(e){}
 
