@@ -2185,6 +2185,13 @@ html.gz .ldr p{font-size:15px;color:var(--x2);margin:0}
 .gzsr .gv{color:var(--x2)}.gzsr .empty{text-align:center;color:var(--x2);padding:24px 0}
 .gzsr .sai .gi{background:linear-gradient(135deg,#af52de,#007aff)!important}
 .gzsr .sx{flex:none;white-space:nowrap}.gzsr .sqw{min-width:0}.gzsr .sbar{padding-right:2px!important}
+.gzicg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gzic{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px 10px 14px;border-radius:24px;background:var(--xcard)}
+.gzic img{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.14);margin-bottom:8px}
+.gzic b{font-size:15px;font-weight:700}.gzic span{font-size:12px;color:var(--x2)}
+.gzic.on{box-shadow:inset 0 0 0 2.5px var(--xac)}.gzic .gzic-ck{color:var(--xac);font-weight:700}
+.gzic.ck:active{transform:scale(.96)}
+@media (prefers-reduced-motion:no-preference){.gzic.on img{animation:gzpopin .5s cubic-bezier(.2,1.6,.4,1) both}}
 
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
@@ -5371,6 +5378,16 @@ setInterval(function(){var e=document.getElementById('gzgr');if(e){var t=xSmartG
   hn.append(h('div',{class:'gzsr-e','aria-hidden':'true'},'🔎'),h('b',null,'Find anything'),h('p',null,'Shifts, rota, expenses, salaries, payslips (even the text inside the PDFs), savings and notes.'),
    h('div',{class:'gzsr-c'},[['🛒','Tesco'],['📅','November'],['💼','Co-op'],['💷','600'],['⛽','Petrol'],['📝','Rota']].map(function(x){var b=h('button',{type:'button',class:'gzsr-ch'},x[0]+' '+x[1]);b.onclick=function(){q.value=x[1];q.dispatchEvent(new Event('input'));q.focus()};return b})))}
  hint();new MutationObserver(hint).observe(o.querySelector('.sres'),{childList:true})}})();
+
+/* ---------- round 11: real app icons ---------- */
+XICONS=[['i2','Sparkle S','#5856d6'],['i3','Payday Loading','#34c759'],['i4','Shift Day','#ff3b30'],['i9','Card Stack','#007aff'],['i10','Payday Face','#ffcc00']];
+function xIconKey(){var k=xopt('icon','i2');return XICONS.some(function(x){return x[0]==k})?k:'i2'}
+xIconApply=function(){var k=xIconKey(),t=document.querySelector('link[rel=apple-touch-icon]'),f=document.querySelector('link[rel=icon]');if(t)t.setAttribute('href','icons/'+k+'-180.png');if(f)f.setAttribute('href','icons/'+k+'-32.png')};
+iconsPage=function(){var m=$('#m'),R=h('div',{class:'X'}),cur=xIconKey();R.append(xNav({title:'App Icon'}));
+ R.append(h('section',{class:'xsec'},h('div',{class:'gzicg'},XICONS.map(function(I){var on=I[0]==cur;return ck(h('div',{class:'gzic'+(on?' on':''),'aria-pressed':String(on),'aria-label':I[1]},h('img',{src:'icons/'+I[0]+'-180.png',alt:''}),h('b',null,I[1]),on?h('span',{class:'gzic-ck'},'✓ In use'):h('span',null,'Tap to use')),function(){xset('icon',I[0]);xIconApply();render();toast('Icon set to '+I[1])})}))));
+ R.append(xSec('To see it on your Home Screen',[xRow({ic:{g:'bin',c:'#ff3b30',e:'1️⃣'},t:'Remove Shiftly',s:'Press and hold its icon, then Remove App › Delete from Home Screen'}),xRow({ic:{g:'down',c:'#007aff',e:'2️⃣'},t:'Open it in Safari',s:'Your sign-in and settings stay'}),xRow({ic:{g:'home',c:'#34c759',e:'3️⃣'},t:'Add to Home Screen',s:'Share button › Add to Home Screen'})],'iPhone saves a web app\u2019s icon when you add it, so a new icon shows after you add Shiftly again. Your data isn\u2019t affected.'));
+ m.append(R)};
+xIconApply();
 
 try{if(window.D&&D.jobs)render()}catch(e){}
 
