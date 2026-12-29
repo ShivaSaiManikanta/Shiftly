@@ -1897,6 +1897,33 @@ html.gz .xchip{padding:0 12px 0 10px}
  .xtg:active::before{width:33px}.xtg:checked:active::before{transform:translateX(14px)}
 }
 
+/* ---------- round 5 ---------- */
+/* nothing at the bottom covers a sheet's buttons */
+body:has(.ov) #xtab,body:has(.mo) #xtab,body:has(.xwr) #xtab{display:none!important}
+body:has(.ov) #fixl{display:none!important}
+.ov:not(.xov) .md{padding-bottom:calc(env(safe-area-inset-bottom) + 24px)!important;max-height:calc(100% - env(safe-area-inset-top) - 10px);overflow-y:auto}
+/* bigger Today card on Home */
+.gztoday .xl{border-radius:26px}
+.gztoday .xr:first-child{min-height:80px}.gztoday .xr:first-child .xrm{min-height:80px}
+.gztoday .xr:first-child .xtile{width:52px;height:52px;border-radius:16px}
+.gztoday .xr:first-child .xrt{font-family:var(--xround);font-size:21px;line-height:26px;font-weight:800}
+.gztoday .xr:first-child .xrs{font-size:15px;line-height:20px}
+.gztoday .xr:first-child .xtg{transform:scale(1.12);transform-origin:right center}
+/* all-time card */
+.gzall{background:var(--xcard);border-radius:26px;padding:16px}
+.gzall-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.gzall-h b{font-family:var(--xround);font-size:20px;font-weight:800}.gzall-h span{font-size:13px;color:var(--x2)}
+.gzall-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gzall-c{display:flex;flex-direction:column;gap:1px;padding:12px;border-radius:18px;background:var(--xbg);min-width:0}
+html[data-theme=dark] .gzall-c{background:#1c1c1e}
+.gzall-e{font-size:22px;line-height:1;margin-bottom:6px}.gzall-c small{font-size:13px;color:var(--x2);font-weight:500}
+.gzall-c b{font-family:var(--xround);font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.gzall-c.ck:active{transform:scale(.96)}
+/* calendar subscribe sheet */
+.gzcal-e{font-size:56px;line-height:1;text-align:center;margin:10px 0 6px}.gzcal-t{font-family:var(--xround);font-size:22px;font-weight:800;text-align:center;margin:0 0 4px}
+.xov a.gzbig,.xov .gzbig{display:flex;align-items:center;justify-content:center;height:54px;border-radius:18px;background:var(--xac);color:#fff;font-size:17px;font-weight:700;text-decoration:none;margin-top:10px;width:100%}
+.xov .gzbig.gz2{background:var(--xcard);color:var(--xac)}
+.xov a.gzbig:active,.xov .gzbig:active{transform:scale(.98);opacity:.85}
+
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
 <main id="m"><div class="skl" role="status" aria-label="Loading your workbook"><i class="s1"></i><i class="s2"></i><i class="s3"></i><div class="sg"><i></i><i></i><i class="w"></i><i></i><i></i></div></div></main><div id="dk"><button data-v="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path d="M12.6 2.5a1 1 0 0 0-1.2 0L2.9 9.1A2.3 2.3 0 0 0 2 10.9V20a2 2 0 0 0 2 2h5v-7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v7h5a2 2 0 0 0 2-2v-9.1a2.3 2.3 0 0 0-.9-1.8z"/></svg></button><button data-v="jobs" aria-label="Jobs" title="Jobs"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M10 2.5h4A2.5 2.5 0 0 1 16.5 5v1.5H20a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 19V9A2.5 2.5 0 0 1 4 6.5h3.5V5A2.5 2.5 0 0 1 10 2.5zm-.5 4h5V5a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.5z"/></svg></button><button data-v="exp" aria-label="Expenses" title="Expenses"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M5 2.5h12.5a1.5 1.5 0 0 1 1.5 1.5v2.5h1A1.5 1.5 0 0 1 21.5 8v3h-3.5a3 3 0 0 0 0 6h3.5v3a1.5 1.5 0 0 1-1.5 1.5H5A2.5 2.5 0 0 1 2.5 19V5A2.5 2.5 0 0 1 5 2.5zm0 2a1 1 0 0 0 0 2h12v-2zM18 12.5h3.5v3H18a1.5 1.5 0 0 1 0-3z"/></svg></button><button data-v="sav" aria-label="Savings" title="Savings"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zm-3 5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/><path class="stk" d="M2 9v1c0 1.1.9 2 2 2h1"/></svg></button><button data-v="notes" aria-label="Notes" title="Notes"><svg viewBox="0 0 24 24" aria-hidden="true" class="to"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="tf"><path fill-rule="evenodd" d="M7 2.5h10A3 3 0 0 1 20 5.5v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-13a3 3 0 0 1 3-3zM8 7.2h8v1.6H8zm0 4h8v1.6H8zm0 4h5v1.6H8z"/></svg></button></div><div id="tt"></div>
@@ -4822,6 +4849,31 @@ document.addEventListener('pointerdown',function(e){var r=e.target.closest&&e.ta
 
 /* category tiles: emoji instead of drawn icons */
 (function(){var E=expPage;expPage=function(){E();document.querySelectorAll('#m .gzcat').forEach(function(t){var n=t.querySelector('.gzcn'),ci=t.querySelector('.gzci');if(n&&ci){ci.innerHTML='';ci.textContent=xCatE(n.textContent)}})}})();
+
+/* ---------- round 5 ---------- */
+/* Subscribe in Calendar: iPhone only opens a calendar link from your own tap, so the link is shown as a button in a sheet */
+function calSubscribe(){if(typeof APPS_SCRIPT_URL=='undefined')return toast('Not available here',1);var cached=xg('wp_calt','');
+ function sheet(t){var https=APPS_SCRIPT_URL+'?cal='+t,web=https.replace(/^https:/,'webcal:'),o=h('div',{class:'ov xov'}),md=h('div',{class:'md xsd'});
+  function close(){md.classList.add('xdn');o.classList.add('xfo');setTimeout(function(){o.remove()},250)}
+  var dn=h('button',{type:'button',class:'xsc'},'Done');dn.onclick=close;
+  var add=h('a',{class:'gzbig',href:web},'📅  Add to iPhone Calendar');add.addEventListener('click',function(){setTimeout(function(){toast('Tap Subscribe, then Add. Your shifts appear in a "Shiftly" calendar.')},300)});
+  var cp=h('button',{type:'button',class:'gzbig gz2'},'🔗  Copy Link');cp.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(https):Promise.reject()).then(function(){toast('Link copied')},function(){prompt('Copy this link:',https)})};
+  md.append(h('div',{class:'xsdh'},dn,h('h3',null,'Subscribe in Calendar'),h('span')),h('div',{class:'xsdb'},h('p',{class:'gzcal-e'},'🗓️'),h('p',{class:'gzcal-t'},'Your shifts in the iPhone Calendar'),h('p',{class:'xsf',style:'text-align:center;padding:0 10px 16px'},'Planned and logged shifts, with a reminder an hour before. It updates by itself.'),add,cp,
+   h('p',{class:'xsf',style:'padding-top:16px'},'If the button does nothing: copy the link, then open Settings › Apps › Calendar › Calendar Accounts › Add Account › Other › Add Subscribed Calendar, and paste it.')));
+  o.append(md);o.onclick=function(e){if(e.target==o)close()};document.body.append(o)}
+ if(cached){sheet(cached);return}toast('Getting your calendar link…');
+ google.script.run.withSuccessHandler(function(t){if(!t){toast('Could not get the link',1);return}xp('wp_calt',t);sheet(t)}).withFailureHandler(function(e){toast(e.message||'Could not get the link',1)}).calLink()}
+
+/* Home: Ask Shiftly in the top bar, a bigger Today card, a payday bar for every job with a pay date, and an all-time card */
+(function(){var H=home;home=function(){H();var m=$('#m'),X=m.querySelector('.X');if(!X)return;
+ var nr=X.querySelector('.xnb .xnr');if(nr&&!nr.querySelector('.xai'))nr.insertBefore(xIB('spark','Ask Shiftly',function(){go('ai')},'xai'),nr.firstChild);
+ var tg=X.querySelector('.xsec .xsh');if(tg&&/^Today$/.test(tg.textContent))tg.closest('.xsec').classList.add('gztoday');
+ var L=liveJobs(),P=L.map(payInfo).filter(Boolean).sort(function(a,b){return a.next<b.next?-1:1}),cards=X.querySelectorAll('.xpay');
+ if(P.length>1&&cards.length==1){var after=cards[0].closest('.xsec');P.slice(1).forEach(function(pi){var pc=xPayCard(pi);ck(pc.querySelector('.xpay'),function(){paydayForm(pi.j)});after.after(pc);after=pc})}
+ var A=xAllEntries(),es=A.map(function(x){return x.e}),earn=sum(es,'earn'),hrs=sum(es,'hours'),sv=sum(D.savings||[],'amount'),sp=sum(D.expenses,'amount'),since=es.map(function(e){return e.date}).sort()[0];
+ var all=h('section',{class:'xsec'},h('div',{class:'gzall'},h('div',{class:'gzall-h'},h('b',null,'All time'),since?h('span',null,'since '+xd(since,{month:'short',year:'numeric'})):null),
+  h('div',{class:'gzall-g'},[['💸','Earned',money(earn),'pay',function(){go('jobs')}],['⏰','Hours',xh(hrs)+' · '+es.length+' shifts','pay'],['🧾','Spent',money(sp),'spend',function(){F.p='all';go('exp')}],['🐷','Saved',money(sv),'save',function(){go('sav')}]].map(function(k){var c=h('div',{class:'gzall-c'},h('span',{class:'gzall-e'},k[0]),h('small',null,k[1]),h('b',{class:'xpv xpv-'+k[3]},k[2]));if(k[4])ck(c,k[4]);return c}))));
+ var g=[].slice.call(X.querySelectorAll('.gzt')).filter(function(t){return t.textContent=='Goals'})[0];if(g)X.insertBefore(all,g);else X.append(all)}})();
 
 try{if(window.D&&D.jobs)render()}catch(e){}
 
