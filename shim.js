@@ -13,16 +13,22 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
 
   /* ---------- Passcode screen (iOS style). Shown once to connect a new device, and on open only if Passcode Lock is on. ---------- */
   var css = document.createElement('style');
-  css.textContent = '.xlk{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:var(--xbg,#f2f2f7);color:var(--xtx,#000);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);transition:opacity .3s,transform .3s;-webkit-user-select:none;user-select:none}'
-    + 'html[data-theme=dark] .xlk{background:#000;color:#fff}.xlk.out{opacity:0;transform:scale(1.06)}'
-    + '.xlk svg.lki{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}'
-    + '.xlk h2{margin:0;font-size:20px;font-weight:600;letter-spacing:.38px}.xlk p{margin:6px 32px 0;max-width:300px;text-align:center;font-size:15px;line-height:20px;color:rgba(128,128,133,1)}.xlk p.er{color:#ff3b30}'
-    + '.xlk .ds{display:flex;gap:18px;height:14px;margin:26px 0 44px}.xlk .ds i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;transition:background .1s}.xlk .ds i.f{background:currentColor}'
-    + '.xlk .ds.sk{animation:xlks .45s}@keyframes xlks{20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(4px)}}'
-    + '.xlk .kp{display:grid;grid-template-columns:repeat(3,78px);gap:16px 26px}.xlk .kp button{width:78px;height:78px;border-radius:50%;border:0;padding:0;background:rgba(118,118,128,.14);color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .35s}'
-    + 'html[data-theme=dark] .xlk .kp button{background:rgba(118,118,128,.3)}.xlk .kp button:active{background:rgba(118,118,128,.42);transition:none}.xlk .kp b{font-size:36px;line-height:40px;font-weight:400}.xlk .kp small{font-size:10px;font-weight:600;letter-spacing:2px;height:12px}'
-    + '.xlk .kp button.t{background:none!important;font-size:17px}.xlk .kp button.z{visibility:hidden}.xlk .kp button.t:active{opacity:.4}.xlk .kp button.go{color:var(--ac,#007aff);font-weight:600}.xlk .kp button.go:disabled{opacity:.3}'
-    + '.xlk.chk .kp{opacity:.35;pointer-events:none}@media (max-height:680px){.xlk .kp{grid-template-columns:repeat(3,70px);gap:12px 22px}.xlk .kp button{width:70px;height:70px}.xlk .ds{margin:20px 0 30px}}';
+  css.textContent = '.xlk{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f4f4f8;color:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);transition:opacity .35s,transform .35s;-webkit-user-select:none;user-select:none;overflow:hidden}'
+    + 'html[data-theme=dark] .xlk{background:#000;color:#fff}.xlk.out{opacity:0;transform:scale(1.08)}'
+    + '.xlk .avw{position:relative;width:220px;display:flex;justify-content:center;padding:6px 0}.xlk .fl{position:absolute;font-size:28px;opacity:.9;pointer-events:none;animation:xlkf 5s ease-in-out infinite}.xlk .fl:nth-child(2){animation-delay:-1.5s}.xlk .fl:nth-child(3){animation-delay:-3s}.xlk .fl:nth-child(4){animation-delay:-2.2s}'
+    + '@keyframes xlkf{50%{transform:translateY(-14px) rotate(8deg)}}@media (prefers-reduced-motion:reduce){.xlk .fl{animation:none}}'
+    + '.xlk .av{width:86px;height:86px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#007aff,#5856d6);color:#fff;font-size:38px;font-weight:800;box-shadow:0 0 0 4px #fff,0 12px 30px rgba(0,122,255,.3);margin-bottom:16px;animation:xlkp .6s cubic-bezier(.2,1.6,.4,1) both}'
+    + 'html[data-theme=dark] .xlk .av{box-shadow:0 0 0 4px #1c1c1e,0 12px 30px rgba(0,122,255,.35)}.xlk .av img{width:100%;height:100%;object-fit:cover}'
+    + '@keyframes xlkp{from{transform:scale(.3);opacity:0}}'
+    + '.xlk h2{margin:0;font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-size:28px;font-weight:900;letter-spacing:.2px}.xlk p{margin:6px 32px 0;max-width:300px;text-align:center;font-size:15px;line-height:20px;color:#8e8e93}.xlk p.er{color:#ff3b30;font-weight:600}'
+    + '.xlk .ds{display:flex;gap:12px;height:18px;margin:24px 0 34px}.xlk .ds i{width:18px;height:18px;border-radius:9px;background:rgba(118,118,128,.2);transition:background .15s,transform .2s cubic-bezier(.3,1.8,.5,1)}.xlk .ds i.f{background:var(--ac,#007aff);transform:scale(1.15)}'
+    + '.xlk .ds.sk{animation:xlks .45s}@keyframes xlks{20%{transform:translateX(-14px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(4px)}}.xlk .ds.ok i{background:#34c759}'
+    + '.xlk .kp{display:grid;grid-template-columns:repeat(3,84px);gap:14px 20px}.xlk .kp button{width:84px;height:70px;border-radius:24px;border:0;padding:0;background:#fff;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .15s,background .3s}'
+    + 'html[data-theme=dark] .xlk .kp button{background:#1c1c1e}.xlk .kp button:active{transform:scale(.9);background:rgba(0,122,255,.15);transition:none}'
+    + '.xlk .kp b{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-size:30px;line-height:34px;font-weight:700}.xlk .kp small{font-size:9px;font-weight:700;letter-spacing:2px;height:11px;opacity:.5}'
+    + '.xlk .kp button.t{background:none!important;box-shadow:none;font-size:17px;font-weight:600}.xlk .kp button.z{visibility:hidden}.xlk .kp button.go{color:var(--ac,#007aff)}.xlk .kp button.go:disabled{opacity:.3}'
+    + '.xlk .kp button.t svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
+    + '.xlk.chk .kp{opacity:.35;pointer-events:none}@media (max-height:700px){.xlk .kp{grid-template-columns:repeat(3,76px);gap:10px 16px}.xlk .kp button{width:76px;height:60px}.xlk .av{width:70px;height:70px}.xlk .ds{margin:18px 0 24px}}';
   document.head.appendChild(css);
 
   var KEY = 'wp_key', LOCK = 'wp_lock';
@@ -42,29 +48,33 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
     return new Promise(function (resolve) {
       var o = document.createElement('div'); o.className = 'xlk'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Passcode');
       var conn = mode === 'connect', need = conn ? 0 : PIN.length;
-      o.innerHTML = LOCKSVG + '<h2>' + (conn ? 'Connect Shiftly' : 'Enter Passcode') + '</h2><p aria-live="polite"></p><div class="ds" aria-hidden="true"></div><div class="kp"></div>';
+      var nm = '', ph = g('wp_photo'); try { nm = (JSON.parse(g('wp_me') || 'null') || {}).name || ''; } catch (e) {}
+      var first = nm ? nm.split(' ')[0] : '';
+      o.innerHTML = '<div class="avw"><span class="fl" style="left:-6px;top:-4px">💸</span><span class="fl" style="right:-6px;top:-8px">⏰</span><span class="fl" style="left:18px;bottom:-2px">🔥</span><span class="fl" style="right:16px;bottom:2px">🐷</span>'
+        + '<div class="av">' + (ph && !conn ? '<img alt="">' : (conn ? '✦' : (first ? first.charAt(0).toUpperCase() : '✦'))) + '</div></div><h2>' + (conn ? 'Connect Shiftly ✨' : 'Welcome back' + (first ? ', ' + first : '') + ' 👋') + '</h2><p aria-live="polite"></p><div class="ds" aria-hidden="true"></div><div class="kp"></div>';
+      if (ph && !conn) o.querySelector('.av img').src = ph;
       var P = o.querySelector('p'), ds = o.querySelector('.ds'), kp = o.querySelector('.kp'), v = '', busy = false, goB = null;
       function say(t, bad) { P.textContent = t; P.className = bad ? 'er' : ''; }
-      say(msg || (conn ? 'Enter your Shiftly PIN. You only need to do this once on this iPhone.' : 'Enter your PIN to open Shiftly'));
+      say(msg || (conn ? 'Enter your Shiftly PIN. You only need to do this once on this iPhone.' : 'Enter your PIN to jump back in'));
       function dots() { var n = need || Math.max(4, v.length), x = ''; for (var i = 0; i < n; i++) x += '<i class="' + (i < v.length ? 'f' : '') + '"></i>'; ds.innerHTML = x; if (goB) goB.disabled = !v.length || busy; }
       function bad(t) { busy = false; v = ''; o.classList.remove('chk'); say(t, 1); ds.classList.remove('sk'); void ds.offsetWidth; ds.classList.add('sk'); if (navigator.vibrate) try { navigator.vibrate(80); } catch (e) {} dots(); }
       function done() { document.removeEventListener('keydown', key); o.classList.add('out'); setTimeout(function () { o.remove(); }, 300); resolve(PIN); }
       function submit() {
         if (!v || busy) return;
-        if (!conn) { if (v === PIN) done(); else bad('Wrong PIN. Try again.'); return; }
+        if (!conn) { if (v === PIN) { ds.classList.add('ok'); setTimeout(done, 180); } else bad('Nope, that\'s not it 🙈 Try again'); return; }
         busy = true; o.classList.add('chk'); say('Checking…'); var pin = v;
         post(pin, 'ping').then(function (res) {
           if (res.ok) { PIN = pin; s(KEY, pin); ss('wp_s', pin); done(); }
           else bad(res.error === 'Wrong PIN' ? 'That PIN didn\'t work. Try again.' : (res.error || 'Could not connect'));
         }, function (e) { bad(e.message || 'Could not connect'); });
       }
-      function add(d) { if (busy || v.length >= 12) return; v += d; if (P.className) say(conn ? 'Enter your Shiftly PIN' : 'Enter your PIN to open Shiftly'); dots(); if (need && v.length === need) setTimeout(submit, 120); }
+      function add(d) { if (busy || v.length >= 12) return; v += d; if (P.className) say(conn ? 'Enter your Shiftly PIN' : 'Enter your PIN to jump back in'); dots(); if (need && v.length === need) setTimeout(submit, 120); }
       function del() { if (busy) return; v = v.slice(0, -1); dots(); }
       ['1', '2', '3', '4', '5', '6', '7', '8', '9', conn ? 'ok' : '', '0', 'x'].forEach(function (k) {
         var b = document.createElement('button'); b.type = 'button';
         if (k === '') { b.className = 't z'; b.tabIndex = -1; }
         else if (k === 'ok') { b.className = 't go'; b.textContent = 'Done'; b.onclick = submit; goB = b; }
-        else if (k === 'x') { b.className = 't'; b.textContent = 'Delete'; b.onclick = del; }
+        else if (k === 'x') { b.className = 't'; b.setAttribute('aria-label', 'Delete'); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/><path d="m12.5 9.5 5 5M17.5 9.5l-5 5"/></svg>'; b.onclick = del; }
         else { b.innerHTML = '<b>' + k + '</b><small>' + (LET[k] || '') + '</small>'; b.setAttribute('aria-label', k); b.onclick = function () { add(k); }; }
         kp.appendChild(b);
       });
