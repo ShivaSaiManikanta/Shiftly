@@ -127,11 +127,12 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
   window.google = { script: { run: make(null, null) } };
   /* ---------- Account: used by the Profile page ---------- */
   var me = null; try { me = JSON.parse(g('wp_me') || 'null'); } catch (e) {}
-  ready.then(function () { window.google.script.run.withSuccessHandler(function (d) { me = d; s('wp_me', JSON.stringify(d)); if (window.V === 'prof' || window.V === 'home') { try { window.render(); } catch (e) {} } }).withFailureHandler(function () {}).getProfile(); });
+  ready.then(function () { window.google.script.run.withSuccessHandler(function (d) { var same = JSON.stringify(d) === g('wp_me'); me = d; s('wp_me', JSON.stringify(d)); if (!same && (window.V === 'prof' || window.V === 'home')) { try { (window.xBg || window.render)(); } catch (e) {} } }).withFailureHandler(function () {}).getProfile(); });
+  var FACE = {};
   function face(box) {
     box.textContent = me && me.name ? me.name.charAt(0).toUpperCase() : 'S';
     var src = g('wp_photo') || (me && me.photo);
-    if (src) { var i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.onload = function () { box.textContent = ''; box.appendChild(i); }; i.src = src; }
+    if (src) { var i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer'; if (FACE[src]) { i.src = src; box.textContent = ''; box.appendChild(i); return; } i.onload = function () { FACE[src] = 1; box.textContent = ''; box.appendChild(i); }; i.src = src; }
   }
   function photo(f, cb) { if (!f) return; var img = new Image(), url = URL.createObjectURL(f); img.onload = function () { var cv = document.createElement('canvas'), n = Math.min(img.width, img.height); cv.width = cv.height = 256; cv.getContext('2d').drawImage(img, (img.width - n) / 2, (img.height - n) / 2, n, n, 0, 0, 256, 256); URL.revokeObjectURL(url); s('wp_photo', cv.toDataURL('image/jpeg', 0.85)); if (cb) cb(); }; img.src = url; }
   /* Change PIN: checked against your current PIN on the server, then this device keeps the new one */
