@@ -5608,7 +5608,7 @@ function xNoSpendIn(a,b){var spd={};D.expenses.forEach(function(e){spd[String(e.
 (function(){var H=home;home=function(){H();var X=document.querySelector('#m .X.gzhome');if(!X)return;var cur=TODAY.slice(0,7),mode=XHP;
  /* M1: ‹ December 2026 › */
  var fb=X.querySelector('.gzmf');if(fb){var lb=h('button',{type:'button',class:'gzmn-a','aria-label':'Previous month'},'‹'),rb=h('button',{type:'button',class:'gzmn-a'+(XHM>=cur?' off':''),'aria-label':'Next month'},'›'),md=h('button',{type:'button',class:'gzmn-m'},'📅 '+xMonL(XHM));
-  lb.onclick=function(){xHomeGoMonth(-1)};rb.onclick=function(){xHomeGoMonth(1)};md.onclick=xMonthPick;fb.replaceWith(h('div',{class:'gzmn'},lb,md,rb))}
+  lb.onclick=function(){xHomeGoMonth(-1)};rb.onclick=function(){xHomeGoMonth(1)};md.onclick=xMonthPick;fb.remove()}
  var hs=X.querySelector('.gzh');hs=hs&&hs.closest('.xsec');
  if(hs&&mode=='month'){if(XHMDIR){hs.classList.add(XHMDIR>0?'gzin-r':'gzin-l');XHMDIR=0}
   var x0=null,y0=0,dx=0,card=hs.querySelector('.gzh');
