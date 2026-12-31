@@ -10,6 +10,13 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
 
   /* Clean up everything the old Face ID / saved-PIN version stored. */
   ['wp_pin', 'wp_fid', 'wp_cid', 'wp_fidq'].forEach(r);
+  /* what's going on, shown on the 'Still fetching' card if the app gets stuck */
+  var DBG = window.SHDBG = { e: [], ready: false, calls: 0, done: 0, t0: Date.now(), last: '' };
+  function dbg(t) { DBG.e.push(String(t).slice(0, 140)); if (DBG.e.length > 6) DBG.e.shift(); }
+  addEventListener('error', function (e) { dbg((e.message || 'error') + (e.filename ? ' @' + String(e.filename).split('/').pop() + ':' + e.lineno : '')); });
+  addEventListener('unhandledrejection', function (e) { dbg('promise: ' + (e.reason && e.reason.message || e.reason)); });
+  var NOFX = false;
+  var NOSW = { deal: function () {}, undeal: function () {}, sync: function () {}, all: function () {}, drop: function (cb) { if (cb) cb(); }, open: function (o, cb) { o.classList.add('out'); setTimeout(cb, 300); } };
 
   /* ---------- Passcode screen (iOS style). Shown once to connect a new device, and on open only if Passcode Lock is on. ---------- */
   var css = document.createElement('style');
@@ -47,8 +54,9 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
   function lockOn() { return g(LOCK) === '1'; }
 
   function post(pin, fn, args) {
+    DBG.calls++; DBG.last = fn;
     return fetch(APPS_SCRIPT_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ pin: pin, fn: fn, args: args || [] }) })
-      .then(function (x) { return x.json(); }, function () { throw new Error('Can\'t reach your sheet. Check your connection.'); });
+      .then(function (x) { DBG.done++; return x.json(); }, function () { DBG.done++; dbg('network: ' + fn); throw new Error('Can\'t reach your sheet. Check your connection.'); });
   }
   var LOCKSVG = '<svg class="lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
   var LET = { 2: 'ABC', 3: 'DEF', 4: 'GHI', 5: 'JKL', 6: 'MNO', 7: 'PQRS', 8: 'TUV', 9: 'WXYZ' };
@@ -62,29 +70,28 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
       var d = document.createElement('div');
       if (k < L.length) { d.className = 'xlkit xlkl'; var im = new Image(); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.src = x; im.onerror = function () { d.className = 'xlkit'; d.textContent = EM[k]; }; d.appendChild(im); }
       else { d.className = 'xlkit'; d.textContent = x; }
-      st.appendChild(d); items.push({ el: d, k: k, on: 0, t: 0, ph: k / 6, s1: Math.random() * 6, s2: Math.random() * 6 });
+      st.appendChild(d); items.push({ el: d, k: k, on: 1, t: performance.now() + 250 + k * 140, pop: 0, ph: k / 6, s1: Math.random() * 6, s2: Math.random() * 6 });
     });
-    var t0 = performance.now(), frozen = false;
+    var t0 = performance.now(), frozen = false, pc = 0;
     function pos(it, t) { var r2 = 92 + 18 * Math.sin(t * 0.9 + it.s1), a = it.ph * Math.PI * 2 + t * 0.35 + 0.6 * Math.sin(t * 0.5 + it.s2);
       return { x: Math.cos(a) * r2 * 1.2, y: Math.sin(a) * r2 * 0.88 + 8 * Math.sin(t * 2.2 + it.s1), s: 0.9 + 0.12 * Math.sin(t * 1.7 + it.s1), r: 12 * Math.sin(t * 1.3 + it.s1) }; }
     function stack(i) { return 'translate(' + ((i - 2.5) * 3) + 'px,' + (-104 - i * 1.5) + 'px) rotate(' + (i * 6 - 14) + 'deg)'; }
     function frame(now) { if (!o.isConnected) return; if (!frozen) { var t = rm ? 0 : (now - t0) / 1000;
       items.forEach(function (it, i) { var e = it.el; if (it.free) return;
         if (!it.on) { e.style.transform = stack(i); e.style.zIndex = 20 - i; return; }
-        var p = pos(it, t), k = Math.min(1, (now - it.t) / 550), ea = 1 - Math.pow(1 - k, 3), x = p.x * ea, y = -104 + (p.y + 104) * ea;
-        e.style.zIndex = 8; e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + p.s.toFixed(3) + ') rotate(' + p.r.toFixed(1) + 'deg)'; }); }
+        var p = pos(it, t), k = Math.max(0, Math.min(1, (now - it.t) / 650)), ea = 1 - Math.pow(1 - k, 3), x = p.x * ea, y = -104 + (p.y + 104) * ea, pk = it.pop ? (now - it.pop) / 420 : 1; if (pk < 1) p.s *= 1 + 0.45 * Math.sin(Math.PI * pk);
+        e.style.zIndex = 8; e.style.filter = pk < 1 ? 'drop-shadow(0 0 10px rgba(0,122,255,.55))' : ''; e.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + p.s.toFixed(3) + ') rotate(' + p.r.toFixed(1) + 'deg)'; }); }
       requestAnimationFrame(frame); }
     requestAnimationFrame(frame);
     function next() { return items.filter(function (x) { return !x.on; })[0]; }
     return {
-      deal: function () { if (items.some(function (x) { return x.free; })) return; var it = next(); if (it) { it.on = 1; it.t = performance.now(); } },
-      undeal: function () { if (items.some(function (x) { return x.free; })) return; var on = items.filter(function (x) { return x.on; }), it = on[on.length - 1]; if (it) it.on = 0; },
-      sync: function (n) { var t = performance.now(); items.forEach(function (it, i) { if (it.free) return; if (i < n && !it.on) { it.on = 1; it.t = t; } else if (i >= n && it.on) it.on = 0; }); },
-      all: function () { var n = performance.now(); items.forEach(function (it, i) { if (!it.on) { it.on = 1; it.t = n + i * 40; } }); },
+      deal: function () { if (items.some(function (x) { return x.free; })) return; var it = items[pc % items.length]; pc++; if (it) it.pop = performance.now(); },
+      undeal: function () { if (pc > 0) pc--; },
+      sync: function (n) { pc = n; },
+      all: function () { var n = performance.now(); items.forEach(function (it, i) { it.pop = n + i * 40; }); },
       drop: function (cb) { items.forEach(function (it, i) { if (!it.on) return; var e = it.el, m = /translate\(([-\d.]+)px,([-\d.]+)px/.exec(e.style.transform) || [0, 0, 0]; it.free = 1;
           e.style.transition = 'transform .55s cubic-bezier(.5,0,.9,.5)'; e.style.transform = 'translate(' + m[1] + 'px,360px) rotate(' + (i % 2 ? 60 : -60) + 'deg)'; });
-        setTimeout(function () { items.forEach(function (it) { it.on = 0; it.free = 0; it.el.style.transition = 'transform .65s cubic-bezier(.3,1.4,.5,1)'; });
-          setTimeout(function () { items.forEach(function (it) { it.el.style.transition = ''; }); if (cb) cb(); }, 700); }, rm ? 0 : 800); },
+        setTimeout(function () { pc = 0; items.forEach(function (it) { it.free = 0; it.el.style.transition = 'transform .7s cubic-bezier(.3,1.3,.5,1)'; }); setTimeout(function () { items.forEach(function (it) { it.el.style.transition = ''; }); }, 750); if (cb) cb(); }, rm ? 0 : 800); },
       open: function (o, cb) { frozen = true; var av = o.querySelector('.av'), E = ['💸', '⏰', '🔥', '🐷', '✨', '🎉'];
         items.forEach(function (it, k) { var e = it.el, a = k / items.length * Math.PI * 2 + 0.4; e.style.transition = 'transform .85s cubic-bezier(.2,.8,.3,1),opacity .85s'; e.style.transform = 'translate(' + (Math.cos(a) * 260).toFixed(0) + 'px,' + (Math.sin(a) * 260).toFixed(0) + 'px) rotate(320deg) scale(.6)'; e.style.opacity = '0'; });
         for (var i = 0; i < 18; i++) { var c = document.createElement('span'); c.className = 'xlkcf'; c.textContent = E[i % 6]; st.appendChild(c); (function (c, i) { requestAnimationFrame(function () { requestAnimationFrame(function () { var a = i / 18 * Math.PI * 2, d = 130 + Math.random() * 90; c.style.transform = 'translate(' + (Math.cos(a) * d).toFixed(0) + 'px,' + (Math.sin(a) * d).toFixed(0) + 'px) rotate(220deg)'; c.style.opacity = '0'; }); }); })(c, i); }
@@ -92,9 +99,9 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
         var key = 'i2'; try { key = (JSON.parse(g('wp_x') || '{}') || {}).icon || 'i2'; } catch (e) {}
         var src = window.XICD && (XICD[key] || XICD.i2) ? (XICD[key] || XICD.i2)['180'] : 'icon-180.png', ic = document.createElement('div'); ic.className = 'xlkic'; ic.innerHTML = '<img alt="">'; ic.firstChild.src = src; st.appendChild(ic);
         ic.style.transform = 'translateY(-130px) scale(.6)';
-        setTimeout(function () { ic.style.transition = 'transform .6s cubic-bezier(.3,1.8,.5,1),opacity .3s'; ic.style.opacity = '1'; ic.style.transform = 'none'; if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {} }, rm ? 0 : 420);
-        setTimeout(function () { o.classList.add('xgo'); ic.style.transition = 'transform .7s cubic-bezier(.6,0,.3,1),opacity .6s .15s'; ic.style.transform = 'scale(10)'; ic.style.opacity = '0'; var m = document.getElementById('m'); if (m) { m.classList.add('gzbl-in'); setTimeout(function () { m.classList.remove('gzbl-in'); }, 1300); } }, rm ? 200 : 1350);
-        setTimeout(cb, rm ? 500 : 2050); }
+        setTimeout(function () { ic.style.transition = 'transform .6s cubic-bezier(.3,1.8,.5,1),opacity .3s'; ic.style.opacity = '1'; ic.style.transform = 'none'; if (navigator.vibrate) try { navigator.vibrate(20); } catch (e) {} }, rm ? 0 : 320);
+        setTimeout(function () { o.classList.add('xgo'); ic.style.transition = 'transform .7s cubic-bezier(.6,0,.3,1),opacity .6s .15s'; ic.style.transform = 'scale(10)'; ic.style.opacity = '0'; var m = document.getElementById('m'); if (m) { m.classList.add('gzbl-in'); setTimeout(function () { m.classList.remove('gzbl-in'); }, 1300); } }, rm ? 200 : 1050);
+        setTimeout(cb, rm ? 500 : 1650); }
     };
   }
   /* mode 'connect': first time on this device, checked with your sheet. mode 'lock': Passcode Lock, checked on the phone. */
@@ -102,30 +109,30 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
     return new Promise(function (resolve) {
       var o = document.createElement('div'); o.className = 'xlk'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Passcode');
       var conn = mode === 'connect', need = conn ? 0 : PIN.length;
-      var nm = '', ph = g('wp_photo'); try { nm = (JSON.parse(g('wp_me') || 'null') || {}).name || ''; } catch (e) {}
+      var nm = '', ph = g('wp_photo'); try { var me0 = JSON.parse(g('wp_me') || 'null') || {}; nm = me0.name || ''; if (!ph && me0.photo) ph = me0.photo; } catch (e) {}
       var first = nm ? nm.split(' ')[0] : '';
       var gn = first; try { var pf = JSON.parse(g('wp_prof') || '{}'); if (pf.nick) gn = pf.nick; else { var fn = pf.name || nm; gn = /manikanta/i.test(fn) ? 'Mani' : (fn ? fn.split(' ')[0] : ''); } } catch (e) {}
       o.innerHTML = '<div class="avw"><div class="xlkst"></div>'
         + '<div class="av">' + (ph && !conn ? '<img alt="">' : (conn ? '✦' : (first ? first.charAt(0).toUpperCase() : '✦'))) + '</div></div><h2>' + (conn ? 'Connect Shiftly ✨' : 'Welcome back' + (gn ? ', ' + gn : '') + ' 👋') + '</h2><p aria-live="polite"></p><div class="ds" aria-hidden="true"></div><div class="kp"></div>';
-      if (ph && !conn) o.querySelector('.av img').src = ph;
+      if (ph && !conn) { var pim = o.querySelector('.av img'); pim.referrerPolicy = 'no-referrer'; pim.onerror = function () { pim.remove(); o.querySelector('.av').textContent = first ? first.charAt(0).toUpperCase() : '✦'; }; pim.src = ph; }
       var P = o.querySelector('p'), ds = o.querySelector('.ds'), kp = o.querySelector('.kp'), v = '', busy = false, goB = null;
-      var SW = swarm(o);
+      var SW = NOSW; if (!NOFX) { try { SW = swarm(o); } catch (e) { dbg('swarm: ' + e.message); SW = NOSW; } }
       function say(t, bad) { P.textContent = t; P.className = bad ? 'er' : ''; }
       say(msg || (conn ? 'Enter your Shiftly PIN. You only need to do this once on this iPhone.' : 'Enter your PIN to jump back in'));
       function dots() { var n = need || Math.max(4, v.length), x = ''; for (var i = 0; i < n; i++) x += '<i class="' + (i < v.length ? 'f' : '') + '"></i>'; ds.innerHTML = x; if (goB) goB.disabled = !v.length || busy; }
-      function bad(t) { v = ''; o.classList.remove('chk'); say(t, 1); ds.classList.remove('sk'); ds.classList.add('bad'); void ds.offsetWidth; ds.classList.add('sk'); if (navigator.vibrate) try { navigator.vibrate(80); } catch (e) {} busy = false; SW.drop(function () { ds.classList.remove('bad'); SW.sync(v.length); dots(); }); dots(); }
-      function done() { document.removeEventListener('keydown', key); busy = true; window.XLKOPEN = 1; SW.open(o, function () { o.remove(); resolve(PIN); }); }
+      function bad(t) { v = ''; o.classList.remove('chk'); say(t, 1); ds.classList.remove('sk'); ds.classList.add('bad'); void ds.offsetWidth; ds.classList.add('sk'); if (navigator.vibrate) try { navigator.vibrate(80); } catch (e) {} busy = false; try { SW.drop(function () { ds.classList.remove('bad'); try { SW.sync(v.length); } catch (e) {} dots(); }); } catch (e) { dbg('drop: ' + e.message); ds.classList.remove('bad'); } dots(); }
+      function done() { document.removeEventListener('keydown', key); busy = true; window.XLKOPEN = 1; var fin = false; function end() { if (fin) return; fin = true; o.remove(); resolve(PIN); } try { SW.open(o, end); } catch (e) { dbg('open: ' + e.message); end(); } setTimeout(end, 3500); }
       function submit() {
         if (!v || busy) return;
-        if (!conn) { if (v === PIN) { ds.classList.add('ok'); SW.all(); setTimeout(done, 380); } else bad('Nope, that\'s not it 🙈 Try again'); return; }
+        if (!conn) { if (v === PIN) { ds.classList.add('ok'); try { SW.all(); } catch (e) {} setTimeout(done, 380); } else bad('Nope, that\'s not it 🙈 Try again'); return; }
         busy = true; o.classList.add('chk'); say('Checking…'); var pin = v;
         post(pin, 'ping').then(function (res) {
           if (res.ok) { PIN = pin; s(KEY, pin); ss('wp_s', pin); done(); }
           else bad(res.error === 'Wrong PIN' ? 'That PIN didn\'t work. Try again.' : (res.error || 'Could not connect'));
         }, function (e) { bad(e.message || 'Could not connect'); });
       }
-      function add(d) { if (busy || v.length >= 12) return; v += d; SW.deal(); if (P.className) say(conn ? 'Enter your Shiftly PIN' : 'Enter your PIN to jump back in'); dots(); if (need && v.length === need) setTimeout(submit, 120); }
-      function del() { if (busy || !v.length) return; v = v.slice(0, -1); SW.undeal(); dots(); }
+      function add(d) { if (busy || v.length >= 12) return; v += d; try { SW.deal(); } catch (e) {} if (P.className) say(conn ? 'Enter your Shiftly PIN' : 'Enter your PIN to jump back in'); dots(); if (need && v.length === need) setTimeout(submit, 120); }
+      function del() { if (busy || !v.length) return; v = v.slice(0, -1); try { SW.undeal(); } catch (e) {} dots(); }
       ['1', '2', '3', '4', '5', '6', '7', '8', '9', conn ? 'ok' : '', '0', 'x'].forEach(function (k) {
         var b = document.createElement('button'); b.type = 'button';
         if (k === '') { b.className = 't z'; b.tabIndex = -1; }
@@ -142,7 +149,10 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
   var lockP = null;
   function lockNow() { if (lockP || !PIN || !lockOn()) return lockP; lockP = passcode('lock').then(function () { lockP = null; }); return lockP; }
 
-  function startUp() { if (!PIN) login().then(readyRes); else if (lockOn()) lockNow().then(readyRes); else readyRes(); }
+  function go() { DBG.ready = true; readyRes(); }
+  /* if the fancy passcode screen ever breaks, show the plain one instead of leaving the app stuck */
+  function plain(e) { dbg('lock: ' + (e && e.message || e)); NOFX = true; loginP = null; lockP = null; var x = document.querySelectorAll('.xlk'); for (var i = 0; i < x.length; i++) x[i].remove(); (PIN ? passcode('lock') : passcode('connect')).then(go, function (e2) { dbg('lock2: ' + (e2 && e2.message || e2)); }); }
+  function startUp() { try { if (!PIN) login().then(go, plain); else if (lockOn()) lockNow().then(go, plain); else go(); } catch (e) { plain(e); } }
   if (document.body) startUp(); else document.addEventListener('DOMContentLoaded', startUp);
 
   /* Passcode Lock asks again after 5 minutes away */
@@ -174,7 +184,7 @@ var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoFeK5ERSxV77M3m
       return function () {
         var args = [].slice.call(arguments);
         if (name === 'getData' && boot) { boot = false;
-          ready.then(function () { var c = g('wp_cache'); if (c && ok) { try { ok(JSON.parse(c)); } catch (e) {} } });
+          var c0 = g('wp_cache'); if (c0 && ok) setTimeout(function () { try { ok(JSON.parse(c0)); } catch (e) { dbg('cache: ' + e.message); } }, 0);
         }
         exec(name, args).then(function (d) { if (ok) ok(d); }, function (e) { if (bad) bad(e); else console.error(e); });
       };
