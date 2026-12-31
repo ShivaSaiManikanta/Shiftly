@@ -2922,6 +2922,17 @@ html[data-gt] .gzep .gzep-act{background:linear-gradient(rgba(255,255,255,0),rgb
 .gzep-cam{font-size:18px}
 .X.gzep .gzep-act button.gzep-ds{background:color-mix(in srgb,currentColor 10%,transparent)!important;color:inherit!important;border-radius:16px!important;font-weight:800!important}
 .X.gzep .gzep-act button.gzep-sv{background:var(--ac,#007aff)!important;color:#fff!important;border-radius:16px!important;font-weight:800!important}
+.gzerr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:calc(env(safe-area-inset-top) + 70px) 26px 40px}
+.gzerr-e{font-size:64px}
+.gzerr h2{margin:0;font-size:24px;font-weight:900}
+.gzerr p{margin:0;opacity:.7;font-size:15px}
+.gzerr code{display:block;width:100%;box-sizing:border-box;background:color-mix(in srgb,currentColor 8%,transparent);border-radius:12px;padding:12px;font-size:12px;text-align:left;word-break:break-word;white-space:pre-wrap}
+.gzerr-b{border:0;border-radius:14px;padding:14px 22px;background:var(--ac,#007aff)!important;color:#fff!important;font:800 15px/1 inherit;width:100%;max-width:280px}
+.gzerr-b.ghost{background:color-mix(in srgb,currentColor 9%,transparent)!important;color:inherit!important}
+.gzslow{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:90;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--xcard,#fff);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.15);animation:w2up .4s both}
+.gzslow b{font-size:16px}.gzslow span{font-size:13px;opacity:.7}
+.gzslow .gzerr-b{margin-top:6px;padding:11px 18px;width:auto}
+.X .gzerr button.gzerr-b{border-radius:14px!important;padding:14px 22px!important;font-weight:800!important;width:100%!important;max-width:280px;min-height:48px}
 
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
@@ -6828,11 +6839,11 @@ function xHlList(){var wf=wkFrom(TODAY),wt=wkTo(wf),pf=wkFrom(ds(new Date(dt(wf)
  var E=xAllEntries().filter(function(x){return x.e.date>=wf&&x.e.date<=wt}),PE=xAllEntries().filter(function(x){return x.e.date>=pf&&x.e.date<=pt});
  var earn=E.reduce(function(a,x){return a+(+x.e.earn||0)},0),hrs=E.reduce(function(a,x){return a+(+x.e.hours||0)},0),pearn=PE.reduce(function(a,x){return a+(+x.e.earn||0)},0);
  var X=D.expenses.filter(function(e){var d=String(e.date).slice(0,10);return d>=wf&&d<=wt}),spent=X.reduce(function(a,e){return a+(+e.amount||0)},0),byC={},byS={};
- X.forEach(function(e){byC[e.category]=(byC[e.category]||0)+(+e.amount||0);var s=(e.desc||'').trim();if(s)byS[s]=(byS[s]||0)+(+e.amount||0)});
+ X.forEach(function(e){var cc=String(e.category||'Other');byC[cc]=(byC[cc]||0)+(+e.amount||0);var s=String(e.desc==null?'':e.desc).trim();if(s)byS[s]=(byS[s]||0)+(+e.amount||0)});
  var topC=Object.keys(byC).sort(function(a,b){return byC[b]-byC[a]})[0],topS=Object.keys(byS).sort(function(a,b){return byS[b]-byS[a]})[0];
  var saved=(D.savings||[]).filter(function(s){var d=String(s.date).slice(0,10);return d>=wf&&d<=wt}).reduce(function(a,s){return a+(+s.amount||0)},0);
  var byD={};E.forEach(function(x){var d=x.e.date;byD[d]=byD[d]||{e:0,h:0,j:[]};byD[d].e+=+x.e.earn||0;byD[d].h+=+x.e.hours||0;if(byD[d].j.indexOf(x.j.name)<0)byD[d].j.push(x.j.name)});var bd=Object.keys(byD).sort(function(a,b){return byD[b].e-byD[a].e})[0];
- var byJ={};E.forEach(function(x){var k=x.j.name;byJ[k]=byJ[k]||{h:0,e:0,n:0,c:jobCol(x.j.sheet)};byJ[k].h+=+x.e.hours||0;byJ[k].e+=+x.e.earn||0;byJ[k].n++});
+ var byJ={};E.forEach(function(x){var k=String(x.j.name);byJ[k]=byJ[k]||{h:0,e:0,n:0,c:jobCol(x.j.sheet)};byJ[k].h+=+x.e.hours||0;byJ[k].e+=+x.e.earn||0;byJ[k].n++});
  var ns=0;try{ns=xNoSpendIn(wf,end)}catch(e){}var stk=0;try{stk=xShiftStreak()}catch(e){}
  var got=xg('wp_badges',{}),nbw=XBADGES.filter(function(b){var v=got[b[0]];return typeof v=='string'&&v>=wf&&v<=wt}),nb=XBADGES.filter(function(b){return got[b[0]]}).length;
  var PI=liveJobs().map(payInfo).filter(Boolean).sort(function(a,b){return a.days-b.days})[0];
@@ -6841,7 +6852,7 @@ function xHlList(){var wf=wkFrom(TODAY),wt=wkTo(wf),pf=wkFrom(ds(new Date(dt(wf)
  if(E.length){var up=pearn?Math.round((earn-pearn)/pearn*100):null;L.push({id:'earn',e:'💷',t:'Earned',c:['#34c759','#0a7d34'],k:'You earned this week',n:earn,m:1,s:E.length+(E.length==1?' shift':' shifts')+' · '+xh(hrs),x:up==null?null:up>=0?'⬆️ '+up+'% more than last week':'Last week: '+money(pearn),
    bars:Object.keys(byJ).map(function(k){return{l:k,v:byJ[k].e,c:byJ[k].c,t:money(byJ[k].e)}})})}
  if(bd&&Object.keys(byD).length>1)L.push({id:'best',e:'⭐',t:'Best day',c:['#ffcc00','#ff9500'],k:'Your best day',big:xd(bd,{weekday:'long'}),s:money(byD[bd].e)+' · '+xh(byD[bd].h),x:byD[bd].j.join(' + ')});
- if(X.length)L.push({id:'spend',e:'🛒',t:'Spent',c:['#ff6b6b','#c2185b'],k:'You spent this week',n:spent,m:1,s:topC?'Most on '+topC.toLowerCase()+' · '+money(byC[topC]):'',x:topS?'Top shop: '+topS:null,
+ if(X.length)L.push({id:'spend',e:'🛒',t:'Spent',c:['#ff6b6b','#c2185b'],k:'You spent this week',n:spent,m:1,s:topC?'Most on '+String(topC).toLowerCase()+' · '+money(byC[topC]):'',x:topS?'Top shop: '+topS:null,
    bars:Object.keys(byC).sort(function(a,b){return byC[b]-byC[a]}).slice(0,4).map(function(k,i){return{l:k,v:byC[k],c:['#ff6b6b','#ff9500','#5856d6','#8e8e93'][i],t:money(byC[k])}})});
  if(stk>=2)L.push({id:'streak',e:'🔥',t:'Streak',c:['#ff9500','#ff2d55'],k:'Shifts in a row',big:String(stk),s:stk>=10?'Unstoppable 💪':'Keep it going',x:null});
  if(ns>0)L.push({id:'nospend',e:'🌱',t:'No-spend',c:['#30d158','#0a84ff'],k:'No-spend days this week',big:String(ns),s:ns==1?'One day without spending':'Days without spending a penny',x:'Your wallet says thanks 🙏'});
@@ -6885,7 +6896,7 @@ window.xHlPlay=function(H,start){var L=H.L,i=start||0,o=h('div',{class:'gzhs',ro
  o.addEventListener('keydown',function(e){if(e.key=='Escape')close();if(e.key=='ArrowRight'&&i<L.length-1)show(i+1);if(e.key=='ArrowLeft'&&i>0)show(i-1)});o.tabIndex=-1;
  show(i);setTimeout(function(){o.focus()},50);raf=requestAnimationFrame(tick)};
 /* on Home: the circles go first, right under the top bar; the scrolling chips go */
-(function(){var H=home;home=function(){H();var X=document.querySelector('#m .X');if(!X)return;var cs=X.querySelector('.xchips.gzs');
+(function(){var H=home;home=function(){H();try{xHlHome()}catch(e){console.error('highlights',e)}};function xHlHome(){var X=document.querySelector('#m .X');if(!X)return;var cs=X.querySelector('.xchips.gzs');
  if(!xHlOn()){if(cs)cs.classList.add('gzwrap');return}if(cs){var sec=cs.closest('.xsec');(sec&&sec.children.length==1?sec:cs).remove()}
  var row=xHlRow();if(!row)return;var bar=X.querySelector(':scope>.xnb');if(bar)bar.after(row);else X.prepend(row)}})();
 
@@ -6959,6 +6970,16 @@ var XHOME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5
  var hm=pn.querySelector('.gzdr-hm');if(hm){var me=(window.SH&&SH.me&&SH.me())||{},av=h('span',{class:'xpav gzdr-av'});if(window.SH)SH.face(av);
   var acc=h('button',{type:'button',class:'gzdr-me'},av,h('div',null,h('b',null,me.name||'Your account'),h('small',null,'Shiftly settings')),h('span',{class:'gzdr-cg','aria-hidden':'true'},'⚙️'));
   acc.onclick=function(){ov.classList.remove('in');setTimeout(function(){ov.remove()},260);go('aiset')};hm.replaceWith(acc)}}})();
+
+/* ---------- never get stuck on the grey loading screen ---------- */
+(function(){var R=render;render=function(){try{return R.apply(this,arguments)}catch(e){console.error(e);xRenderFail(e)}};
+ window.xRenderFail=function(e){var m=document.getElementById('m');if(!m)return;var msg=(e&&(e.message||String(e))||'Unknown error').slice(0,200),st=(e&&e.stack||'').split('\n').slice(0,2).join(' ').slice(0,200);
+  var again=h('button',{type:'button',class:'gzerr-b'},'Try again'),rl=h('button',{type:'button',class:'gzerr-b ghost'},'Reload app');again.onclick=function(){render()};rl.onclick=function(){location.reload()};
+  m.textContent='';m.append(h('div',{class:'X'},h('div',{class:'gzerr'},h('div',{class:'gzerr-e'},'🫠'),h('h2',null,'This page didn\u2019t load'),h('p',null,'Your data is safe. Screenshot this and send it over so it can be fixed:'),h('code',null,(V||'')+' · '+msg+(st?' · '+st:'')),again,rl)))}})();
+/* if the sheet is slow to answer, say so instead of showing grey boxes forever */
+setTimeout(function(){if(window.D)return;var m=document.getElementById('m');if(!m)return;var n=h('div',{class:'gzslow'},h('b',null,'⏳ Still fetching your sheet…'),h('span',null,'Google can take a few seconds to wake up. Check your connection if this stays.'));
+ var b=h('button',{type:'button',class:'gzerr-b'},'Try again');b.onclick=function(){location.reload()};n.append(b);document.body.append(n);
+ var iv=setInterval(function(){if(window.D){clearInterval(iv);n.remove()}},500)},6000);
 
 try{if(window.D&&D.jobs)render()}catch(e){}
 
