@@ -2934,10 +2934,16 @@ html[data-gt] .gzep .gzep-act{background:linear-gradient(rgba(255,255,255,0),rgb
 .gzslow .gzerr-b{margin-top:6px;padding:11px 18px;width:auto}
 .X .gzerr button.gzerr-b{border-radius:14px!important;padding:14px 22px!important;font-weight:800!important;width:100%!important;max-width:280px;min-height:48px}
 
-html.gzq #m *,html.gzq #m *::before,html.gzq #m *::after{animation:none!important;transition:none!important}
+html.gzq #m *{transition:none!important}
 
-#m .X.gzstill *:not(.gzhl-r){animation:none!important}
 body:has(.gzhs) .gzas,body:has(.gzhs) .ov,body:has(.gzhs) .xsh,body:has(.gzhs) .mo{z-index:260!important}
+/* Home top: no strips. Clear at the top of the page; once you scroll, the bar fills in and fades softly into the page */
+.gzhome>.xnb.gzbar:not(.xsc){background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.X .gzsegw{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+.X .gzhlw{background:transparent!important}
+/* Ask Shiftly: your app icon in the middle */
+#aiw .aiorb.gzorb{background:none!important;padding:0!important;overflow:hidden;border-radius:26%;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+#aiw .aiorb.gzorb img{width:100%;height:100%;display:block;object-fit:cover}
 
 </style></head><body>
 <nav><button id="hb" class="brand" aria-label="Go to Home">Shiftly</button><button id="cq" aria-label="Calendar" title="Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><button id="sq" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button><button id="th" aria-label="Switch light or dark mode"></button></nav>
@@ -6987,11 +6993,19 @@ var XHOME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5
  var b=h('button',{type:'button',class:'gzerr-b'},'Try again');b.onclick=function(){location.reload()};n.append(b);document.body.append(n);
  var iv=setInterval(function(){if(window.D){clearInterval(iv);n.remove()}},500)},6000)})();
 
-/* fresh data arriving in the background updates the numbers in place: nothing replays */
-(function(){var B=xBg;xBg=window.xBg=function(){var de=document.documentElement;de.classList.add('gzq');try{B.apply(this,arguments)}finally{
- /* the redrawn page keeps its entrance animations switched off, so nothing replays when they'd normally start */
- [].forEach.call(document.querySelectorAll('#m .X'),function(x){x.classList.add('gzstill')});requestAnimationFrame(function(){requestAnimationFrame(function(){de.classList.remove('gzq')})})}}})();
+/* redrawing the page you're already on (fresh data, a save, payday dates) updates it in place: nothing replays.
+   Going to another page still plays its entrance. */
+var XLASTV=null;
+function xFinishAnims(root){try{var A=root.getAnimations?root.getAnimations({subtree:true}):[];A.forEach(function(a){var t=a.effect&&a.effect.getTiming&&a.effect.getTiming();if(t&&t.iterations!==Infinity){try{a.finish()}catch(e){}}})}catch(e){}}
+(function(){var R=render;render=function(){var m=document.getElementById('m'),same=XLASTV===V&&!!(m&&m.querySelector('.X'))&&!window.XFORCE,de=document.documentElement,y=scrollY,r;
+ if(same){de.classList.add('gzq');m.style.minHeight=m.offsetHeight+'px'}
+ try{r=R.apply(this,arguments)}finally{XLASTV=V;if(same){m.style.minHeight='';if(Math.abs(scrollY-y)>1)scrollTo(0,y);xFinishAnims(m);requestAnimationFrame(function(){xFinishAnims(m);requestAnimationFrame(function(){xFinishAnims(m);de.classList.remove('gzq')})});setTimeout(function(){xFinishAnims(m)},120)}}
+ return r}})();
 (function(){var P=xPlay;xPlay=function(r){if(document.documentElement.classList.contains('gzq'))return;return P(r)}})();
+
+/* Ask Shiftly: the big tile in the middle is your app icon too */
+(function(){var A=aiPage;aiPage=function(){A.apply(this,arguments);var orb=document.querySelector('#aiw .aiorb');if(!orb||orb.dataset.ic)return;orb.dataset.ic=1;
+ var k=xIconKey?xIconKey():'i2',src=window.XICD&&XICD[k]?XICD[k]['180']:'icon-180.png';orb.textContent='';orb.classList.add('gzorb');orb.append(h('img',{src:src,alt:''}))}})();
 
 try{if(window.D&&D.jobs)render()}catch(e){}
 
