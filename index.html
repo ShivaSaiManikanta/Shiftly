@@ -6299,7 +6299,11 @@ function xWeekItems(A,B,jf){return xWeekItems0(A,B,jf).slice(-4)}
 function xWeekItems0(A,B,jf){var W={},jj=jf?jobBySheet(jf):null,ws=jj&&jj.ws!=null&&jj.ws!==''?+jj.ws:WS;D.jobs.forEach(function(j){if(jf&&j.sheet!=jf)return;(j.entries||[]).forEach(function(e){if(e.date<A||e.date>B)return;var w=wkFrom(e.date,ws),o=W[w]||(W[w]={a:0,b:0,n:0});o.a+=+e.earn||0;o.b+=+e.hours||0;o.n++})});
  var ks=[],w0=wkFrom(A,ws),end=B<TODAY?B:TODAY;for(var w=w0;w<=end;w=ds(new Date(dt(w).getTime()+7*864e5)))ks.push(w);
  return ks.map(function(w){var o=W[w]||{a:0,b:0,n:0},z=ds(new Date(dt(w).getTime()+6*864e5));return{l:xd(w,{day:'numeric',month:'short'}),t:'Week of '+xd(w,{weekday:'short',day:'numeric',month:'short'})+' – '+xd(z,{day:'numeric',month:'short'}),a:o.a,b:o.b,n:o.n}})}
-function xMonthItems(n){var c=dt(TODAY.slice(0,7)+'-01'),out=[];for(var i=n-1;i>=0;i--){var d=new Date(c.getFullYear(),c.getMonth()-i,1),ym=ds(d).slice(0,7),o={a:0,b:0,n:0};D.jobs.forEach(function(j){(j.entries||[]).forEach(function(e){if(String(e.date).slice(0,7)!=ym)return;o.a+=+e.earn||0;o.b+=+e.hours||0;o.n++})});out.push({l:d.toLocaleDateString('en-GB',{month:'short'}),t:xMonL(ym),a:o.a,b:o.b,n:o.n})}return out}
+function xMonthItems(n){var S=(D.salaries||[]).filter(function(x){return x.type!='holiday'}),E=[];D.jobs.forEach(function(j){(j.entries||[]).forEach(function(e){E.push(e)})});
+ var first=S.map(function(x){return String(x.month).slice(0,7)}).concat(E.map(function(e){return String(e.date).slice(0,7)})).filter(Boolean).sort()[0]||TODAY.slice(0,7),c=dt(TODAY.slice(0,7)+'-01'),out=[];
+ for(var i=n-1;i>=0;i--){var d=new Date(c.getFullYear(),c.getMonth()-i,1),ym=ds(d).slice(0,7);if(ym<first)continue;var o={a:0,b:0,n:0};
+  S.forEach(function(x){if(String(x.month).slice(0,7)==ym)o.a+=+x.amount||0});E.forEach(function(e){if(String(e.date).slice(0,7)==ym){o.b+=+e.hours||0;o.n++}});
+  out.push({l:d.toLocaleDateString('en-GB',{month:'short'}),t:xMonL(ym),a:o.a,b:o.b,n:o.n})}return out}
 function xSixMonths(){var out=[],c=dt(TODAY.slice(0,7)+'-01');for(var i=5;i>=0;i--){var d=new Date(c.getFullYear(),c.getMonth()-i,1),ym=ds(d).slice(0,7),S=(D.salaries||[]).filter(function(s){return s.month==ym&&s.type!='holiday'});
   out.push({l:d.toLocaleDateString('en-GB',{month:'short'}),t:xMonL(ym),a:sum(S,'amount'),b:sum(D.expenses.filter(function(e){return String(e.date).slice(0,7)==ym}),'amount')})}return out}
 var XHW=[['chips','📌','Quick stats'],['chart','📊','Week by week'],['week','⏱️','This week by job'],['pie','🍩','Spending pie'],['jobs','💼','Jobs'],['today','☀️','Today'],['missed','🤔','Did you work these?'],['next','⏭️','Up next'],['payday','💰','Payday loading'],['goals','🎯','Goals'],['recent','🧾','Recent expenses'],['notes','📝','Notes'],['slip','📄','Latest payslip'],['wrapped','🎬','Wrapped']];
@@ -6323,7 +6327,7 @@ function xHwSet(v){xset('hw',v)}
   if(c.querySelector&&c.querySelector('.xwrap')){put('wrapped',[c]);continue}}
  /* week by week (Month, Ongoing) or last six months (All time) */
  var A,B;if(mode=='month'){A=XHM+'-01';var e0=dt(A);e0.setMonth(e0.getMonth()+1);e0.setDate(0);B=ds(e0)}else if(mode=='ongoing'){var Pp=liveJobs().map(payInfo).filter(Boolean);A=Pp.length?Pp.map(function(p){return p.start}).sort()[0]:cur+'-01';B=TODAY}
- var ch;if(mode=='all'){var six=xMonthItems(6);if(six.some(function(x){return x.n}))ch=[gzTitle('Month by month'),h('section',{class:'xsec'},xBars({items:six,combo:1,acc:1,ka:'Earned',kb:'Hours',ca:'#185FA5',cb:'#85B7EB',fa:money,fb:xh})),h('p',{class:'gzbnote'},'Tap a month to see its pay and hours. Last six months.')]}
+ var ch;if(mode=='all'){var six=xMonthItems(12);if(six.some(function(x){return x.a||x.b}))ch=[gzTitle('Month by month'),h('section',{class:'xsec'},xBars({items:six,combo:1,acc:1,ka:'Salary',kb:'Hours',ca:'#185FA5',cb:'#85B7EB',fa:money,fb:xh})),h('p',{class:'gzbnote'},'Salary paid each month as points, hours worked as bars. Tap a month for the numbers.')]}
  else{var wi=xWeekItems(A,B);if(wi.some(function(x){return x.n}))ch=[gzTitle('Week by week'),h('section',{class:'xsec'},xBars({items:wi,combo:1,acc:1,ka:'Earned',kb:'Hours',ca:'#185FA5',cb:'#85B7EB',fa:money,fb:xh})),h('p',{class:'gzbnote'},'Tap a week to see its pay and hours. Weeks start on '+DAYN[WS]+'.')]}
  if(ch){var cw=h('div',{class:'gzwg','data-w':'chart'},ch);X.append(cw);parts.chart=cw}
  /* optional extras */
